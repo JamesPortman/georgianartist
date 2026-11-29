@@ -122,11 +122,7 @@ const FILMS: Film[] = [
     description:
       "The long view over the North Channel from the Manitoulin escarpment, opened from one patch of the middle and worked outward area by area, the blue channel and the far hills filled in behind, and the dark treeline and the foreground scrub left to the last passes.",
     seconds: 56,
-    // Nov 2026: repainted and re-filmed by hand, the Inglis Falls D process.
-    replace: true,
-    // 3, not the default 2: other films already sit at -v2, and a reused path
-    // would be served from the CDN's cache.
-    version: 3,
+    // Nov 2026: repainted and re-filmed by hand; published at -v3.
   },
   {
     id: "northwinds-beach",
@@ -136,11 +132,7 @@ const FILMS: Film[] = [
     description:
       "A wave breaking on the wet sand at Northwinds Beach at dusk, the crest set down first and the shore worked out from it, the open water filled in behind, and the dark face of the wave and its foam held back until the end.",
     seconds: 56,
-    // Nov 2026: repainted and re-filmed by hand, the Inglis Falls D process.
-    replace: true,
-    // 3, not the default 2: other films already sit at -v2, and a reused path
-    // would be served from the CDN's cache.
-    version: 3,
+    // Nov 2026: repainted and re-filmed by hand; published at -v3.
   },
   {
     id: "beaver-river-access",
@@ -160,11 +152,7 @@ const FILMS: Film[] = [
     description:
       "A bank of altocumulus catching the last light over Blue Mountain, begun in two places at once — the burning cloud above and the pale band beneath it — and worked toward each other, the dark cloud bodies and their lit edges built up in the last passes.",
     seconds: 56,
-    // Nov 2026: repainted and re-filmed by hand, the Inglis Falls D process.
-    replace: true,
-    // 3, not the default 2: other films already sit at -v2, and a reused path
-    // would be served from the CDN's cache.
-    version: 3,
+    // Nov 2026: repainted and re-filmed by hand; published at -v3.
   },
   {
     id: "bruce-trail-grey-highlands",
@@ -192,8 +180,14 @@ const FILMS: Film[] = [
     file: "Local Farm Sunflowers - making of.mp4",
     productId: "local-farm-painting",
     description:
-      "The sunflower fence line in Simcoe County, painted from the photograph: the barn and the field blocked in first, then the sky, and the flower heads last.",
+      "The sunflower fence line in Simcoe County, opened in two places at once — the clouds across the top and the green field below — and worked until they meet at the band of flower heads, with the barn, the silo and the trees brought out of the sky late and the fence posts drawn in at the end.",
     seconds: 56,
+    // 29 Nov 2026: repainted at Inglis Falls density with the fine-floor and
+    // region-trim fixes (clouds with shape again, no strokes into the barn).
+    replace: true,
+    // 4: every film published so far sits at -v2 or -v3, and a reused path
+    // would be served from the CDN's cache.
+    version: 4,
   },
   {
     id: "peasemarsh",
@@ -203,11 +197,7 @@ const FILMS: Film[] = [
     description:
       "The scrub and bare poplars at Peasemarsh in late autumn, the broken sky brushed in first, then the gold and olive thicket, with the one red bush in the middle of it left until the end.",
     seconds: 56,
-    // Nov 2026: repainted and re-filmed by hand, the Inglis Falls D process.
-    replace: true,
-    // 3, not the default 2: other films already sit at -v2, and a reused path
-    // would be served from the CDN's cache.
-    version: 3,
+    // Nov 2026: repainted and re-filmed by hand; published at -v3.
   },
   {
     id: "blue-mountain-trail",
@@ -217,11 +207,7 @@ const FILMS: Film[] = [
     description:
       "The trail up Blue Mountain in October, the trunks set down as violet verticals first, the yellow-green canopy worked in between them, and the coral maple on the left arriving in the last passes.",
     seconds: 56,
-    // Nov 2026: repainted and re-filmed by hand, the Inglis Falls D process.
-    replace: true,
-    // 3, not the default 2: other films already sit at -v2, and a reused path
-    // would be served from the CDN's cache.
-    version: 3,
+    // Nov 2026: repainted and re-filmed by hand; published at -v3.
   },
   {
     id: "alpine-ski-fall",
@@ -231,11 +217,7 @@ const FILMS: Film[] = [
     description:
       "The lane into the Alpine Ski Club in autumn, the sky laid in long flat strokes, the greens massed underneath it, and the orange and red maples worked over them at the end.",
     seconds: 56,
-    // Nov 2026: repainted and re-filmed by hand, the Inglis Falls D process.
-    replace: true,
-    // 3, not the default 2: other films already sit at -v2, and a reused path
-    // would be served from the CDN's cache.
-    version: 3,
+    // Nov 2026: repainted and re-filmed by hand; published at -v3.
   },
   {
     id: "council-beach",
@@ -304,11 +286,7 @@ const FILMS: Film[] = [
     description:
       "Sunrise over Blue Mountain, opened as a single column of sky — deep blue at the top, through red, to the yellow band on the horizon — then widened left and right until the whole sky is in, with the dark ridgeline and the treetops cut in at the end.",
     seconds: 56,
-    // Nov 2026: repainted and re-filmed by hand, the Inglis Falls D process.
-    replace: true,
-    // 3, not the default 2: other films already sit at -v2, and a reused path
-    // would be served from the CDN's cache.
-    version: 3,
+    // Nov 2026: repainted and re-filmed by hand; published at -v3.
   },
   {
     id: "near-killarney",
@@ -318,11 +296,7 @@ const FILMS: Film[] = [
     description:
       "A quiet inlet near Killarney, the white quartzite shore massed in first, the pines set along it, and the green water and its reflections drawn across the foreground last.",
     seconds: 56,
-    // Nov 2026: repainted and re-filmed by hand, the Inglis Falls D process.
-    replace: true,
-    // 3, not the default 2: other films already sit at -v2, and a reused path
-    // would be served from the CDN's cache.
-    version: 3,
+    // Nov 2026: repainted and re-filmed by hand; published at -v3.
   },
   {
     id: "scenic-caves",
@@ -339,9 +313,15 @@ const FILMS: Film[] = [
     file: "Singhampton - making of.mp4",
     productId: "singhampton",
     description:
-      "Spruce bent under deep fresh snow near Singhampton, the snow built up bough by bough over the dark trees and the bare saplings drawn in over it at the end, the field swept flat and empty in front.",
+      "Spruce bent under deep fresh snow near Singhampton, the snow laid in first as broad pale masses across the treeline and the field, then the dark trunks and boughs worked into it until each tree stands out of the white.",
     seconds: 56,
-    // Nov 2026: repainted and re-filmed by hand; published at -v3.
+    // 29 Nov 2026: repainted at Inglis Falls density with the fine-floor and
+    // region-trim fixes: 45,350 strokes against 27,400, the detail the snowy
+    // boughs were missing.
+    replace: true,
+    // 4, not 3: the previous cut is at -v3, and a reused path would be served
+    // from the CDN's cache.
+    version: 4,
   },
   {
     id: "delphi-point",
@@ -360,11 +340,7 @@ const FILMS: Film[] = [
     description:
       "The shore at Lora Bay in winter, the sky and the snowbank opened at the left and the blue water spread out from them, with the bare tree and the dark ripples across the foreground left until last.",
     seconds: 56,
-    // Nov 2026: repainted and re-filmed by hand, the Inglis Falls D process.
-    replace: true,
-    // 3, not the default 2: other films already sit at -v2, and a reused path
-    // would be served from the CDN's cache.
-    version: 3,
+    // Nov 2026: repainted and re-filmed by hand; published at -v3.
   },
 ];
 
