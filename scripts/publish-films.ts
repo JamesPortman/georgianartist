@@ -274,9 +274,14 @@ const FILMS: Film[] = [
     file: "The Grotto - making of.mp4",
     productId: "the-grotto-painting",
     description:
-      "The limestone cliffs and turquoise water of the Grotto near Tobermory, painted one area at a time: the grey rock massed in first, the open lake laid over it in long bands, and the shallow green water inside the cove left until last.",
+      "The limestone cliffs and turquoise water of the Grotto near Tobermory, opened in the open lake at the centre and spread out to the pale rock on both sides, the dark cliff faces and their green ledges built up over the lit stone, and the clear shallows at the foot of the cove left until last.",
     seconds: 56,
-    // Nov 2026: repainted and re-filmed by hand; published at -v3.
+    // 29 Nov 2026: repainted at 3308 x 1654 (twice the pixels of the first cut)
+    // and Inglis Falls density, with the fine-floor and region-trim fixes.
+    replace: true,
+    // 4, not 3: the previous cut is at -v3, and a reused path would be served
+    // from the CDN's cache.
+    version: 4,
   },
   {
     id: "blue-mountain-sunrise",
