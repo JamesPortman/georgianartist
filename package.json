@@ -34,7 +34,7 @@
     "instagram:queue-reels": "tsx scripts/instagram/queue-reels.ts"
   },
   "dependencies": {
-    "@anthropic-ai/sdk": "^1.8.0",
+    "@anthropic-ai/sdk": "^1.12.0",
     "@neondatabase/serverless": "^1.2.1",
     "@prisma/adapter-neon": "^7.10.1",
     "@prisma/adapter-pg": "^7.10.1",
@@ -45,13 +45,13 @@
     "disposable-email-domains": "^1.0.62",
     "exifr": "^7.1.3",
     "heic2any": "^0.0.4",
-    "iron-session": "^9.1.0",
+    "iron-session": "^9.1.1",
     "leaflet": "^1.9.4",
     "next": "^16.4.6",
     "pg": "^8.23.1",
     "react": "19.3.1",
     "react-dom": "19.3.1",
-    "resend": "^6.38.1",
+    "resend": "^6.39.0",
     "sharp": "^0.35.5"
   },
   "devDependencies": {
@@ -71,13 +71,13 @@
     "audit-ci": "^7.1.0",
     "eslint": "^9",
     "eslint-config-next": "^16.4.6",
-    "fast-check": "^4.10.2",
+    "fast-check": "^4.11.0",
     "jsdom": "^31.0.1",
     "prisma": "^7.10.1",
     "tailwindcss": "^4.3.3",
     "tsx": "^4.23.15",
     "typescript": "^6",
-    "vitest": "^5.1.0",
+    "vitest": "^5.1.1",
     "ws": "^8.23.0"
   },
   "overrides": {
