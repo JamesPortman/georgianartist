@@ -330,14 +330,15 @@ const FILMS: Film[] = [
     file: "Singhampton - making of.mp4",
     productId: "singhampton",
     description:
-      "Spruce bent under deep fresh snow near Singhampton, the snow laid in first as broad pale masses across the treeline and the field, then the dark trunks and boughs worked into it until each tree stands out of the white.",
+      "Spruce bent under deep fresh snow near Singhampton, shown in raised paint under a lamp: the snow laid in first as broad pale masses across the treeline and the field, then the dark trunks and boughs worked into it, every stroke standing up from the canvas, until each tree stands out of the white.",
     seconds: 56,
-    // 29 Nov 2026: repainted at Inglis Falls density with the fine-floor and
-    // region-trim fixes: 45,350 strokes against 27,400, the detail the snowy
-    // boughs were missing.
-    // 4, not 3: the previous cut is at -v3, and a reused path would be served
-    // from the CDN's cache.
-    version: 4, // published 29 Nov 2026
+    // 30 Nov 2026: the impasto cut - the same painting and pacing, every stroke
+    // lit with its relief as it goes down (the brush model behind the printed
+    // height map), ending on the print itself.
+    replace: true,
+    // 5: the previous cut is at -v4, and a reused path would be served from
+    // the CDN's cache.
+    version: 5,
   },
   {
     id: "delphi-point",
