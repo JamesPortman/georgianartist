@@ -170,9 +170,13 @@ const FILMS: Film[] = [
     file: "Bruce Trail at Epping - making of.mp4",
     productId: "bruce-trail-epping",
     description:
-      "Snow-laden cedars along the Bruce Trail at Epping, the dark trunks set down first, the snow built up over them bough by bough, and the long blue shadows swept across the open foreground last.",
+      "Snow-laden cedars along the Bruce Trail at Epping, the snow laid in first as broad pale masses from the open foreground up into the boughs, then the dark trunks drawn up through it and the blue sky opened in the gaps between them.",
     seconds: 56,
-    // Nov 2026: repainted and re-filmed by hand; published at -v3.
+    // 29 Nov 2026: repainted at Inglis Falls density with the fine-floor and
+    // region-trim fixes.
+    // 4, not 3: the previous cut is at -v3, and a reused path would be served
+    // from the CDN's cache.
+    version: 4, // published 29 Nov 2026
   },
   {
     id: "local-farm-sunflowers",
@@ -184,10 +188,9 @@ const FILMS: Film[] = [
     seconds: 56,
     // 29 Nov 2026: repainted at Inglis Falls density with the fine-floor and
     // region-trim fixes (clouds with shape again, no strokes into the barn).
-    replace: true,
     // 4: every film published so far sits at -v2 or -v3, and a reused path
     // would be served from the CDN's cache.
-    version: 4,
+    version: 4, // published 29 Nov 2026
   },
   {
     id: "peasemarsh",
@@ -205,9 +208,14 @@ const FILMS: Film[] = [
     file: "Blue Mountain Trail - making of.mp4",
     productId: "blue-mountain-trail-painting",
     description:
-      "The trail up Blue Mountain in October, the trunks set down as violet verticals first, the yellow-green canopy worked in between them, and the coral maple on the left arriving in the last passes.",
+      "The trail up Blue Mountain in October, the pale yellow canopy and the coral maple on the left laid in first as soft masses, then the violet trunks drawn down through them and the green undergrowth and leaf detail worked in around their feet.",
     seconds: 56,
-    // Nov 2026: repainted and re-filmed by hand; published at -v3.
+    // 29 Nov 2026: repainted at 3308 x 1654 and Inglis Falls density, with the
+    // fine-floor and region-trim fixes.
+    replace: true,
+    // 4, not 3: the previous cut is at -v3, and a reused path would be served
+    // from the CDN's cache.
+    version: 4,
   },
   {
     id: "alpine-ski-fall",
@@ -254,9 +262,14 @@ const FILMS: Film[] = [
     file: "Top of Blue Mountain - making of.mp4",
     productId: "top-of-blue-mountain",
     description:
-      "Autumn maple at the top of Blue Mountain, the canopy massed in orange and gold first, then the dark branches drawn back through it and the sky opened in the gaps.",
+      "Autumn maples at the top of Blue Mountain, the pale sky and the gold of the lower canopy laid in first as broad masses, then the orange crowns built over them and the dark trunks and branches drawn up through the leaves, the sky opened in the gaps last.",
     seconds: 56,
-    // Nov 2026: repainted and re-filmed by hand; published at -v3.
+    // 29 Nov 2026: repainted at 3308 x 1654 and Inglis Falls density, with the
+    // fine-floor and region-trim fixes.
+    replace: true,
+    // 4, not 3: the previous cut is at -v3, and a reused path would be served
+    // from the CDN's cache.
+    version: 4,
   },
   {
     id: "ravenna-canola",
@@ -278,10 +291,9 @@ const FILMS: Film[] = [
     seconds: 56,
     // 29 Nov 2026: repainted at 3308 x 1654 (twice the pixels of the first cut)
     // and Inglis Falls density, with the fine-floor and region-trim fixes.
-    replace: true,
     // 4, not 3: the previous cut is at -v3, and a reused path would be served
     // from the CDN's cache.
-    version: 4,
+    version: 4, // published 29 Nov 2026
   },
   {
     id: "blue-mountain-sunrise",
@@ -323,10 +335,9 @@ const FILMS: Film[] = [
     // 29 Nov 2026: repainted at Inglis Falls density with the fine-floor and
     // region-trim fixes: 45,350 strokes against 27,400, the detail the snowy
     // boughs were missing.
-    replace: true,
     // 4, not 3: the previous cut is at -v3, and a reused path would be served
     // from the CDN's cache.
-    version: 4,
+    version: 4, // published 29 Nov 2026
   },
   {
     id: "delphi-point",

@@ -61,6 +61,39 @@ export const sizeOptions: Record<SizeType, [SizeOption, ...SizeOption[]]> = {
   ],
 };
 
+/**
+ * Photographs sell for 27% less than paintings at the same size (James, Nov 2026),
+ * rounded UP to the next whole dollar ending in 9: 119 → 86.87 → 89.
+ * Applied to both the sale and the regular price, so a sale still reads the same.
+ * Textured (Arius) prints are priced on their own and never come through here.
+ */
+export const PHOTOGRAPH_DISCOUNT = 0.27;
+
+export function photographPrice(paintingPrice: number): number {
+  // Round to the cent first so float error (e.g. 109.00000001) can't push a
+  // price that lands exactly on a 9 up by ten dollars.
+  const discounted = Math.round(paintingPrice * (1 - PHOTOGRAPH_DISCOUNT) * 100) / 100;
+  const whole = Math.ceil(discounted);
+  return whole + ((9 - (whole % 10) + 10) % 10);
+}
+
+/** The photographs' price table: `sizeOptions` with every price through `photographPrice()`. */
+export const photographSizeOptions = Object.fromEntries(
+  Object.entries(sizeOptions).map(([type, sizes]) => [
+    type,
+    sizes.map((s) => ({
+      ...s,
+      salePrice: photographPrice(s.salePrice),
+      regularPrice: photographPrice(s.regularPrice),
+    })),
+  ])
+) as typeof sizeOptions;
+
+/** The price table for a work of this type ("painting" or "photograph"). */
+export function sizeOptionsFor(type: string | undefined): typeof sizeOptions {
+  return type === "photograph" ? photographSizeOptions : sizeOptions;
+}
+
 export interface Product {
   id: string;
   /** The URL, when it differs from id (renamed); see lib/product-path.ts. */

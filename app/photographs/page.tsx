@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Suspense } from "react";
 import PhotographsClient from "./PhotographsClient";
 import type { Photograph } from "@/data/photographs";
+import { photographPrice } from "@/data/products";
 import { siteConfig } from "@/data/siteConfig";
 import { catalogue } from "@/lib/catalogue-cache";
 
@@ -26,7 +27,7 @@ export default async function PhotographsPage() {
     image: p.image,
     category: p.category,
     sizeType: p.sizeType as Photograph["sizeType"],
-    price: p.price,
+    price: photographPrice(p.price),
     onSale: p.onSale,
     isNew: p.isNew || undefined,
     soldOut: p.soldOut || undefined,

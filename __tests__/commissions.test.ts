@@ -7,6 +7,7 @@ import {
   isCommissionKind,
   isRequestKind,
   parseExampleFields,
+  photoAltOf,
   quoteEmailText,
 } from "@/lib/commissions";
 
@@ -34,6 +35,17 @@ describe("altOf", () => {
   it("falls back to the kind when there's no subject", () => {
     expect(altOf({ kind: "portrait", name: "Margaret", subject: " " })).toBe("Commissioned painting of Margaret, portrait");
     expect(altOf({ kind: "pet", name: "Rex" })).toBe("Commissioned painting of Rex, pet");
+  });
+});
+
+describe("photoAltOf", () => {
+  it("describes the photograph as the one the painting was made from", () => {
+    expect(photoAltOf({ kind: "pet", name: " Mimi ", subject: "Bengal cat" })).toBe(
+      "The photograph of Mimi, bengal cat, that the painting was made from"
+    );
+    expect(photoAltOf({ kind: "portrait", name: "Margaret" })).toBe(
+      "The photograph of Margaret, portrait, that the painting was made from"
+    );
   });
 });
 

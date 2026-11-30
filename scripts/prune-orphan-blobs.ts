@@ -122,7 +122,7 @@ async function collectReferences(): Promise<{ refs: Map<string, string[]>; count
     }),
     prisma.instagramPost.findMany({ select: { id: true, status: true, imageUrl: true } }),
     prisma.makingOf.findMany({ select: { id: true, videoUrl: true, posterUrl: true } }),
-    prisma.commissionExample.findMany({ select: { id: true, image: true, filmUrl: true, filmPosterUrl: true } }),
+    prisma.commissionExample.findMany({ select: { id: true, image: true, filmUrl: true, filmPosterUrl: true, photo: true } }),
   ]);
 
   const refs = new Map<string, string[]>();
@@ -147,6 +147,7 @@ async function collectReferences(): Promise<{ refs: Map<string, string[]>; count
     add(c.image, `CommissionExample.image:${c.id}`);
     add(c.filmUrl, `CommissionExample.film:${c.id}`);
     add(c.filmPosterUrl, `CommissionExample.filmPoster:${c.id}`);
+    add(c.photo, `CommissionExample.photo:${c.id}`);
   }
 
   // The repository counts too: a Blob URL typed into a page or a data file is

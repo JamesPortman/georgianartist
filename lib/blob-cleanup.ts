@@ -55,7 +55,7 @@ export async function countReferences(
     }),
     prisma.instagramPost.findMany({ select: { imageUrl: true } }),
     prisma.makingOf.findMany({ select: { videoUrl: true, posterUrl: true } }),
-    prisma.commissionExample.findMany({ select: { image: true, filmUrl: true, filmPosterUrl: true } }),
+    prisma.commissionExample.findMany({ select: { image: true, filmUrl: true, filmPosterUrl: true, photo: true } }),
   ]);
 
   let n = 0;
@@ -75,6 +75,7 @@ export async function countReferences(
     if (key(c.image) === target) n++;
     if (c.filmUrl && key(c.filmUrl) === target) n++;
     if (c.filmPosterUrl && key(c.filmPosterUrl) === target) n++;
+    if (c.photo && key(c.photo) === target) n++;
   }
   return n;
 }

@@ -16,7 +16,7 @@ import { describe, it, expect, vi, beforeEach, afterEach } from "vitest";
 type Row = { id: string; visible: boolean; image: string; inspirationImage: string | null; homePhoto: string | null };
 type Where = { visible?: boolean; OR?: Partial<Record<"image" | "inspirationImage" | "homePhoto", string>>[] };
 
-type Commission = { id: string; visible: boolean; image: string };
+type Commission = { id: string; visible: boolean; image: string; photo?: string | null };
 
 const state = vi.hoisted(() => ({
   rows: [] as Row[],
@@ -59,12 +59,16 @@ vi.mock("@/lib/db", () => ({
         where,
         select,
       }: {
-        where: { visible?: boolean; image?: string };
+        where: { visible?: boolean; image?: string; OR?: { image?: string; photo?: string }[] };
         select: Record<string, boolean>;
       }) => {
         state.commissionQueries++;
         const row = state.commissions.find(
-          (r) => (where.visible === undefined || r.visible === where.visible) && r.image === where.image
+          (r) =>
+            (where.visible === undefined || r.visible === where.visible) &&
+            (where.OR
+              ? where.OR.some((o) => (o.image !== undefined && r.image === o.image) || (o.photo !== undefined && r.photo === o.photo))
+              : r.image === where.image)
         );
         const picked = pick(row ?? {}, select);
         return row ? picked : null;
@@ -121,8 +125,8 @@ beforeEach(() => {
     }),
   ];
   state.commissions = [
-    { id: "c1", visible: true, image: "/media/commissions/bailey.jpg" },
-    { id: "c2", visible: false, image: "/media/commissions/draft.jpg" },
+    { id: "c1", visible: true, image: "/media/commissions/bailey.jpg", photo: "/media/commissions/bailey-photo.jpg" },
+    { id: "c2", visible: false, image: "/media/commissions/draft.jpg", photo: "/media/commissions/draft-photo.jpg" },
   ];
   state.commissionQueries = 0;
   state.admin = false;
@@ -220,7 +224,14 @@ describe("/media", () => {
     expect(state.sessionReads).toBe(0);
   });
 
+  it("serves the photo a visible commission example was painted from, cacheable", async () => {
+    const res = await fetchMedia("commissions/bailey-photo.jpg");
+    expect(res.status).toBe(200);
+    expect(res.headers.get("cache-control")).toBe("public, max-age=600, s-maxage=600");
+  });
+
   it.each([
+    ["the photo of a hidden commission example", "commissions/draft-photo.jpg"],
     ["a hidden commission example", "commissions/draft.jpg"],
     ["a commission file no example uses", "commissions/orphan.jpg"],
   ])("is a 404 to the public for %s", async (_, path) => {

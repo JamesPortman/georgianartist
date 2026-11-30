@@ -3,7 +3,7 @@
 import { useState } from "react";
 import Image from "next/image";
 import MakingOfVideo from "@/components/MakingOfVideo";
-import { altOf, captionOf, COMMISSION_KINDS, exampleFilm, KIND_LABEL, type CommissionKind } from "@/lib/commissions";
+import { altOf, captionOf, COMMISSION_KINDS, exampleFilm, KIND_LABEL, photoAltOf, type CommissionKind } from "@/lib/commissions";
 
 export type PublicExample = {
   id: string;
@@ -16,7 +16,40 @@ export type PublicExample = {
   blurDataURL: string | null;
   filmUrl?: string | null;
   filmPosterUrl?: string | null;
+  /** The photograph it was painted from, if the example shows one. */
+  photo?: string | null;
 };
+
+/**
+ * The photograph an example was painted from, folded away under its caption:
+ * a small thumbnail that opens to the full photo, so the painting stays the
+ * first thing seen and nothing larger than the thumbnail loads until asked.
+ */
+function SourcePhoto({ e }: { e: PublicExample }) {
+  const photo = e.photo?.trim();
+  if (!photo) return null;
+  return (
+    <details className="mt-2 group">
+      <summary className="inline-flex items-center gap-3 cursor-pointer text-sm text-brand hover:underline">
+        <span className="relative block h-12 w-12 shrink-0 overflow-hidden rounded-sm bg-gray-100">
+          <Image src={photo} alt="" fill className="object-cover" sizes="48px" />
+        </span>
+        <span className="group-open:hidden">See the photo it was painted from</span>
+        <span className="hidden group-open:inline">Hide the photo</span>
+      </summary>
+      <div className="mt-3 max-w-xl">
+        <Image
+          src={photo}
+          alt={photoAltOf(e)}
+          width={1200}
+          height={1200}
+          className="h-auto w-full rounded-sm"
+          sizes="(max-width: 640px) 100vw, 36rem"
+        />
+      </div>
+    </details>
+  );
+}
 
 /** The examples, with a Pets / Portraits switch when there are both. */
 export default function CommissionExamples({ examples }: { examples: PublicExample[] }) {
@@ -60,6 +93,7 @@ export default function CommissionExamples({ examples }: { examples: PublicExamp
               <figcaption className="mt-2 text-sm text-gray-600">
                 {captionOf(e)}. Press play to watch it being painted.
               </figcaption>
+              <SourcePhoto e={e} />
             </figure>
           </li>
           ) : (
@@ -76,6 +110,7 @@ export default function CommissionExamples({ examples }: { examples: PublicExamp
                 />
               </div>
               <figcaption className="mt-2 text-sm text-gray-600">{captionOf(e)}</figcaption>
+              <SourcePhoto e={e} />
             </figure>
           </li>
           );

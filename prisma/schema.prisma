@@ -182,6 +182,10 @@ model CommissionExample {
   /// an example with a film shows the film in place of its image.
   filmUrl       String?
   filmPosterUrl String?
+  /// Optional: the photograph the painting was made from, shown beside it.
+  /// /media/commissions/<file> (private store), re-encoded with no copyright
+  /// notice (the photo may be the client's). Set by a script, not the admin.
+  photo         String?
   visible     Boolean  @default(false)
   sortOrder   Int      @default(0)
   createdAt   DateTime @default(now())

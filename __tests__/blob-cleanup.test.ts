@@ -11,7 +11,7 @@ const db = vi.hoisted(() => ({
   }[],
   posts: [] as { imageUrl: string }[],
   films: [] as { videoUrl: string; posterUrl: string | null }[],
-  commissions: [] as { image: string; filmUrl?: string | null; filmPosterUrl?: string | null }[],
+  commissions: [] as { image: string; filmUrl?: string | null; filmPosterUrl?: string | null; photo?: string | null }[],
 }));
 
 vi.mock("@vercel/blob", () => ({ del }));
@@ -192,6 +192,14 @@ describe("commission examples", () => {
     expect(await countReferences(FILM)).toBe(1);
     expect(await countReferences(POSTER)).toBe(1);
     expect(await countReferences(EXAMPLE)).toBe(1);
+  });
+
+  it("count the photo it was painted from, so it is never deleted while the example shows it", async () => {
+    const PHOTO = "/media/commissions/mimi-photo-abc.jpg";
+    db.commissions = [{ image: EXAMPLE, photo: PHOTO }];
+    expect(await countReferences(PHOTO)).toBe(1);
+    db.commissions = [{ image: EXAMPLE, photo: null }];
+    expect(await countReferences(PHOTO)).toBe(0);
   });
 
   it("don't count a film nobody has", async () => {

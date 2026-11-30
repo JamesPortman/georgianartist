@@ -64,4 +64,18 @@ describe("CommissionExamples", () => {
     expect(play.closest("li")?.className).toContain("sm:col-span-2");
     expect(screen.getByText(/Duncan, Australian shepherd puppy, Oil on canvas, 16 x 22 in\. Press play/)).toBeTruthy();
   });
+
+  it("folds the photo it was painted from under the caption, with its own alt text", () => {
+    const PHOTO = "/media/commissions/mimi-photo.jpg";
+    const mimi: PublicExample = { ...base, id: "c3", name: "Mimi", subject: "Bengal cat", photo: PHOTO };
+    const { container } = render(<CommissionExamples examples={[mimi, duncan]} />);
+    const all = container.querySelectorAll("details");
+    expect(all.length).toBe(1);
+    const details = all[0]!;
+    expect(details.open).toBe(false);
+    expect(screen.getByText("See the photo it was painted from")).toBeTruthy();
+    expect(screen.getByAltText("The photograph of Mimi, bengal cat, that the painting was made from").getAttribute("src")).toBe(PHOTO);
+    // Duncan has no photo: nothing to open.
+    expect(details.closest("li")?.textContent).toContain("Mimi");
+  });
 });

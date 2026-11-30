@@ -449,6 +449,9 @@
           "name": "commission examples › count their film and its still, so neither is deleted while the example shows them"
         },
         {
+          "name": "commission examples › count the photo it was painted from, so it is never deleted while the example shows it"
+        },
+        {
           "name": "commission examples › don't count a film nobody has"
         }
       ]
@@ -771,6 +774,9 @@
         },
         {
           "name": "CommissionExamples › shows an example with a film as the film, two columns wide, with no <video> until played"
+        },
+        {
+          "name": "CommissionExamples › folds the photo it was painted from under the caption, with its own alt text"
         }
       ]
     },
@@ -788,6 +794,9 @@
         },
         {
           "name": "altOf › falls back to the kind when there's no subject"
+        },
+        {
+          "name": "photoAltOf › describes the photograph as the one the painting was made from"
         },
         {
           "name": "kinds › knows an example is a pet or a portrait, nothing else"
@@ -1899,6 +1908,32 @@
       ]
     },
     {
+      "file": "__tests__/image-updated.test.ts",
+      "tests": [
+        {
+          "name": "formatUpdated › shows the time in Eastern Time, whatever the server's zone"
+        },
+        {
+          "name": "formatUpdated › follows daylight time in summer"
+        },
+        {
+          "name": "imageUploadedAt › asks the private store for a /media image, by its pathname"
+        },
+        {
+          "name": "imageUploadedAt › asks the public store for a public Blob URL, without its query string"
+        },
+        {
+          "name": "imageUploadedAt › is null, and asks nothing, for no image or a path outside the stores"
+        },
+        {
+          "name": "imageUploadedAt › is null when the store can't answer, rather than breaking the edit page"
+        },
+        {
+          "name": "imageUploadedAt › is null for a /media image when there is no private store"
+        }
+      ]
+    },
+    {
       "file": "__tests__/instagram-caption-context.test.ts",
       "tests": [
         {
@@ -2423,6 +2458,12 @@
           "name": "/media › serves a visible commission example to the public, cacheable"
         },
         {
+          "name": "/media › serves the photo a visible commission example was painted from, cacheable"
+        },
+        {
+          "name": "/media › is a 404 to the public for the photo of a hidden commission example"
+        },
+        {
           "name": "/media › is a 404 to the public for a hidden commission example"
         },
         {
@@ -2863,6 +2904,32 @@
       ]
     },
     {
+      "file": "__tests__/photograph-prices.test.ts",
+      "tests": [
+        {
+          "name": "photographPrice › takes 27% off and rounds up to a price ending in 9"
+        },
+        {
+          "name": "photographPrice › keeps a price that lands exactly on a 9"
+        },
+        {
+          "name": "photographPrice › always ends in 9 and is never more than the painting price"
+        },
+        {
+          "name": "photographSizeOptions › has the same sizes as the paintings, every price discounted"
+        },
+        {
+          "name": "photographSizeOptions › is chosen by work type"
+        },
+        {
+          "name": "orders and captions use the photograph price › prices a photograph print at the discounted sale price"
+        },
+        {
+          "name": "orders and captions use the photograph price › quotes the discounted range in a photograph's caption"
+        }
+      ]
+    },
+    {
       "file": "__tests__/private-blob.test.ts",
       "tests": [
         {
@@ -3220,6 +3287,50 @@
         },
         {
           "name": "reorderProductsAction › does nothing for an empty list rather than sending an empty VALUES"
+        }
+      ]
+    },
+    {
+      "file": "__tests__/room-frame.test.ts",
+      "tests": [
+        {
+          "name": "roomFrame › fits a 3.2:1 painting with no bands"
+        },
+        {
+          "name": "roomFrame › fits a 2:1 painting with no bands"
+        },
+        {
+          "name": "roomFrame › fits a 1.5:1 painting with no bands"
+        },
+        {
+          "name": "roomFrame › fits a 1:1 painting with no bands"
+        },
+        {
+          "name": "roomFrame › fits a 0.75:1 painting with no bands"
+        },
+        {
+          "name": "roomFrame › fits a 0.5:1 painting with no bands"
+        },
+        {
+          "name": "roomFrame › gives a panorama a wide frame inside the clear wall"
+        },
+        {
+          "name": "roomFrame › keeps a tall painting above the sofa"
+        },
+        {
+          "name": "roomFrame › falls back to the old box for null"
+        },
+        {
+          "name": "roomFrame › falls back to the old box for 0"
+        },
+        {
+          "name": "roomFrame › falls back to the old box for -1"
+        },
+        {
+          "name": "roomFrame › falls back to the old box for NaN"
+        },
+        {
+          "name": "roomFrame › falls back to the old box for Infinity"
         }
       ]
     },

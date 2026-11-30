@@ -31,6 +31,8 @@ export type EditProduct = {
   inspirationLng: number | null;
   homePhoto: string | null;
   homePhotoCredit: string | null;
+  /** When the image file was last uploaded, in ET (lib/image-updated.ts); null when unknown. */
+  imageUpdated?: string | null;
 };
 
 export default function EditProductForm({
@@ -124,6 +126,11 @@ export default function EditProductForm({
             className="block w-full text-xs text-gray-600 file:mr-2 file:rounded file:border-0 file:bg-brand file:px-2 file:py-1 file:text-white file:text-xs hover:file:bg-brand-hover"
           />
         </label>
+        {!replaced && (
+          <p className="mt-1 text-xs text-gray-500">
+            Image file updated: {product.imageUpdated ?? "not known"}
+          </p>
+        )}
         {processing && <p className="mt-1 text-xs text-gray-400">Processing image…</p>}
         {replaced && !processing && <p className="mt-1 text-xs text-brand">New image ready. Save to apply.</p>}
         {fileError && <p className="mt-1 text-xs text-red-600">{fileError}</p>}

@@ -504,7 +504,7 @@ export async function regenerateStaleCaptionsAction(
 
   const stale = posts.filter((post) => {
     const product = byId.get(post.productId!);
-    return product && captionPriceIsStale(post.caption, product.sizeType, product.price);
+    return product && captionPriceIsStale(post.caption, product.sizeType, product.price, product.type);
   });
 
   let fixed = 0;

@@ -54,6 +54,12 @@ export function altOf(e: ExampleCaption & { kind: string }): string {
   return `Commissioned painting of ${e.name.trim()}, ${what.toLowerCase()}`;
 }
 
+/** The alt text of the photograph an example was painted from. */
+export function photoAltOf(e: ExampleCaption & { kind: string }): string {
+  const what = e.subject?.trim() || (e.kind === "portrait" ? "portrait" : "pet");
+  return `The photograph of ${e.name.trim()}, ${what.toLowerCase()}, that the painting was made from`;
+}
+
 /** The parts of an example that make up its film. */
 export type ExampleFilmFields = {
   id: string;

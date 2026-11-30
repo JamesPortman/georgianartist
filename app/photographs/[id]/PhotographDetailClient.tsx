@@ -7,7 +7,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import type { Photograph } from "@/data/photographs";
 import { sizeLabelWithCm } from "@/lib/product-utils";
-import { sizeOptions, SizeOption } from "@/data/products";
+import { photographSizeOptions, SizeOption } from "@/data/products";
 import { blurDataURLs } from "@/data/blurs";
 import {
   GREETING_CARD_SINGLE_CAD,
@@ -27,7 +27,7 @@ export default function PhotographDetailClient({
   film?: MakingOfFilm | null;
 }) {
   const router = useRouter();
-  const sizes = sizeOptions[photo.sizeType];
+  const sizes = photographSizeOptions[photo.sizeType];
   const [selected, setSelected] = useState<SizeOption>(sizes[0]);
   const [framed, setFramed] = useState(false);
   const [lightboxOpen, setLightboxOpen] = useState(false);

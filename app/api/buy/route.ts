@@ -10,7 +10,7 @@ import { OwnerEmailFailed, sendForm } from "@/lib/form-send";
 import { recordServerAction } from "@/lib/server-event";
 import { mailFrom, siteConfig } from "@/data/siteConfig";
 
-const select = { id: true, title: true, sizeType: true, visible: true, soldOut: true } as const;
+const select = { id: true, title: true, type: true, sizeType: true, visible: true, soldOut: true } as const;
 const works: WorkLookup = {
   one: (id) => prisma.product.findUnique({ where: { id }, select }),
   many: (ids) => prisma.product.findMany({ where: { id: { in: ids } }, select }),

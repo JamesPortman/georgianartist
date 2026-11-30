@@ -117,6 +117,7 @@ export async function deleteCommissionAction(id: string) {
   await releaseBlob(existing.image);
   await releaseBlob(existing.filmUrl);
   await releaseBlob(existing.filmPosterUrl);
+  await releaseBlob(existing.photo);
   refresh();
 }
 

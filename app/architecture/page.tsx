@@ -314,7 +314,7 @@ export default function ArchitecturePage() {
             <Field k="title · category · description" v="copy" />
             <Field k="image · blurDataURL" v="Blob URL · base64 placeholder" />
             <Field k="mockupImage" v={'the "In a Room" mockup on Blob; cleared when the image is replaced'} />
-            <Field k="sizeType · price" v="keys into the size/price table in data/products.ts" />
+            <Field k="sizeType · price" v="keys into the size/price table in data/products.ts (photographs: the same table at 27% off, ending in 9)" />
             <Field k="inspirationImage · Lat · Lng" v="the source photo and where it was taken" />
             <Field k="homePhoto · homePhotoCredit" v="a collector's photo, stored stripped" />
             <Field k="isNew · onSale · soldOut · visible" v="merchandising flags" />
@@ -346,6 +346,7 @@ export default function ArchitecturePage() {
             <Field k="medium · size" v="free text for the caption" />
             <Field k="image · blurDataURL" v="private store, commissions/; metadata stripped, artist's copyright" />
             <Field k="filmUrl · filmPosterUrl" v="optional making-of film and its still; public store, commissions/; set by a script" />
+            <Field k="photo" v="optional photograph it was painted from; private store, commissions/; no copyright notice; set by a script" />
             <Field k="visible · sortOrder" v="shown once the client agrees; admin order" />
           </Entity>
           <Entity name="AnalyticsEvent" note="One row per page view or action">
@@ -386,7 +387,7 @@ export default function ArchitecturePage() {
           </Entity>
           <Entity name="In code, not the database" note="Shared, versioned configuration">
             <Field k="data/siteConfig.ts" v="brand, artist, domain, contacts, IDs" />
-            <Field k="data/products.ts" v="SizeType union and the print price table" />
+            <Field k="data/products.ts" v="SizeType union, the print price table and the photographs' 27%-off copy of it" />
             <Field k="data/giftShop.ts" v="gift-shop products and image counts" />
             <Field k="app/globals.css @theme" v="brand colour tokens" />
           </Entity>
@@ -436,7 +437,9 @@ export default function ArchitecturePage() {
           is the artist&rsquo;s. An example names the subject, never the client. An example can
           carry its making-of film (public store, <Code>commissions/</Code>, added by a script);
           it then shows the click-to-load film player, whose still is the uncropped painting,
-          instead of its cropped image. The quote request
+          instead of its cropped image. It can also show the photograph it was painted from,
+          folded under the caption (private store, re-encoded without the artist&rsquo;s
+          copyright, added by a script). The quote request
           takes no uploads: the reply asks for photos, so nothing a stranger sends is stored.
         </Flow>
         <Flow title="Attach a collector&rsquo;s photo">

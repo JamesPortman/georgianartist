@@ -6,7 +6,7 @@
  */
 
 import Anthropic from "@anthropic-ai/sdk";
-import { sizeOptions } from "@/data/products";
+import { sizeOptionsFor } from "@/data/products";
 import { isVideoUrl } from "@/lib/media";
 import { siteConfig, bareDomain } from "@/data/siteConfig";
 import { productPath } from "@/lib/product-path";
@@ -483,8 +483,9 @@ Your reply is published to Instagram exactly as written.`;
  * sale (CA$139–435 off it). salePrice is what the detail page, the JSON-LD
  * AggregateOffer and the Buy Now button all quote, so the caption follows it.
  */
-export function priceRangeFor(sizeType: string, price: number): string {
-  const sizes = sizeOptions[sizeType as keyof typeof sizeOptions] ?? [];
+export function priceRangeFor(sizeType: string, price: number, type?: string): string {
+  const table = sizeOptionsFor(type);
+  const sizes = table[sizeType as keyof typeof table] ?? [];
   if (sizes.length <= 1) return `CA$${price}`;
   const sale = sizes.map((s) => s.salePrice);
   return `CA$${Math.min(...sale)}–CA$${Math.max(...sale)}`;
@@ -499,19 +500,19 @@ export function priceRangeFor(sizeType: string, price: number): string {
  * Claude wrote the range — "CA$119–$399", "CA$119-399" and "CA$119 – CA$399"
  * are all the same claim. A caption that names no range at all is not stale.
  */
-export function captionPriceIsStale(caption: string, sizeType: string, price: number): boolean {
+export function captionPriceIsStale(caption: string, sizeType: string, price: number, type?: string): boolean {
   const quoted = caption.match(/CA\$\s?(\d[\d,]*)\s*[–—-]\s*(?:CA)?\$?\s?(\d[\d,]*)/);
   if (!quoted) return false;
   const num = (s: string) => Number(s.replace(/,/g, ""));
   const [, lo = "", hi = ""] = quoted;
-  const expected = priceRangeFor(sizeType, price).match(/(\d+)–CA\$(\d+)/);
+  const expected = priceRangeFor(sizeType, price, type).match(/(\d+)–CA\$(\d+)/);
   if (!expected) return false;
   return num(lo) !== Number(expected[1]) || num(hi) !== Number(expected[2]);
 }
 
 /** Exported for tests: the price line is the part that has gone wrong in public. */
 export function buildProductContext(product: PostProductData): string {
-  const priceRange = priceRangeFor(product.sizeType, product.price);
+  const priceRange = priceRangeFor(product.sizeType, product.price, product.type);
 
   return [
     `Type: ${product.type === "painting" ? "Digital painting" : "Fine-art photograph"} (print)`,

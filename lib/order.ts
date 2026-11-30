@@ -1,4 +1,4 @@
-import { sizeOptions, type SizeType } from "@/data/products";
+import { sizeOptionsFor, type SizeType } from "@/data/products";
 import { GREETING_CARD_SINGLE_CAD, POSTCARD_SINGLE_CAD } from "@/data/merchandise";
 import { giftShopProducts } from "@/data/giftShop";
 
@@ -26,7 +26,7 @@ export type ResolvedOrder = {
   details?: string;
 };
 
-type Work = { id: string; title: string; sizeType: string; visible: boolean; soldOut: boolean };
+type Work = { id: string; title: string; type?: string; sizeType: string; visible: boolean; soldOut: boolean };
 
 export type WorkLookup = {
   one: (id: string) => Promise<Work | null>;
@@ -58,7 +58,7 @@ export async function resolveOrder(
     if (!isString(o.productId) || !isString(o.size)) return bad("Missing order");
     const work = await works.one(o.productId);
     if (!available(work)) return bad("That work isn't available to order");
-    const size = sizeOptions[work.sizeType as SizeType]?.find((s) => s.label === o.size);
+    const size = sizeOptionsFor(work.type)[work.sizeType as SizeType]?.find((s) => s.label === o.size);
     if (!size) return bad("That size isn't offered for this work");
     const framed = o.framed === true;
     return {

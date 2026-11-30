@@ -4,6 +4,7 @@ import { sizeOptions } from "@/data/products";
 import { notFound } from "next/navigation";
 import Link from "next/link";
 import EditProductForm, { type EditProduct } from "./EditProductForm";
+import { formatUpdated, imageUploadedAt } from "@/lib/image-updated";
 
 export const dynamic = "force-dynamic";
 
@@ -18,6 +19,7 @@ export default async function EditProductPage({
   if (!product) notFound();
 
   const sizeTypes = Object.keys(sizeOptions);
+  const uploaded = await imageUploadedAt(product.image);
 
   const data: EditProduct = {
     id: product.id,
@@ -40,6 +42,8 @@ export default async function EditProductPage({
     inspirationLng: product.inspirationLng,
     homePhoto: product.homePhoto,
     homePhotoCredit: product.homePhotoCredit,
+    // Formatted here, so the page and the browser can't disagree on the zone.
+    imageUpdated: uploaded ? formatUpdated(uploaded) : null,
   };
 
   return (

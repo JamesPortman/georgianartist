@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { sizeOptions } from "@/data/products";
+import { photographSizeOptions, photographPrice } from "@/data/products";
 import type { Photograph } from "@/data/photographs";
 import { notFound, permanentRedirect } from "next/navigation";
 import { safeJsonLd } from "@/lib/json-ld";
@@ -26,7 +26,7 @@ function dbToPhoto(p: NonNullable<Awaited<ReturnType<typeof getPhoto>>>): Photog
     image: p.image,
     category: p.category,
     sizeType: p.sizeType as Photograph["sizeType"],
-    price: p.price,
+    price: photographPrice(p.price),
     onSale: p.onSale,
     isNew: p.isNew || undefined,
     soldOut: p.soldOut || undefined,
@@ -47,7 +47,7 @@ export async function generateMetadata(
   const row = await getPhoto(id);
   if (!row) return { title: `${siteConfig.brand}` };
   const photo = dbToPhoto(row);
-  const sizes = sizeOptions[photo.sizeType];
+  const sizes = photographSizeOptions[photo.sizeType];
   const minPrice = Math.min(...sizes.map((s) => s.salePrice));
   const maxPrice = Math.max(...sizes.map((s) => s.salePrice));
   const priceRange = minPrice === maxPrice ? `CA$${minPrice}` : `CA$${minPrice}–CA$${maxPrice}`;
@@ -75,7 +75,7 @@ export default async function PhotographPage({ params }: { params: Promise<{ id:
 
   const film = await getMakingOfForProduct(id);
 
-  const sizes = sizeOptions[photo.sizeType];
+  const sizes = photographSizeOptions[photo.sizeType];
   const prices = sizes.map((s) => s.salePrice);
   const jsonLd = {
     "@context": "https://schema.org",
