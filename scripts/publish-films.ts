@@ -122,7 +122,12 @@ const FILMS: Film[] = [
     description:
       "The long view over the North Channel from the Manitoulin escarpment, opened from one patch of the middle and worked outward area by area, the blue channel and the far hills filled in behind, and the dark treeline and the foreground scrub left to the last passes.",
     seconds: 56,
-    // Nov 2026: repainted and re-filmed by hand; published at -v3.
+    // 30 Nov 2026: the impasto cut - the same painting and pacing, every stroke
+    // lit with its relief as it goes down (the brush model behind the printed
+    // height map), ending on the print itself.
+    // 5: earlier cuts sit at -v2 to -v4, and a reused path would be served from
+    // the CDN's cache.
+    version: 5, // published 30 Nov 2026
   },
   {
     id: "northwinds-beach",
@@ -132,7 +137,12 @@ const FILMS: Film[] = [
     description:
       "A wave breaking on the wet sand at Northwinds Beach at dusk, the crest set down first and the shore worked out from it, the open water filled in behind, and the dark face of the wave and its foam held back until the end.",
     seconds: 56,
-    // Nov 2026: repainted and re-filmed by hand; published at -v3.
+    // 30 Nov 2026: the impasto cut - the same painting and pacing, every stroke
+    // lit with its relief as it goes down (the brush model behind the printed
+    // height map), ending on the print itself.
+    // 5: earlier cuts sit at -v2 to -v4, and a reused path would be served from
+    // the CDN's cache.
+    version: 5, // published 30 Nov 2026
   },
   {
     id: "beaver-river-access",
@@ -152,7 +162,12 @@ const FILMS: Film[] = [
     description:
       "A bank of altocumulus catching the last light over Blue Mountain, begun in two places at once — the burning cloud above and the pale band beneath it — and worked toward each other, the dark cloud bodies and their lit edges built up in the last passes.",
     seconds: 56,
-    // Nov 2026: repainted and re-filmed by hand; published at -v3.
+    // 30 Nov 2026: the impasto cut - the same painting and pacing, every stroke
+    // lit with its relief as it goes down (the brush model behind the printed
+    // height map), ending on the print itself.
+    // 5: earlier cuts sit at -v2 to -v4, and a reused path would be served from
+    // the CDN's cache.
+    version: 5, // published 30 Nov 2026
   },
   {
     id: "bruce-trail-grey-highlands",
@@ -172,11 +187,12 @@ const FILMS: Film[] = [
     description:
       "Snow-laden cedars along the Bruce Trail at Epping, the snow laid in first as broad pale masses from the open foreground up into the boughs, then the dark trunks drawn up through it and the blue sky opened in the gaps between them.",
     seconds: 56,
-    // 29 Nov 2026: repainted at Inglis Falls density with the fine-floor and
-    // region-trim fixes.
-    // 4, not 3: the previous cut is at -v3, and a reused path would be served
-    // from the CDN's cache.
-    version: 4, // published 29 Nov 2026
+    // 30 Nov 2026: the impasto cut - the same painting and pacing, every stroke
+    // lit with its relief as it goes down (the brush model behind the printed
+    // height map), ending on the print itself.
+    // 5: earlier cuts sit at -v2 to -v4, and a reused path would be served from
+    // the CDN's cache.
+    version: 5, // published 30 Nov 2026
   },
   {
     id: "local-farm-sunflowers",
@@ -186,11 +202,12 @@ const FILMS: Film[] = [
     description:
       "The sunflower fence line in Simcoe County, opened in two places at once — the clouds across the top and the green field below — and worked until they meet at the band of flower heads, with the barn, the silo and the trees brought out of the sky late and the fence posts drawn in at the end.",
     seconds: 56,
-    // 29 Nov 2026: repainted at Inglis Falls density with the fine-floor and
-    // region-trim fixes (clouds with shape again, no strokes into the barn).
-    // 4: every film published so far sits at -v2 or -v3, and a reused path
-    // would be served from the CDN's cache.
-    version: 4, // published 29 Nov 2026
+    // 30 Nov 2026: the impasto cut - the same painting and pacing, every stroke
+    // lit with its relief as it goes down (the brush model behind the printed
+    // height map), ending on the print itself.
+    // 5: earlier cuts sit at -v2 to -v4, and a reused path would be served from
+    // the CDN's cache.
+    version: 5, // published 30 Nov 2026
   },
   {
     id: "peasemarsh",
@@ -200,7 +217,12 @@ const FILMS: Film[] = [
     description:
       "The scrub and bare poplars at Peasemarsh in late autumn, the broken sky brushed in first, then the gold and olive thicket, with the one red bush in the middle of it left until the end.",
     seconds: 56,
-    // Nov 2026: repainted and re-filmed by hand; published at -v3.
+    // 30 Nov 2026: the impasto cut - the same painting and pacing, every stroke
+    // lit with its relief as it goes down (the brush model behind the printed
+    // height map), ending on the print itself.
+    // 5: earlier cuts sit at -v2 to -v4, and a reused path would be served from
+    // the CDN's cache.
+    version: 5, // published 30 Nov 2026
   },
   {
     id: "blue-mountain-trail",
@@ -224,7 +246,12 @@ const FILMS: Film[] = [
     description:
       "The lane into the Alpine Ski Club in autumn, the sky laid in long flat strokes, the greens massed underneath it, and the orange and red maples worked over them at the end.",
     seconds: 56,
-    // Nov 2026: repainted and re-filmed by hand; published at -v3.
+    // 30 Nov 2026: the impasto cut - the same painting and pacing, every stroke
+    // lit with its relief as it goes down (the brush model behind the printed
+    // height map), ending on the print itself.
+    // 5: earlier cuts sit at -v2 to -v4, and a reused path would be served from
+    // the CDN's cache.
+    version: 5, // published 30 Nov 2026
   },
   {
     id: "council-beach",
@@ -277,7 +304,12 @@ const FILMS: Film[] = [
     description:
       "A canola field in full bloom near Ravenna, the sky and the far ridge laid in long sweeps, the dark green crop massed underneath, and the yellow broken over it stroke by stroke to the end.",
     seconds: 56,
-    // Nov 2026: repainted and re-filmed by hand; published at -v3.
+    // 30 Nov 2026: the impasto cut - the same painting and pacing, every stroke
+    // lit with its relief as it goes down (the brush model behind the printed
+    // height map), ending on the print itself.
+    // 5: earlier cuts sit at -v2 to -v4, and a reused path would be served from
+    // the CDN's cache.
+    version: 5, // published 30 Nov 2026
   },
   {
     id: "the-grotto",
@@ -299,9 +331,14 @@ const FILMS: Film[] = [
     file: "Blue Mountain Sunrise - making of.mp4",
     productId: "blue-mountain-sunrise-painting",
     description:
-      "Sunrise over Blue Mountain, opened as a single column of sky — deep blue at the top, through red, to the yellow band on the horizon — then widened left and right until the whole sky is in, with the dark ridgeline and the treetops cut in at the end.",
+      "Sunrise over Blue Mountain in raised paint: the deep blue, magenta and red bands of sky blocked in from the centre outward with the yellow glow on the horizon, then the streaked cloud worked across them and the dark ridgeline and treetops cut in at the end.",
     seconds: 56,
-    // Nov 2026: repainted and re-filmed by hand; published at -v3.
+    // 1 Dec 2026: repainted to the full standard (Inglis density, the Nov 28
+    // fine-floor and region-trim fixes) and filmed in impasto from the new painting.
+    replace: true,
+    // 6: the previous cut is at -v5, and a reused path would be served from the
+    // CDN's cache.
+    version: 6,
   },
   {
     id: "near-killarney",
@@ -311,7 +348,12 @@ const FILMS: Film[] = [
     description:
       "A quiet inlet near Killarney, the white quartzite shore massed in first, the pines set along it, and the green water and its reflections drawn across the foreground last.",
     seconds: 56,
-    // Nov 2026: repainted and re-filmed by hand; published at -v3.
+    // 30 Nov 2026: the impasto cut - the same painting and pacing, every stroke
+    // lit with its relief as it goes down (the brush model behind the printed
+    // height map), ending on the print itself.
+    // 5: earlier cuts sit at -v2 to -v4, and a reused path would be served from
+    // the CDN's cache.
+    version: 5, // published 30 Nov 2026
   },
   {
     id: "scenic-caves",
@@ -352,9 +394,14 @@ const FILMS: Film[] = [
     file: "Lora Bay - making of.mp4",
     productId: "lora-bay",
     description:
-      "The shore at Lora Bay in winter, the sky and the snowbank opened at the left and the blue water spread out from them, with the bare tree and the dark ripples across the foreground left until last.",
+      "The shore at Lora Bay in winter in raised paint: the sky, the snowbank and the open water laid in first in broad strokes, then the bare tree, the dark line of the far shore and the ripples across the foreground worked up stroke by stroke.",
     seconds: 56,
-    // Nov 2026: repainted and re-filmed by hand; published at -v3.
+    // 1 Dec 2026: repainted to the full standard (Inglis density, the Nov 28
+    // fine-floor and region-trim fixes) and filmed in impasto from the new painting.
+    replace: true,
+    // 6: the previous cut is at -v5, and a reused path would be served from the
+    // CDN's cache.
+    version: 6,
   },
 ];
 

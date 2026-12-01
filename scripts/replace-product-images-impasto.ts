@@ -1,0 +1,132 @@
+/**
+ * One-off (Nov 30, 2026): every painting's product image becomes its impasto
+ * rendering - the colour lit with the height map the print is made from
+ * (rebelle/product_impasto.py), so the shop shows the raised paint a buyer
+ * gets, as the impasto making-of films now end on.
+ *
+ * Each image is handled as the admin's "Replace image" does
+ * (app/actions/admin.ts updateProductAction): the artist's copyright stamped,
+ * uploaded under paintings/ with a fresh random suffix (a new URL, so no cache
+ * serves the old one), a new blur placeholder, the generated room view cleared
+ * so the CSS composite of the new image takes over, and the natural size set.
+ * The old image is left for scripts/prune-orphan-blobs.ts.
+ *
+ * Run with:
+ *   cd /Users/jportman/NewSite && DATABASE_ALLOW_HOST=<production host> /opt/homebrew/bin/npx tsx scripts/replace-product-images-impasto.ts [--dry-run] [--only <productId>]
+ *
+ * Safe to re-run: a product whose image is already an impasto rendering
+ * ("-impasto" in its URL, or "-impasto-<tag>" for a painting in REPAINTED) is skipped. A file that is missing is reported and
+ * skipped, so a painting still being repainted can be added on a later run.
+ */
+
+import dotenv from "dotenv";
+dotenv.config();
+dotenv.config({ path: ".env.local", override: true });
+import fs from "node:fs";
+import path from "node:path";
+import sharp from "sharp";
+import { put } from "@vercel/blob";
+import { PrismaClient } from "@prisma/client";
+import { PrismaNeonHttp } from "@prisma/adapter-neon";
+import { PrismaPg } from "@prisma/adapter-pg";
+import { assertDatabaseAllowed } from "../lib/db-guard";
+import { embedCopyright } from "../lib/image-copyright";
+import { mediaPath, privateBlobToken } from "../lib/private-blob";
+import { blobToken } from "./blob-token";
+
+const DRY = process.argv.includes("--dry-run");
+const onlyAt = process.argv.indexOf("--only");
+const ONLY = onlyAt > 0 ? process.argv[onlyAt + 1] : null;
+const DIR = "/Users/jportman/Documents/To make paintings/Impasto product images";
+
+/**
+ * Paintings repainted to the full standard (Inglis density, the Nov 28 fixes) after their first
+ * impasto rendering went up: their new rendering carries this tag in its URL, so the first
+ * rendering counts as out of date and is replaced once. Add a painting here as its repaint lands.
+ */
+const REPAINTED: Record<string, string> = {
+  "lora-bay": "r2",
+  "blue-mountain-sunrise-painting": "r2",
+};
+
+/** Product id -> <id>.jpg in DIR. Council Beach is added once its repaint is done. */
+const PRODUCTS = [
+  "the-grotto-painting",
+  "top-of-blue-mountain",
+  "local-farm-painting",
+  "scenic-caves",
+  "blue-mountain-trail-painting",
+  "singhampton",
+  "bruce-trail-epping",
+  "inglis-falls",
+  "bruce-trail",
+  "bridal-veil-falls-painting",
+  "beaver-river-access",
+  "manitoulin-island",
+  "northwinds-beach",
+  "lora-bay",
+  "delphi-point-painting",
+  "ravenna-canola-painting",
+  "alpine-ski-fall",
+  "near-killarney",
+  "peasemarsh",
+  "blue-mountain-sunrise-painting",
+  "blue-mountain-sunset-painting",
+  "council-beach",
+];
+
+const url = process.env.DATABASE_URL!;
+assertDatabaseAllowed(); // off Vercel, only a local or named database (lib/db-guard.ts)
+const prisma = new PrismaClient({
+  adapter: /neon\.tech/i.test(url) ? new PrismaNeonHttp(url, {}) : new PrismaPg({ connectionString: url }),
+});
+
+async function upload(pathname: string, body: Buffer): Promise<string> {
+  const privateToken = privateBlobToken();
+  const opts = { contentType: "image/jpeg", addRandomSuffix: true } as const;
+  if (privateToken) return mediaPath((await put(pathname, body, { access: "private", token: privateToken, ...opts })).pathname);
+  return (await put(pathname, body, { access: "public", token: blobToken(), ...opts })).url;
+}
+
+async function main() {
+  console.log(DRY ? "DRY RUN: nothing uploaded, nothing written\n" : "Replacing product images with impasto renderings\n");
+  let done = 0;
+  for (const id of PRODUCTS) {
+    if (ONLY && id !== ONLY) continue;
+    const file = path.join(DIR, `${id}.jpg`);
+    const p = await prisma.product.findUnique({ where: { id } });
+    if (!p) { console.log(`   skip     ${id}: no such product`); continue; }
+    if (p.type !== "painting") { console.log(`   skip     ${id}: not a painting (${p.type})`); continue; }
+    const marker = REPAINTED[id] ? `-impasto-${REPAINTED[id]}` : "-impasto";
+    if (p.image.includes(marker)) { console.log(`   skip     ${id}: already the impasto rendering`); continue; }
+    if (!fs.existsSync(file)) { console.log(`   skip     ${id}: no rendering yet (${file})`); continue; }
+
+    const raw = fs.readFileSync(file);
+    const meta = await sharp(raw).metadata();
+    const image = embedCopyright(raw);
+    const blur = await sharp(raw).resize(16).jpeg({ quality: 50 }).toBuffer();
+    console.log(`   replace  ${id}  ${meta.width}x${meta.height}  ${(image.length / 1e6).toFixed(1)} MB  (was ${p.image})`);
+    if (DRY) continue;
+    const stored = await upload(`paintings/${id}${marker}.jpg`, image);
+    await prisma.product.update({
+      where: { id },
+      data: {
+        image: stored,
+        blurDataURL: `data:image/jpeg;base64,${blur.toString("base64")}`,
+        mockupImage: null,
+        naturalWidth: meta.width ?? p.naturalWidth,
+        naturalHeight: meta.height ?? p.naturalHeight,
+      },
+    });
+    console.log(`            -> ${stored}`);
+    done++;
+  }
+  console.log(`\nDone: ${done} replaced. Press Refresh site in the admin to show them at once.`);
+}
+
+main()
+  .catch((e) => {
+    console.error(e);
+    process.exitCode = 1;
+  })
+  .finally(() => prisma.$disconnect());
