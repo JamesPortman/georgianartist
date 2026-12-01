@@ -274,9 +274,14 @@ const FILMS: Film[] = [
     file: "Bridal Veil Falls - making of.mp4",
     productId: "bridal-veil-falls-painting",
     description:
-      "The wide curtain of Bridal Veil Falls at Kagawong, painted one area at a time: the dark limestone ledges massed in first, then the water drawn down over them in long strokes.",
+      "The wide curtain of Bridal Veil Falls at Kagawong in raised paint: the dark limestone ledges and the trees massed in first, then the water drawn down over them in long strokes, every stroke catching the light as it goes down.",
     seconds: 56,
     // Nov 2026: repainted with the D settings and re-filmed by hand; published at -v3.
+    // 1 Dec 2026: repainted to the full standard (Inglis density, the Nov 28
+    // fine-floor and region-trim fixes) and filmed in impasto from the new painting.
+    replace: true,
+    // 6: unused by any earlier cut (the last was -v3), so the CDN can't serve an old file.
+    version: 6,
   },
   {
     id: "inglis-falls",

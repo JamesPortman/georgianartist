@@ -48,6 +48,7 @@ const REPAINTED: Record<string, string> = {
   "lora-bay": "r2",
   "blue-mountain-sunrise-painting": "r2",
   "council-beach": "r2",
+  "bridal-veil-falls-painting": "r2",
 };
 
 /** Product id -> <id>.jpg in DIR. */
