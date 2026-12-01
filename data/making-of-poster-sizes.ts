@@ -43,7 +43,7 @@ export const posterSizes: Record<string, PosterSize> = {
   "lora-bay": { width: 1920, height: 1440 },
   "blue-mountain-trail": { width: 1920, height: 960 },
   "alpine-ski-fall": { width: 1920, height: 1440 },
-  "council-beach": { width: 1920, height: 1440 },
+  "council-beach": { width: 1920, height: 929 },
   "northwinds-beach": { width: 1920, height: 1175 },
   "beaver-river-access": { width: 1920, height: 1440 },
   "blue-mountain-sunset": { width: 1920, height: 1440 },

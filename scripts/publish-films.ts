@@ -259,8 +259,14 @@ const FILMS: Film[] = [
     file: "Council Beach - making of.mp4",
     productId: "council-beach",
     description:
-      "Winter light at Council Beach: the escarpment and treeline blocked in first, then the broken ice worked up under a low sun.",
+      "Winter light at Council Beach in raised paint: the sky, the escarpment and the treeline laid in first in broad strokes, then the broken ice and the open water worked up stroke by stroke under a low sun.",
     seconds: 56,
+    // 1 Dec 2026: repainted to the full standard (Inglis density, the Nov 28
+    // fine-floor and region-trim fixes) and filmed in impasto from the new
+    // painting, with the soundtrack of its earlier panorama cut restored.
+    replace: true,
+    // 6: unused by any earlier cut, so the CDN can't serve an old file from cache.
+    version: 6,
   },
   {
     id: "bridal-veil-falls",

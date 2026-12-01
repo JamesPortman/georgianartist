@@ -54,6 +54,14 @@ for (const vp of VIEWPORTS) {
       test(`${p.name} looks as it did`, async ({ page }) => {
         await page.goto(p.path);
         await settled(page);
+        // Masking hides the banner's words but not how many lines they wrap
+        // to: "Winter" is two letters longer than "Fall", and on 1 Dec 2026
+        // the phone banner went from one line to two, pushing every phone
+        // screenshot down. Hold it at the one-line height the references
+        // were taken at (py-2 + one 20 px line), whatever the season says.
+        await page.addStyleTag({
+          content: "[data-seasonal] { height: 36px !important; overflow: hidden !important; }",
+        });
         await expect(page).toHaveScreenshot(`${p.name}-${vp.name}.png`, {
           // The sale banner names the season and the footer the year: both
           // change with the calendar, not with the code.

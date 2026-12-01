@@ -47,9 +47,10 @@ const DIR = "/Users/jportman/Documents/To make paintings/Impasto product images"
 const REPAINTED: Record<string, string> = {
   "lora-bay": "r2",
   "blue-mountain-sunrise-painting": "r2",
+  "council-beach": "r2",
 };
 
-/** Product id -> <id>.jpg in DIR. Council Beach is added once its repaint is done. */
+/** Product id -> <id>.jpg in DIR. */
 const PRODUCTS = [
   "the-grotto-painting",
   "top-of-blue-mountain",
