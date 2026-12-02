@@ -175,9 +175,14 @@ const FILMS: Film[] = [
     file: "Bruce Trail in the Grey Highlands - making of.mp4",
     productId: "bruce-trail",
     description:
-      "A cascade over moss-covered boulders in the Grey Highlands, painted one area at a time: the mossy rocks massed in first, then the white water run over them and the ferns and foreground stones last.",
+      "A cascade over moss-covered boulders in the Grey Highlands in raised paint: the mossy rocks massed in first, then the white water run over them and the ferns and foreground stones last, every stroke catching the light as it goes down.",
     seconds: 56,
     // Nov 2026: repainted with the D settings and re-filmed by hand; published at -v3.
+    // 2 Dec 2026: repainted to the full standard (Inglis density, the Nov 28
+    // fine-floor and region-trim fixes) and filmed in impasto from the new painting.
+    replace: true,
+    // 6: unused by any earlier cut (the last was -v3), so the CDN can't serve an old file.
+    version: 6,
   },
   {
     id: "bruce-trail-epping",
@@ -234,9 +239,12 @@ const FILMS: Film[] = [
     seconds: 56,
     // 29 Nov 2026: repainted at 3308 x 1654 and Inglis Falls density, with the
     // fine-floor and region-trim fixes.
-    // 4, not 3: the previous cut is at -v3, and a reused path would be served
-    // from the CDN's cache.
-    version: 4, // published 30 Nov 2026
+    // 2 Dec 2026: the impasto cut - the same painting, every stroke lit with its
+    // relief as it goes down, ending on the print itself.
+    replace: true,
+    // 5: the previous cut is at -v4, and a reused path would be served from the
+    // CDN's cache.
+    version: 5,
   },
   {
     id: "alpine-ski-fall",
@@ -264,9 +272,8 @@ const FILMS: Film[] = [
     // 1 Dec 2026: repainted to the full standard (Inglis density, the Nov 28
     // fine-floor and region-trim fixes) and filmed in impasto from the new
     // painting, with the soundtrack of its earlier panorama cut restored.
-    replace: true,
     // 6: unused by any earlier cut, so the CDN can't serve an old file from cache.
-    version: 6,
+    version: 6, // published 2 Dec 2026
   },
   {
     id: "bridal-veil-falls",
@@ -279,9 +286,8 @@ const FILMS: Film[] = [
     // Nov 2026: repainted with the D settings and re-filmed by hand; published at -v3.
     // 1 Dec 2026: repainted to the full standard (Inglis density, the Nov 28
     // fine-floor and region-trim fixes) and filmed in impasto from the new painting.
-    replace: true,
     // 6: unused by any earlier cut (the last was -v3), so the CDN can't serve an old file.
-    version: 6,
+    version: 6, // published 2 Dec 2026
   },
   {
     id: "inglis-falls",
@@ -305,10 +311,9 @@ const FILMS: Film[] = [
     // fine-floor and region-trim fixes.
     // 2 Dec 2026: the impasto cut - the same painting, every stroke lit with its
     // relief as it goes down, ending on the print itself.
-    replace: true,
     // 5: the previous cut is at -v4, and a reused path would be served from the
     // CDN's cache.
-    version: 5,
+    version: 5, // published 2 Dec 2026
   },
   {
     id: "ravenna-canola",
@@ -337,10 +342,9 @@ const FILMS: Film[] = [
     // and Inglis Falls density, with the fine-floor and region-trim fixes.
     // 2 Dec 2026: the impasto cut - the same painting, every stroke lit with its
     // relief as it goes down, ending on the print itself.
-    replace: true,
     // 5: the previous cut is at -v4, and a reused path would be served from the
     // CDN's cache.
-    version: 5,
+    version: 5, // published 2 Dec 2026
   },
   {
     id: "blue-mountain-sunrise",
@@ -352,10 +356,9 @@ const FILMS: Film[] = [
     seconds: 56,
     // 1 Dec 2026: repainted to the full standard (Inglis density, the Nov 28
     // fine-floor and region-trim fixes) and filmed in impasto from the new painting.
-    replace: true,
     // 6: the previous cut is at -v5, and a reused path would be served from the
     // CDN's cache.
-    version: 6,
+    version: 6, // published 2 Dec 2026
   },
   {
     id: "near-killarney",
@@ -415,10 +418,9 @@ const FILMS: Film[] = [
     seconds: 56,
     // 1 Dec 2026: repainted to the full standard (Inglis density, the Nov 28
     // fine-floor and region-trim fixes) and filmed in impasto from the new painting.
-    replace: true,
     // 6: the previous cut is at -v5, and a reused path would be served from the
     // CDN's cache.
-    version: 6,
+    version: 6, // published 2 Dec 2026
   },
 ];
 

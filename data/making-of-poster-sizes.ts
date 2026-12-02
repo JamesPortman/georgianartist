@@ -5,7 +5,7 @@
  * next/image has to reserve the right box before the bytes arrive. A single
  * fixed aspect would be wrong for this catalogue: the films run from 2.5:1
  * panoramas (scenic-caves, 1920x770) through 4:3 to one portrait
- * (bruce-trail-grey-highlands, 1439x1920). Guessing 4:3 for that last one puts
+ * (bruce-trail-grey-highlands, 1440x1920). Guessing 4:3 for that last one puts
  * a painting in a letterbox on its own page.
  *
  * This lives here rather than on the MakingOf row because films are only ever
@@ -47,7 +47,7 @@ export const posterSizes: Record<string, PosterSize> = {
   "northwinds-beach": { width: 1920, height: 1175 },
   "beaver-river-access": { width: 1920, height: 1440 },
   "blue-mountain-sunset": { width: 1920, height: 1440 },
-  "bruce-trail-grey-highlands": { width: 1439, height: 1920 },
+  "bruce-trail-grey-highlands": { width: 1440, height: 1920 },
   "bruce-trail-epping": { width: 1920, height: 1440 },
 };
 
