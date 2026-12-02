@@ -303,9 +303,12 @@ const FILMS: Film[] = [
     seconds: 56,
     // 29 Nov 2026: repainted at 3308 x 1654 and Inglis Falls density, with the
     // fine-floor and region-trim fixes.
-    // 4, not 3: the previous cut is at -v3, and a reused path would be served
-    // from the CDN's cache.
-    version: 4, // published 30 Nov 2026
+    // 2 Dec 2026: the impasto cut - the same painting, every stroke lit with its
+    // relief as it goes down, ending on the print itself.
+    replace: true,
+    // 5: the previous cut is at -v4, and a reused path would be served from the
+    // CDN's cache.
+    version: 5,
   },
   {
     id: "ravenna-canola",
@@ -332,9 +335,12 @@ const FILMS: Film[] = [
     seconds: 56,
     // 29 Nov 2026: repainted at 3308 x 1654 (twice the pixels of the first cut)
     // and Inglis Falls density, with the fine-floor and region-trim fixes.
-    // 4, not 3: the previous cut is at -v3, and a reused path would be served
-    // from the CDN's cache.
-    version: 4, // published 29 Nov 2026
+    // 2 Dec 2026: the impasto cut - the same painting, every stroke lit with its
+    // relief as it goes down, ending on the print itself.
+    replace: true,
+    // 5: the previous cut is at -v4, and a reused path would be served from the
+    // CDN's cache.
+    version: 5,
   },
   {
     id: "blue-mountain-sunrise",
