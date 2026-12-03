@@ -127,7 +127,9 @@ const FILMS: Film[] = [
     // height map), ending on the print itself.
     // 5: earlier cuts sit at -v2 to -v4, and a reused path would be served from
     // the CDN's cache.
-    version: 5, // published 30 Nov 2026
+    // 3 Dec 2026: the film had no soundtrack; now has its own music, made for it.
+    replace: true,
+    version: 6,
   },
   {
     id: "northwinds-beach",
@@ -142,7 +144,11 @@ const FILMS: Film[] = [
     // height map), ending on the print itself.
     // 5: earlier cuts sit at -v2 to -v4, and a reused path would be served from
     // the CDN's cache.
-    version: 5, // published 30 Nov 2026
+    // 3 Dec 2026: repainted to the full standard (Inglis density, the Nov 28
+    // fine-floor and region-trim fixes) and filmed in impasto from the new painting,
+    // with its own music (it never had a soundtrack before).
+    replace: true,
+    version: 6,
   },
   {
     id: "beaver-river-access",
@@ -298,6 +304,11 @@ const FILMS: Film[] = [
       "The Sydenham River dropping off the escarpment south of Owen Sound, worked one area at a time: the centre of the falls first, then the rock ledges and the foreground stones, ending on the raised texture of the print.",
     seconds: 56,
     // Nov 2026: the Inglis Falls D painting (the one printed with texture), re-filmed; published at -v3.
+    // 3 Dec 2026: repainted to the full standard (the Nov 28 fine-floor and
+    // region-trim fixes, painted area by area) and filmed in impasto.
+    replace: true,
+    // 6: unused by any earlier cut (the last was -v3), so the CDN can't serve an old file.
+    version: 6,
   },
   {
     id: "top-of-blue-mountain",
@@ -382,7 +393,10 @@ const FILMS: Film[] = [
     productId: "scenic-caves",
     description:
       "Low winter sun across the groomed trails at Scenic Caves: the bare hardwoods massed in first and the long blue shadows laid across the snow straight after.",
-    seconds: 56,
+    seconds: 56,    // 3 Dec 2026: the film had no soundtrack; now has its own music, made for it.
+    replace: true,
+    // 7: unused by any earlier cut, so the CDN can't serve an old file.
+    version: 7,
   },
   {
     id: "singhampton",
@@ -406,7 +420,10 @@ const FILMS: Film[] = [
     productId: "delphi-point-painting",
     description:
       "Limestone shelves running out into the waves at Delphi Point, the broken autumn sky worked up from the darks.",
-    seconds: 56,
+    seconds: 56,    // 3 Dec 2026: the film had no soundtrack; now has its own music, made for it.
+    replace: true,
+    // 7: unused by any earlier cut, so the CDN can't serve an old file.
+    version: 7,
   },
   {
     id: "lora-bay",

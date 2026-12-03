@@ -50,6 +50,8 @@ const REPAINTED: Record<string, string> = {
   "council-beach": "r2",
   "bridal-veil-falls-painting": "r2",
   "bruce-trail": "r2",
+  "northwinds-beach": "r2",
+  "inglis-falls": "r2",
 };
 
 /** Product id -> <id>.jpg in DIR. */
