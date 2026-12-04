@@ -159,6 +159,11 @@ const FILMS: Film[] = [
       "The lily-pad pool at the Beaver River access point, worked from the back forward: the trunks and far bank first, the sunlit grass along the shore after them, and the pads floated on the water in the last passes.",
     seconds: 56,
     // Nov 2026: repainted and re-filmed by hand; published at -v3.
+    // 4 Dec 2026: repainted to the full standard (Inglis density, the Nov 28
+    // fine-floor and region-trim fixes) and filmed in impasto from the new painting.
+    replace: true,
+    // 7: past every earlier cut (-v3, -v5), so the CDN can't serve an old file.
+    version: 7,
   },
   {
     id: "blue-mountain-sunset",
@@ -233,7 +238,11 @@ const FILMS: Film[] = [
     // height map), ending on the print itself.
     // 5: earlier cuts sit at -v2 to -v4, and a reused path would be served from
     // the CDN's cache.
-    version: 5, // published 30 Nov 2026
+    // 4 Dec 2026: repainted to the full standard (Inglis density, the Nov 28
+    // fine-floor and region-trim fixes) and filmed in impasto from the new painting.
+    replace: true,
+    // 6: unused by any earlier cut (the last was -v5), so the CDN can't serve an old file.
+    version: 6,
   },
   {
     id: "blue-mountain-trail",
@@ -265,7 +274,11 @@ const FILMS: Film[] = [
     // height map), ending on the print itself.
     // 5: earlier cuts sit at -v2 to -v4, and a reused path would be served from
     // the CDN's cache.
-    version: 5, // published 30 Nov 2026
+    // 4 Dec 2026: repainted to the full standard (Inglis density, the Nov 28
+    // fine-floor and region-trim fixes) and filmed in impasto from the new painting.
+    replace: true,
+    // 6: unused by any earlier cut (the last was -v5), so the CDN can't serve an old file.
+    version: 6,
   },
   {
     id: "council-beach",
@@ -339,7 +352,11 @@ const FILMS: Film[] = [
     // height map), ending on the print itself.
     // 5: earlier cuts sit at -v2 to -v4, and a reused path would be served from
     // the CDN's cache.
-    version: 5, // published 30 Nov 2026
+    // 4 Dec 2026: repainted to the full standard (Inglis density, the Nov 28
+    // fine-floor and region-trim fixes) and filmed in impasto from the new painting.
+    replace: true,
+    // 6: unused by any earlier cut (the last was -v5), so the CDN can't serve an old file.
+    version: 6,
   },
   {
     id: "the-grotto",
@@ -384,7 +401,11 @@ const FILMS: Film[] = [
     // height map), ending on the print itself.
     // 5: earlier cuts sit at -v2 to -v4, and a reused path would be served from
     // the CDN's cache.
-    version: 5, // published 30 Nov 2026
+    // 4 Dec 2026: repainted to the full standard (Inglis density, the Nov 28
+    // fine-floor and region-trim fixes) and filmed in impasto from the new painting.
+    replace: true,
+    // 6: unused by any earlier cut (the last was -v5), so the CDN can't serve an old file.
+    version: 6,
   },
   {
     id: "scenic-caves",

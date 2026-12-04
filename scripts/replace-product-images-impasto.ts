@@ -52,6 +52,11 @@ const REPAINTED: Record<string, string> = {
   "bruce-trail": "r2",
   "northwinds-beach": "r2",
   "inglis-falls": "r2",
+  "alpine-ski-fall": "r2",
+  "near-killarney": "r2",
+  "beaver-river-access": "r2",
+  "ravenna-canola-painting": "r2",
+  "peasemarsh": "r2",
 };
 
 /** Product id -> <id>.jpg in DIR. */
