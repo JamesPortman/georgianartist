@@ -45,18 +45,30 @@ const DIR = "/Users/jportman/Documents/To make paintings/Impasto product images"
  * rendering counts as out of date and is replaced once. Add a painting here as its repaint lands.
  */
 const REPAINTED: Record<string, string> = {
-  "lora-bay": "r2",
-  "blue-mountain-sunrise-painting": "r2",
-  "council-beach": "r2",
-  "bridal-veil-falls-painting": "r2",
-  "bruce-trail": "r2",
-  "northwinds-beach": "r2",
-  "inglis-falls": "r2",
-  "alpine-ski-fall": "r2",
-  "near-killarney": "r2",
-  "beaver-river-access": "r2",
-  "ravenna-canola-painting": "r2",
-  "peasemarsh": "r2",
+  // 5 Dec 2026: every rendering remade from the edge-trimmed files (rebelle/edge_trim.py - the
+  // bare-canvas strip Rebelle leaves at the canvas edge cut off colour and height map alike),
+  // so the shop shows exactly what Arius prints. Scenic Caves follows when its repaint lands.
+  "the-grotto-painting": "r3",
+  "top-of-blue-mountain": "r3",
+  "local-farm-painting": "r3",
+  "blue-mountain-trail-painting": "r3",
+  "singhampton": "r3",
+  "bruce-trail-epping": "r3",
+  "inglis-falls": "r3",
+  "bruce-trail": "r3",
+  "bridal-veil-falls-painting": "r3",
+  "beaver-river-access": "r3",
+  "manitoulin-island": "r3",
+  "northwinds-beach": "r3",
+  "lora-bay": "r3",
+  "delphi-point-painting": "r3",
+  "ravenna-canola-painting": "r3",
+  "alpine-ski-fall": "r3",
+  "near-killarney": "r3",
+  "peasemarsh": "r3",
+  "blue-mountain-sunrise-painting": "r3",
+  "blue-mountain-sunset-painting": "r3",
+  "council-beach": "r3",
 };
 
 /** Product id -> <id>.jpg in DIR. */

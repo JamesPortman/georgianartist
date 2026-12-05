@@ -128,8 +128,11 @@ const FILMS: Film[] = [
     // 5: earlier cuts sit at -v2 to -v4, and a reused path would be served from
     // the CDN's cache.
     // 3 Dec 2026: the film had no soundtrack; now has its own music, made for it.
+    // 5 Dec 2026: repainted to the full standard (Inglis density, the Nov 28 fixes,
+    // edge-trimmed) and filmed in impasto from the new painting, with its own music.
     replace: true,
-    version: 6,
+    // 7: unused by any earlier cut, so the CDN can't serve an old file.
+    version: 7,
   },
   {
     id: "northwinds-beach",
@@ -415,7 +418,8 @@ const FILMS: Film[] = [
     description:
       "Low winter sun across the groomed trails at Scenic Caves: the bare hardwoods massed in first and the long blue shadows laid across the snow straight after.",
     seconds: 56,    // 3 Dec 2026: the film had no soundtrack; now has its own music, made for it.
-    replace: true,
+    // 5 Dec 2026: replace flag off - the -v7 music cut is published, and the repaint (running
+    // now) goes up at -v8 once it has been looked at.
     // 7: unused by any earlier cut, so the CDN can't serve an old file.
     version: 7,
   },
@@ -442,9 +446,11 @@ const FILMS: Film[] = [
     description:
       "Limestone shelves running out into the waves at Delphi Point, the broken autumn sky worked up from the darks.",
     seconds: 56,    // 3 Dec 2026: the film had no soundtrack; now has its own music, made for it.
+    // 5 Dec 2026: repainted to the full standard (Inglis density, the Nov 28 fixes,
+    // edge-trimmed) and filmed in impasto from the new painting, with its own music.
     replace: true,
-    // 7: unused by any earlier cut, so the CDN can't serve an old file.
-    version: 7,
+    // 8: unused by any earlier cut, so the CDN can't serve an old file.
+    version: 8,
   },
   {
     id: "lora-bay",
