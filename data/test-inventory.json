@@ -2019,6 +2019,18 @@
         },
         {
           "name": "captionPriceIsStale › flags the old range for every diptych work in the queue"
+        },
+        {
+          "name": "captionRequest › is the plain request for a work never posted"
+        },
+        {
+          "name": "captionRequest › ignores blank captions and the queue's placeholder"
+        },
+        {
+          "name": "captionRequest › includes each earlier caption and asks for a different one"
+        },
+        {
+          "name": "captionRequest › says caption, not captions, for one"
         }
       ]
     },
@@ -2033,6 +2045,18 @@
         },
         {
           "name": "what is posted to Instagram › drafts new posts from paintings only"
+        },
+        {
+          "name": "which works can still be drafted as an image post › rules out a work with an earlier image post of any status, but not one with only reels"
+        },
+        {
+          "name": "which works can still be drafted as an image post › gathers each work's captions, ignoring blank ones and posts with no work"
+        },
+        {
+          "name": "which films still need a reel › returns films whose current file has never been queued as a reel"
+        },
+        {
+          "name": "which films still need a reel › never returns a film with no painting"
         }
       ]
     },

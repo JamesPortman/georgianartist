@@ -12,7 +12,7 @@
  * Then visit /admin/instagram to review and approve them.
  */
 
-import { DRAFTED_PRODUCT_TYPE } from "../../lib/instagram-policy";
+import { captionsByWork, DRAFTED_PRODUCT_TYPE, worksWithImagePost } from "../../lib/instagram-policy";
 import * as dotenv from "dotenv";
 dotenv.config({ path: ".env.local" });
 
@@ -43,15 +43,15 @@ async function main() {
 
   console.log(`\nGenerating ${count} Instagram post captions…\n`);
 
-  // Skip any product that already has a post record — including "skipped"
-  // (skipping is a deliberate "never queue this again" signal) and "posting".
+  // A painting may be posted once as a still image and as reels too, each with
+  // its own caption (lib/instagram-policy.ts). Only an earlier image post, of
+  // any status (skipped means "don't queue this again"), rules a work out here.
   const existing = await prisma.instagramPost.findMany({
     where: { productId: { not: null } },
-    select: { productId: true },
+    select: { productId: true, type: true, caption: true },
   });
-  const usedIds = new Set(
-    existing.map((e) => e.productId).filter((id): id is string => id !== null)
-  );
+  const usedIds = worksWithImagePost(existing);
+  const earlierCaptions = captionsByWork(existing);
 
   // Paintings only: photographs are never posted (lib/instagram-policy.ts).
   // Sold-out work never enters the queue: a caption quotes a price range and
@@ -78,7 +78,7 @@ async function main() {
         description: product.description,
         image: product.image,
       };
-      const caption  = await generateCaption(data);
+      const caption  = await generateCaption(data, earlierCaptions.get(product.id));
       const imageUrl = absoluteImageUrl(product.image);
 
       await prisma.instagramPost.create({

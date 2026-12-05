@@ -456,7 +456,10 @@ export default function ArchitecturePage() {
         <Flow title="Publish to Instagram">
           Only paintings and their making-of reels are posted; photographs never are, and the
           publisher marks any photograph post <Code>skipped</Code> rather than publishing it
-          (<Code>lib/instagram-policy.ts</Code>). Captions are drafted by the Claude API into{" "}
+          (<Code>lib/instagram-policy.ts</Code>). A painting can be posted once as a still image
+          and as reels too; each new caption is shown the work&rsquo;s earlier ones and asked for
+          a different angle. A second button queues a reel for each painting whose current
+          making-of film hasn&rsquo;t been one yet, posting the 4:3 film as the site shows it. Captions are drafted by the Claude API into{" "}
           <Code>pending</Code>; approving one assigns the next free Mon/Wed/Fri slot. The cron
           checks the token, then puts the post back to{" "}
           <Code>pending</Code>{" "}if its work has since been hidden or deleted (so a work taken down

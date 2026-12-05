@@ -13,6 +13,7 @@ import {
   updateCaptionAction,
   regenerateCaptionAction,
   generatePostsAction,
+  generateReelsAction,
   createVotingPostAction,
   publishNowAction,
   returnToQueueAction,
@@ -404,6 +405,21 @@ export default function InstagramQueueClient({
     });
   }
 
+  function generateReels() {
+    setGenMsg(null);
+    startTransition(async () => {
+      const r = await generateReelsAction(6);
+      setGenMsg(
+        r.error
+          ? `Added ${r.added} reels (with errors: ${r.error})`
+          : r.added === 0
+            ? "No new reels: every visible painting's current film is already queued or posted."
+            : `Added ${r.added} reels to the queue.`
+      );
+      router.refresh();
+    });
+  }
+
   const pending  = queue.filter((p) => p.status === "pending");
   const approved = queue.filter((p) => p.status === "approved");
 
@@ -424,6 +440,13 @@ export default function InstagramQueueClient({
             className="text-sm bg-brand text-white px-4 py-2 rounded hover:bg-brand-hover disabled:opacity-50"
           >
             {busy ? "Generating…" : "Generate posts"}
+          </button>
+          <button
+            onClick={generateReels}
+            disabled={busy}
+            className="text-sm bg-brand text-white px-4 py-2 rounded hover:bg-brand-hover disabled:opacity-50"
+          >
+            {busy ? "Generating…" : "Generate reels"}
           </button>
         </div>
       </div>

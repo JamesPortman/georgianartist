@@ -1,6 +1,7 @@
 import { describe, it, expect } from "vitest";
 import {
   buildProductContext,
+  captionRequest,
   captionPriceIsStale,
   priceRangeFor,
   type PostProductData,
@@ -105,5 +106,35 @@ describe("captionPriceIsStale", () => {
     expect(old).not.toBe(fixed);
     expect(captionPriceIsStale(caption(old), sizeType, 0)).toBe(true);
     expect(captionPriceIsStale(caption(fixed), sizeType, 0)).toBe(false);
+  });
+});
+
+// A painting can be posted as an image and as reels, each with its own
+// caption (Dec 2026), so a new caption is shown the earlier ones.
+describe("captionRequest", () => {
+  const p = product("landscape");
+  const base = `Write an Instagram caption for this artwork:\n\n${buildProductContext(p)}`;
+
+  it("is the plain request for a work never posted", () => {
+    expect(captionRequest(p)).toBe(base);
+    expect(captionRequest(p, [])).toBe(base);
+  });
+
+  it("ignores blank captions and the queue's placeholder", () => {
+    expect(captionRequest(p, ["  ", 'Caption pending for "Test Work" — regenerate before approving.'])).toBe(base);
+  });
+
+  it("includes each earlier caption and asks for a different one", () => {
+    const req = captionRequest(p, ["Reel words here.", "Image words here."]);
+    expect(req.startsWith(base)).toBe(true);
+    expect(req).toContain("with the captions below");
+    expect(req).toContain("Write a new one: a different opening line and a different angle on the scene.");
+    expect(req).toContain("Don't reuse their sentences. The price and hashtag rules still apply.");
+    expect(req).toContain("Earlier caption 1:\nReel words here.");
+    expect(req).toContain("Earlier caption 2:\nImage words here.");
+  });
+
+  it("says caption, not captions, for one", () => {
+    expect(captionRequest(p, ["Only one."])).toContain("with the caption below");
   });
 });

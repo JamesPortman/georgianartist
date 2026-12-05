@@ -525,7 +525,26 @@ export function buildProductContext(product: PostProductData): string {
 }
 
 /** Generate a product caption via Claude. */
-export async function generateCaption(product: PostProductData): Promise<string> {
+/**
+ * The request for a caption. When the work has been posted before (as an image
+ * or a reel), its earlier captions are included with an instruction to write a
+ * different one: a painting can be posted both ways, and two posts with the
+ * same words read as a repost. Placeholders are left out.
+ */
+export function captionRequest(product: PostProductData, earlier: string[] = []): string {
+  const base = `Write an Instagram caption for this artwork:\n\n${buildProductContext(product)}`;
+  const previous = earlier.filter((c) => c.trim() && !c.startsWith("Caption pending for"));
+  if (previous.length === 0) return base;
+  return `${base}
+
+This work has been posted on Instagram before, with the caption${previous.length === 1 ? "" : "s"} below. \
+Write a new one: a different opening line and a different angle on the scene. \
+Don't reuse their sentences. The price and hashtag rules still apply.
+
+${previous.map((c, i) => `Earlier caption ${i + 1}:\n${c}`).join("\n\n")}`;
+}
+
+export async function generateCaption(product: PostProductData, earlier: string[] = []): Promise<string> {
   const client = new Anthropic({ apiKey: process.env.ANTHROPIC_API_KEY });
   const hashtags = pickHashtagSet(product.category, product.id);
 
@@ -540,7 +559,7 @@ price in public.
 End with exactly these hashtags (no more, no fewer):
 ${hashtags.join(" ")}`;
 
-  const userPrompt = `Write an Instagram caption for this artwork:\n\n${buildProductContext(product)}`;
+  const userPrompt = captionRequest(product, earlier);
 
   const message = await client.messages.create({
     model: CAPTION_MODEL,

@@ -1,5 +1,5 @@
 import { describe, it, expect } from "vitest";
-import { DRAFTED_PRODUCT_TYPE, isPostableType, NEVER_POSTED_TYPES } from "@/lib/instagram-policy";
+import { captionsByWork, DRAFTED_PRODUCT_TYPE, filmsToReel, isPostableType, NEVER_POSTED_TYPES, worksWithImagePost } from "@/lib/instagram-policy";
 
 describe("what is posted to Instagram", () => {
   it("never a photograph", () => {
@@ -13,5 +13,57 @@ describe("what is posted to Instagram", () => {
 
   it("drafts new posts from paintings only", () => {
     expect(DRAFTED_PRODUCT_TYPE).toBe("painting");
+  });
+});
+
+describe("which works can still be drafted as an image post", () => {
+  it("rules out a work with an earlier image post of any status, but not one with only reels", () => {
+    const used = worksWithImagePost([
+      { productId: "lora-bay", type: "painting" },
+      { productId: "lora-bay", type: "reel" },
+      { productId: "ravenna-canola", type: "reel" },
+      { productId: "skipped-one", type: "painting" },
+      { productId: "old-photo", type: "photograph" },
+      { productId: null, type: "voting" },
+      { productId: "press-thing", type: "press" },
+    ]);
+    expect([...used].sort()).toEqual(["lora-bay", "old-photo", "skipped-one"]);
+  });
+
+  it("gathers each work's captions, ignoring blank ones and posts with no work", () => {
+    const by = captionsByWork([
+      { productId: "lora-bay", caption: "Reel caption" },
+      { productId: "lora-bay", caption: "Image caption" },
+      { productId: "ravenna-canola", caption: "  " },
+      { productId: null, caption: "Vote!" },
+    ]);
+    expect(by.get("lora-bay")).toEqual(["Reel caption", "Image caption"]);
+    expect(by.has("ravenna-canola")).toBe(false);
+    expect([...by.keys()]).toEqual(["lora-bay"]);
+  });
+});
+
+describe("which films still need a reel", () => {
+  const films = [
+    { productId: "lora-bay", videoUrl: "https://blob/making-of/lora-bay-v6.mp4" },
+    { productId: "ravenna-canola", videoUrl: "https://blob/making-of/ravenna-canola-v6.mp4" },
+    { productId: "local-farm-painting", videoUrl: "https://blob/making-of/local-farm-v5.mp4" },
+    { productId: null, videoUrl: "https://blob/making-of/orphan.mp4" },
+  ];
+
+  it("returns films whose current file has never been queued as a reel", () => {
+    const left = filmsToReel(films, [
+      // Lora Bay's reel shows the old film, so the new one still needs a reel.
+      { type: "reel", imageUrl: "https://blob/reels/lora-bay-OLD.mp4" },
+      // Ravenna Canola's current film is already a reel (query string ignored).
+      { type: "reel", imageUrl: "https://blob/making-of/ravenna-canola-v6.mp4?v=1" },
+      // An image post of the same URL doesn't count as a reel.
+      { type: "painting", imageUrl: "https://blob/making-of/local-farm-v5.mp4" },
+    ]);
+    expect(left.map((f) => f.productId)).toEqual(["lora-bay", "local-farm-painting"]);
+  });
+
+  it("never returns a film with no painting", () => {
+    expect(filmsToReel(films, []).map((f) => f.productId)).not.toContain(null);
   });
 });

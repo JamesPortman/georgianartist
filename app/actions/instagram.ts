@@ -1,6 +1,6 @@
 "use server";
 
-import { DRAFTED_PRODUCT_TYPE } from "@/lib/instagram-policy";
+import { captionsByWork, DRAFTED_PRODUCT_TYPE, filmsToReel, worksWithImagePost } from "@/lib/instagram-policy";
 import { revalidatePath } from "next/cache";
 import { prisma } from "@/lib/db";
 import { requireAuth } from "@/app/actions/admin";
@@ -118,13 +118,15 @@ export async function getNeedsReviewAction(): Promise<QueuePost[]> {
 export async function generatePostsAction(count: number = 6): Promise<{ added: number; error?: string }> {
   await requireAuth();
 
-  // Skip any product that already has a post record — including "skipped"
-  // (skipping is a deliberate "never queue this again" signal) and "posting".
+  // A painting may be posted once as a still image and as reels too, each with
+  // its own caption (lib/instagram-policy.ts). Only an earlier image post, of
+  // any status (skipped means "don't queue this again"), rules a work out here.
   const existing = await prisma.instagramPost.findMany({
     where: { productId: { not: null } },
-    select: { productId: true },
+    select: { productId: true, type: true, caption: true },
   });
-  const usedIds = new Set(existing.map((e) => e.productId).filter(Boolean) as string[]);
+  const usedIds = worksWithImagePost(existing);
+  const earlierCaptions = captionsByWork(existing);
 
   // Paintings only: photographs are never posted (lib/instagram-policy.ts).
   // Sold-out work never enters the queue: a caption quotes a price range and
@@ -150,7 +152,7 @@ export async function generatePostsAction(count: number = 6): Promise<{ added: n
         description: product.description,
         image: product.image,
       };
-      const caption  = await generateCaption(productData);
+      const caption  = await generateCaption(productData, earlierCaptions.get(product.id));
       const imageUrl = absoluteImageUrl(product.image);
 
       await prisma.instagramPost.create({
@@ -406,6 +408,76 @@ export async function createVotingPostAction(formData: FormData): Promise<{ erro
   return {};
 }
 
+// ── Generate reels ────────────────────────────────────────────────────────────
+
+/**
+ * Queue a reel for each visible, for-sale painting whose current making-of
+ * film hasn't been queued as a reel yet (filmsToReel), as "pending". The film
+ * is posted as the site shows it, 4:3. The caption is drafted to differ from
+ * the work's earlier captions (its image post and earlier reels).
+ */
+export async function generateReelsAction(count: number = 6): Promise<{ added: number; error?: string }> {
+  await requireAuth();
+
+  const [films, works, existing] = await Promise.all([
+    prisma.makingOf.findMany({
+      where: { visible: true, productId: { not: null } },
+      orderBy: { sortOrder: "asc" },
+      select: { productId: true, videoUrl: true },
+    }),
+    prisma.product.findMany({
+      // Sold-out or hidden work never enters the queue, as for image posts.
+      where: { type: DRAFTED_PRODUCT_TYPE, visible: true, soldOut: false },
+    }),
+    prisma.instagramPost.findMany({
+      where: { productId: { not: null } },
+      select: { productId: true, type: true, caption: true, imageUrl: true },
+    }),
+  ]);
+  const workById = new Map(works.map((w) => [w.id, w]));
+  const earlierCaptions = captionsByWork(existing);
+  const candidates = filmsToReel(films, existing)
+    .filter((f) => workById.has(f.productId!))
+    .slice(0, count);
+
+  let added = 0;
+  const errors: string[] = [];
+  for (const film of candidates) {
+    const product = workById.get(film.productId!)!;
+    try {
+      const caption = await generateCaption(
+        {
+          id: product.id,
+          title: product.title,
+          type: "painting",
+          category: product.category,
+          sizeType: product.sizeType,
+          price: product.price,
+          description: product.description,
+          image: product.image,
+        },
+        earlierCaptions.get(product.id)
+      );
+      await prisma.instagramPost.create({
+        data: {
+          type: "reel",
+          productId: product.id,
+          imageUrl: film.videoUrl,
+          caption,
+          status: "pending",
+          mediaFingerprint: await fetchMediaFingerprint(film.videoUrl),
+        },
+      });
+      added++;
+    } catch (err: unknown) {
+      errors.push(`${product.title}: ${err instanceof Error ? err.message : String(err)}`);
+    }
+  }
+
+  revalidatePath("/admin/instagram");
+  return errors.length ? { added, error: errors.join("; ") } : { added };
+}
+
 // ── Regenerate caption ────────────────────────────────────────────────────────
 
 export async function regenerateCaptionAction(id: string): Promise<{ error?: string }> {
@@ -418,6 +490,13 @@ export async function regenerateCaptionAction(id: string): Promise<{ error?: str
   const product = await prisma.product.findUnique({ where: { id: post.productId } });
   if (!product) return { error: "Product not found" };
 
+  // The work's other posts (its reels, or its image post): the new caption
+  // must not repeat them.
+  const others = await prisma.instagramPost.findMany({
+    where: { productId: post.productId, id: { not: post.id } },
+    select: { caption: true },
+  });
+
   try {
     const caption = await generateCaption({
       id: product.id,
@@ -428,7 +507,7 @@ export async function regenerateCaptionAction(id: string): Promise<{ error?: str
       price: product.price,
       description: product.description,
       image: product.image,
-    });
+    }, others.map((o) => o.caption));
     // Re-baseline: the caption now describes the artwork as it is today, so
     // the fingerprint must move with it. Without this a post held back for a
     // stale caption would stay held even after being fixed.

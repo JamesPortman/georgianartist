@@ -483,8 +483,16 @@ work, the artist approves it, and a cron publishes on a schedule. Nothing publis
   publish by creating a second container for a row in `posting`: that is the one way to post
   twice.
 - **Generating** — `npm run instagram:generate`, or the "Generate posts" button on
-  `/admin/instagram`. Picks visible **paintings** not already queued, asks Claude for a caption, inserts
-  them as `pending`. **Photographs are never posted** (owner's decision, Dec 2026; `lib/instagram-policy.ts`):
+  `/admin/instagram`. Picks visible **paintings** that have no image post yet, asks Claude for a caption, inserts
+  them as `pending`. **A painting may be posted once as a still image and as reels too** (owner's decision,
+  Dec 2026): only an earlier image post (any status) rules a work out (`worksWithImagePost`), and each new or
+  regenerated caption is shown the work's earlier captions and told to write a different one
+  (`captionRequest()` in `lib/instagram.ts`).
+- **Generating reels** — the "Generate reels" button (`generateReelsAction`) queues a `pending` reel for each
+  visible, for-sale painting whose **current** making-of film has not been queued as a reel yet
+  (`filmsToReel()`, judged by the film's file, so a republished film gets a new reel). The film is posted
+  **as the site shows it, 4:3**; Instagram accepts that shape and adds its own bars (owner's choice, Dec 2026).
+  `scripts/instagram/queue-reels.ts` is the older route, from local 9:16 cuts. **Photographs are never posted** (owner's decision, Dec 2026; `lib/instagram-policy.ts`):
   only paintings and their reels are drafted, and `publishQueuedPost` marks any photograph post that
   reaches it `skipped` instead of publishing (and emails from the cron). Voting and press posts, made
   by hand, are unaffected. Server actions in `app/actions/instagram.ts`; caption prompt and Graph API
