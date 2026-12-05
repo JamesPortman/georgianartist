@@ -1,5 +1,6 @@
 "use server";
 
+import { DRAFTED_PRODUCT_TYPE } from "@/lib/instagram-policy";
 import { revalidatePath } from "next/cache";
 import { prisma } from "@/lib/db";
 import { requireAuth } from "@/app/actions/admin";
@@ -125,31 +126,14 @@ export async function generatePostsAction(count: number = 6): Promise<{ added: n
   });
   const usedIds = new Set(existing.map((e) => e.productId).filter(Boolean) as string[]);
 
-  // Fetch candidates — alternate painting / photograph
-  const [paintings, photographs] = await Promise.all([
-    prisma.product.findMany({
-      // Sold-out work never enters the queue: a caption quotes a price range
-      // and invites a purchase, and the cron would publish it weeks later.
-      where: { type: "painting", visible: true, soldOut: false, id: { notIn: [...usedIds] } },
-      orderBy: { sortOrder: "asc" },
-      take: Math.ceil(count * 0.67),
-    }),
-    prisma.product.findMany({
-      where: { type: "photograph", visible: true, soldOut: false, id: { notIn: [...usedIds] } },
-      orderBy: { sortOrder: "asc" },
-      take: Math.ceil(count * 0.33),
-    }),
-  ]);
-
-  // Interleave: painting, painting, photo, painting, painting, photo, …
-  const candidates: typeof paintings = [];
-  const p = [...paintings];
-  const q = [...photographs];
-  while (candidates.length < count && (p.length || q.length)) {
-    for (const next of [p.shift(), p.shift(), q.shift()]) {
-      if (next && candidates.length < count) candidates.push(next);
-    }
-  }
+  // Paintings only: photographs are never posted (lib/instagram-policy.ts).
+  // Sold-out work never enters the queue: a caption quotes a price range and
+  // invites a purchase, and the cron would publish it weeks later.
+  const candidates = await prisma.product.findMany({
+    where: { type: DRAFTED_PRODUCT_TYPE, visible: true, soldOut: false, id: { notIn: [...usedIds] } },
+    orderBy: { sortOrder: "asc" },
+    take: count,
+  });
 
   let added = 0;
   const errors: string[] = [];

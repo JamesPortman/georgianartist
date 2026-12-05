@@ -454,8 +454,11 @@ export default function ArchitecturePage() {
           across products, Instagram posts and films; a file still in use elsewhere is kept.
         </Flow>
         <Flow title="Publish to Instagram">
-          Captions are drafted by the Claude API into <Code>pending</Code>; approving one assigns
-          the next free Mon/Wed/Fri slot. The cron checks the token, then puts the post back to{" "}
+          Only paintings and their making-of reels are posted; photographs never are, and the
+          publisher marks any photograph post <Code>skipped</Code> rather than publishing it
+          (<Code>lib/instagram-policy.ts</Code>). Captions are drafted by the Claude API into{" "}
+          <Code>pending</Code>; approving one assigns the next free Mon/Wed/Fri slot. The cron
+          checks the token, then puts the post back to{" "}
           <Code>pending</Code>{" "}if its work has since been hidden or deleted (so a work taken down
           never posts to a page that 404s), or if the file changed since the caption was written:
           it re-reads the media&rsquo;s etag and length, because a repaint replaces the file behind

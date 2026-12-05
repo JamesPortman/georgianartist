@@ -1,3 +1,4 @@
+import { isPostableType } from "@/lib/instagram-policy";
 import { prisma } from "@/lib/db";
 import {
   createMediaContainer,
@@ -94,6 +95,28 @@ export async function publishQueuedPost(
   // public post can't be taken back; locally (no VERCEL_ENV) is allowed.
   if (process.env.VERCEL_ENV && process.env.VERCEL_ENV !== "production") {
     return { outcome: "failed", error: `Publishing is disabled on ${process.env.VERCEL_ENV} deployments.`, leftPosting: false };
+  }
+
+  // Photographs are never posted (lib/instagram-policy.ts, owner's decision,
+  // December 2026). A photograph post queued before that, or approved by hand,
+  // is skipped rather than published: off the schedule for good, not back in
+  // Pending Review, since there is nothing to fix. Checked first, before
+  // anything is read or claimed.
+  if (!isPostableType(post.type)) {
+    await prisma.instagramPost.update({
+      where: { id: post.id },
+      data: { status: "skipped", scheduledAt: null },
+    });
+    if (source === "cron") {
+      await sendAlert(
+        "Instagram post skipped: photographs are no longer posted",
+        `"${label}" was due to post today, but it is a photograph, and only paintings and their reels are posted now. It was NOT published, and it has been marked Skipped.`
+      );
+    }
+    return {
+      outcome: "held",
+      reason: "Photographs are no longer posted to Instagram, so this post was not published. It has been marked Skipped.",
+    };
   }
 
   // A work can be hidden after its post was approved — taken down, or found to

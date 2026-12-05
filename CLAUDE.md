@@ -483,8 +483,11 @@ work, the artist approves it, and a cron publishes on a schedule. Nothing publis
   publish by creating a second container for a row in `posting`: that is the one way to post
   twice.
 - **Generating** — `npm run instagram:generate`, or the "Generate posts" button on
-  `/admin/instagram`. Picks visible products not already queued, asks Claude for a caption, inserts
-  them as `pending`. Server actions in `app/actions/instagram.ts`; caption prompt and Graph API
+  `/admin/instagram`. Picks visible **paintings** not already queued, asks Claude for a caption, inserts
+  them as `pending`. **Photographs are never posted** (owner's decision, Dec 2026; `lib/instagram-policy.ts`):
+  only paintings and their reels are drafted, and `publishQueuedPost` marks any photograph post that
+  reaches it `skipped` instead of publishing (and emails from the cron). Voting and press posts, made
+  by hand, are unaffected. Server actions in `app/actions/instagram.ts`; caption prompt and Graph API
   calls in `lib/instagram.ts` (model overridable via `ANTHROPIC_MODEL`).
 - **Approving** — `/admin/instagram`, behind the same `ADMIN_PASSWORD` session as the rest of the
   admin. Approving assigns the next free Mon/Wed/Fri slot.

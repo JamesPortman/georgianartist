@@ -109,3 +109,46 @@ describe("publishQueuedPost: posts the check must not block", () => {
     expect(fetchMediaFingerprint).toHaveBeenCalled();
   });
 });
+
+// Photographs are never posted (owner's decision, December 2026). One was
+// already approved for 9 Dec when the rule came in.
+describe("publishQueuedPost: a photograph", () => {
+  it("is skipped, not published, before anything is read or claimed", async () => {
+    const result = await publishQueuedPost(post({ type: "photograph", productId: "top-of-blue-mountain-photo" }), "manual");
+
+    expect(result).toEqual({
+      outcome: "held",
+      reason: "Photographs are no longer posted to Instagram, so this post was not published. It has been marked Skipped.",
+    });
+    expect(updatePost).toHaveBeenCalledTimes(1);
+    expect(updatePost).toHaveBeenCalledWith({
+      where: { id: "post-1" },
+      data: { status: "skipped", scheduledAt: null },
+    });
+    expect(findProduct).not.toHaveBeenCalled();
+    expect(fetchMediaFingerprint).not.toHaveBeenCalled();
+    expect(createMediaContainer).not.toHaveBeenCalled();
+    expect(publishMediaContainer).not.toHaveBeenCalled();
+    expect(sendAlert).not.toHaveBeenCalled();
+  });
+
+  it("emails from the cron, saying what happened and naming the post", async () => {
+    await publishQueuedPost(post({ type: "photograph", productId: "top-of-blue-mountain-photo" }), "cron");
+    expect(sendAlert).toHaveBeenCalledTimes(1);
+    const [subject, body] = sendAlert.mock.calls[0]!;
+    expect(subject).toBe("Instagram post skipped: photographs are no longer posted");
+    expect(body).toContain('"top-of-blue-mountain-photo"');
+    expect(body).toContain("NOT published");
+  });
+
+  it.each(["painting", "reel", "voting", "press"])("lets a %s post through to the usual checks", async (type) => {
+    findProduct.mockResolvedValue({ visible: true });
+    // Stop at the repaint check, the next one after the photograph rule.
+    mediaHasChanged.mockReturnValue(true);
+    const result = await publishQueuedPost(post({ type }), "manual");
+    expect(result.outcome === "held" && result.reason).not.toMatch(/Photographs/);
+    expect(updatePost).not.toHaveBeenCalledWith(expect.objectContaining({ data: expect.objectContaining({ status: "skipped" }) }));
+    expect(findProduct).toHaveBeenCalled();
+    expect(fetchMediaFingerprint).toHaveBeenCalled();
+  });
+});

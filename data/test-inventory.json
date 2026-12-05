@@ -2023,6 +2023,20 @@
       ]
     },
     {
+      "file": "__tests__/instagram-policy.test.ts",
+      "tests": [
+        {
+          "name": "what is posted to Instagram › never a photograph"
+        },
+        {
+          "name": "what is posted to Instagram › paintings, their reels, and the hand-made voting and press posts"
+        },
+        {
+          "name": "what is posted to Instagram › drafts new posts from paintings only"
+        }
+      ]
+    },
+    {
       "file": "__tests__/instagram-publish-flow.test.ts",
       "tests": [
         {
@@ -2143,6 +2157,24 @@
         },
         {
           "name": "publishQueuedPost: posts the check must not block › does not look up a work for a post that isn't tied to one"
+        },
+        {
+          "name": "publishQueuedPost: a photograph › is skipped, not published, before anything is read or claimed"
+        },
+        {
+          "name": "publishQueuedPost: a photograph › emails from the cron, saying what happened and naming the post"
+        },
+        {
+          "name": "publishQueuedPost: a photograph › lets a painting post through to the usual checks"
+        },
+        {
+          "name": "publishQueuedPost: a photograph › lets a reel post through to the usual checks"
+        },
+        {
+          "name": "publishQueuedPost: a photograph › lets a voting post through to the usual checks"
+        },
+        {
+          "name": "publishQueuedPost: a photograph › lets a press post through to the usual checks"
         }
       ]
     },

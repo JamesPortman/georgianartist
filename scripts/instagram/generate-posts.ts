@@ -12,6 +12,7 @@
  * Then visit /admin/instagram to review and approve them.
  */
 
+import { DRAFTED_PRODUCT_TYPE } from "../../lib/instagram-policy";
 import * as dotenv from "dotenv";
 dotenv.config({ path: ".env.local" });
 
@@ -52,32 +53,16 @@ async function main() {
     existing.map((e) => e.productId).filter((id): id is string => id !== null)
   );
 
-  const [paintings, photographs] = await Promise.all([
-    prisma.product.findMany({
-      // Sold-out work never enters the queue: a caption quotes a price range
-      // and invites a purchase, and the cron would publish it weeks later.
-      where: { type: "painting", visible: true, soldOut: false, id: { notIn: [...usedIds] } },
-      orderBy: { sortOrder: "asc" },
-      take: Math.ceil(count * 0.67),
-    }),
-    prisma.product.findMany({
-      where: { type: "photograph", visible: true, soldOut: false, id: { notIn: [...usedIds] } },
-      orderBy: { sortOrder: "asc" },
-      take: Math.ceil(count * 0.33),
-    }),
-  ]);
+  // Paintings only: photographs are never posted (lib/instagram-policy.ts).
+  // Sold-out work never enters the queue: a caption quotes a price range and
+  // invites a purchase, and the cron would publish it weeks later.
+  const candidates = await prisma.product.findMany({
+    where: { type: DRAFTED_PRODUCT_TYPE, visible: true, soldOut: false, id: { notIn: [...usedIds] } },
+    orderBy: { sortOrder: "asc" },
+    take: count,
+  });
 
-  console.log(`Found ${paintings.length} paintings, ${photographs.length} photographs to use.`);
-
-  // Interleave painting, painting, photo
-  const candidates: typeof paintings = [];
-  const p = [...paintings];
-  const q = [...photographs];
-  while (candidates.length < count && (p.length || q.length)) {
-    for (const next of [p.shift(), p.shift(), q.shift()]) {
-      if (next && candidates.length < count) candidates.push(next);
-    }
-  }
+  console.log(`Found ${candidates.length} paintings to use.`);
 
   let added = 0;
   for (const product of candidates) {
