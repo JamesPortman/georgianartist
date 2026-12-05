@@ -1,5 +1,5 @@
 import { describe, it, expect } from "vitest";
-import { currentReelUrl, reelCutPathname, reelIntroArgs, REEL_INTRO_SECONDS } from "@/lib/reel-intro";
+import { currentReelUrl, expectedReelUrl, reelCutPathname, reelIntroArgs, REEL_INTRO_SECONDS } from "@/lib/reel-intro";
 
 const FILM = "https://x.public.blob.vercel-storage.com/making-of/faststart/lora-bay-v6.mp4";
 const CUT = "https://x.public.blob.vercel-storage.com/making-of/reels/lora-bay-v6-intro.mp4";
@@ -67,5 +67,18 @@ describe("the ffmpeg command", () => {
   it("refuses sizes libx264 can't encode", () => {
     expect(() => reelIntroArgs({ ...base, probe: { ...probe, width: 1921 } })).toThrow(/not even/);
     expect(() => reelIntroArgs({ ...base, probe: { ...probe, height: 0 } })).toThrow(/Bad film size/);
+  });
+});
+
+describe("where an uploaded reel cut is looked for", () => {
+  it("is the cut's path on the film's own Blob store", () => {
+    expect(
+      expectedReelUrl(FILM)
+    ).toBe(CUT);
+    expect(expectedReelUrl(`${FILM}?v=3`)).toBe(CUT);
+  });
+
+  it("throws on something that isn't a URL", () => {
+    expect(() => expectedReelUrl("lora-bay-v6.mp4")).toThrow();
   });
 });

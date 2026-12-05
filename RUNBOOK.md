@@ -77,7 +77,9 @@ empty; the script names them, so you can copy them in by hand.
   Page token, confirm it never expires, update `IG_ACCESS_TOKEN`, and redeploy.
 - **"Generate reels" says a film has no reel cut.** Reels open on the finished
   painting, so each film needs its cut. On the Mac (ffmpeg installed):
-  `npm run instagram:reel-cuts -- --commit`, then generate again.
+  `npm run instagram:reel-cuts -- --commit` (it uploads the cuts; its database
+  write only reaches the dev branch), then press "Generate reels", which finds
+  the uploaded cuts and uses them.
 - **A secret leaked.** Rotate it at the provider, update Vercel, redeploy,
   then rerun `npm run secrets:backup`. Deleting it from git is not enough.
 

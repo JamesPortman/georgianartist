@@ -410,13 +410,16 @@ export default function InstagramQueueClient({
     setGenMsg(null);
     startTransition(async () => {
       const r = await generateReelsAction(6);
-      setGenMsg(
-        r.error
-          ? `Added ${r.added} reels (with errors: ${r.error})`
-          : r.added === 0
-            ? "No new reels: every visible painting's current film is already queued or posted."
-            : `Added ${r.added} reels to the queue.`
-      );
+      const cuts = [
+        r.adopted ? `found ${r.adopted} uploaded reel cut${r.adopted === 1 ? "" : "s"}` : "",
+        r.switched ? `switched ${r.switched} queued reel${r.switched === 1 ? "" : "s"} to open on the painting` : "",
+      ].filter(Boolean).join(", ");
+      const main = r.error
+        ? `Added ${r.added} reels (with errors: ${r.error})`
+        : r.added === 0
+          ? "No new reels: every visible painting's current film is already queued or posted."
+          : `Added ${r.added} reels to the queue.`;
+      setGenMsg(cuts ? `${main} Also ${cuts}.` : main);
       router.refresh();
     });
   }

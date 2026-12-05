@@ -500,7 +500,12 @@ work, the artist approves it, and a cron publishes on a schedule. Nothing publis
   without a current cut and switches queued (pending/approved) reels still posting the plain film. A cut's
   Blob path is `making-of/reels/<film file>-intro.mp4`, so `currentReelUrl()` can tell a cut of an older
   film is stale; "Generate reels" skips a film with no current cut and says so, rather than posting it
-  without its opening. The cut is referenced by `releaseBlob()`, the pruner and the backups like the film.
+  without its opening. **The Mac can't reach the production database** (its `DATABASE_URL` is a
+  sensitive Vercel variable, so `vercel env pull` writes a placeholder, and `.env.local` points at a dev
+  branch), so the script's database writes land on the dev branch. "Generate reels" therefore first
+  **adopts uploaded cuts** (`adoptUploadedCuts`): for each film without a current cut it HEADs
+  `expectedReelUrl()` on the film's own Blob store, records the cut if it is there, and switches queued
+  reels still posting the plain film. The upload is what matters; the button does the rest. The cut is referenced by `releaseBlob()`, the pruner and the backups like the film.
   `scripts/instagram/queue-reels.ts` is the older route, from local 9:16 cuts. **Photographs are never posted** (owner's decision, Dec 2026; `lib/instagram-policy.ts`):
   only paintings and their reels are drafted, and `publishQueuedPost` marks any photograph post that
   reaches it `skipped` instead of publishing (and emails from the cron). Voting and press posts, made

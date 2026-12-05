@@ -37,6 +37,16 @@ export function reelCutPathname(videoUrl: string): string {
 }
 
 /**
+ * Where a film's reel cut is uploaded: the same public Blob store as the film,
+ * at reelCutPathname(). Lets the site find a cut uploaded from the Mac whose
+ * database write didn't reach production (adoptUploadedCuts in
+ * app/actions/instagram.ts).
+ */
+export function expectedReelUrl(videoUrl: string): string {
+  return new URL(reelCutPathname(videoUrl), new URL(videoUrl).origin).href;
+}
+
+/**
  * The film's reel cut, if it was made from the film the row holds now; null
  * when there is none or it was cut from an earlier version of the film.
  */

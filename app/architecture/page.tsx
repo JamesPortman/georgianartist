@@ -462,7 +462,9 @@ export default function ArchitecturePage() {
           a different angle. A second button queues a reel for each painting whose current
           making-of film hasn&rsquo;t been one yet, posting the film&rsquo;s reel cut: the
           finished painting held for three seconds, then the 4:3 film (<Code>lib/reel-intro.ts</Code>;
-          cut with ffmpeg on the artist&rsquo;s Mac, never in a function). A posted record can be
+          cut with ffmpeg on the artist&rsquo;s Mac, never in a function; the button finds a cut
+          uploaded from the Mac at its expected Blob path and records it, since the Mac can&rsquo;t
+          reach the production database). A posted record can be
           deleted from the history; that frees the work to be drafted again and leaves Instagram
           untouched. Captions are drafted by the Claude API into{" "}
           <Code>pending</Code>; approving one assigns the next free Mon/Wed/Fri slot. The cron

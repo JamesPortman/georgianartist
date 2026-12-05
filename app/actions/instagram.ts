@@ -1,6 +1,6 @@
 "use server";
 
-import { currentReelUrl } from "@/lib/reel-intro";
+import { currentReelUrl, expectedReelUrl } from "@/lib/reel-intro";
 import { captionsByWork, DRAFTED_PRODUCT_TYPE, filmsToReel, worksWithImagePost } from "@/lib/instagram-policy";
 import { revalidatePath } from "next/cache";
 import { prisma } from "@/lib/db";
@@ -430,6 +430,53 @@ export async function createVotingPostAction(formData: FormData): Promise<{ erro
 // ── Generate reels ────────────────────────────────────────────────────────────
 
 /**
+ * Make the reel cuts already uploaded count: for each film with no current
+ * cut, look for one at its expected Blob URL and record it; then point queued
+ * (pending/approved) reels that still post a plain film at that film's cut.
+ *
+ * Exists because the cuts are made on the Mac, where the production database
+ * can't be reached (its URL is a sensitive Vercel variable), so
+ * `npm run instagram:reel-cuts` may upload a cut without recording it.
+ */
+async function adoptUploadedCuts(
+  films: { id: string; videoUrl: string; reelUrl: string | null }[]
+): Promise<{ adopted: number; switched: number }> {
+  const fileOf = (u: string) => u.split("?")[0];
+  let adopted = 0;
+  for (const film of films) {
+    if (currentReelUrl(film)) continue;
+    let url: string;
+    try {
+      url = expectedReelUrl(film.videoUrl);
+    } catch {
+      continue;
+    }
+    const res = await fetch(url, { method: "HEAD", cache: "no-store" }).catch(() => null);
+    if (!res?.ok) continue;
+    await prisma.makingOf.update({ where: { id: film.id }, data: { reelUrl: url } });
+    film.reelUrl = url;
+    adopted++;
+  }
+
+  let switched = 0;
+  const queued = await prisma.instagramPost.findMany({
+    where: { type: "reel", status: { in: ["pending", "approved"] } },
+    select: { id: true, imageUrl: true },
+  });
+  for (const post of queued) {
+    const film = films.find((f) => fileOf(f.videoUrl) === fileOf(post.imageUrl));
+    const cut = film && currentReelUrl(film);
+    if (!cut) continue;
+    await prisma.instagramPost.update({
+      where: { id: post.id },
+      data: { imageUrl: cut, mediaFingerprint: await fetchMediaFingerprint(cut) },
+    });
+    switched++;
+  }
+  return { adopted, switched };
+}
+
+/**
  * Queue a reel for each visible, for-sale painting whose current making-of
  * film hasn't been queued as a reel yet (filmsToReel), as "pending". What is
  * posted is the film's reel cut: the finished painting for three seconds, then
@@ -438,8 +485,15 @@ export async function createVotingPostAction(formData: FormData): Promise<{ erro
  * without its opening. The caption is drafted to differ from the work's earlier
  * captions (its image post and earlier reels).
  */
-export async function generateReelsAction(count: number = 6): Promise<{ added: number; error?: string }> {
+export async function generateReelsAction(
+  count: number = 6
+): Promise<{ added: number; adopted?: number; switched?: number; error?: string }> {
   await requireAuth();
+
+  const allFilms = await prisma.makingOf.findMany({
+    select: { id: true, videoUrl: true, reelUrl: true },
+  });
+  const { adopted, switched } = await adoptUploadedCuts(allFilms);
 
   const [films, works, existing] = await Promise.all([
     prisma.makingOf.findMany({
@@ -502,7 +556,7 @@ export async function generateReelsAction(count: number = 6): Promise<{ added: n
   }
 
   revalidatePath("/admin/instagram");
-  return errors.length ? { added, error: errors.join("; ") } : { added };
+  return errors.length ? { added, adopted, switched, error: errors.join("; ") } : { added, adopted, switched };
 }
 
 // ── Regenerate caption ────────────────────────────────────────────────────────

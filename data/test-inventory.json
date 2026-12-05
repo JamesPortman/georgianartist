@@ -3336,6 +3336,12 @@
         },
         {
           "name": "the ffmpeg command › refuses sizes libx264 can't encode"
+        },
+        {
+          "name": "where an uploaded reel cut is looked for › is the cut's path on the film's own Blob store"
+        },
+        {
+          "name": "where an uploaded reel cut is looked for › throws on something that isn't a URL"
         }
       ]
     },
