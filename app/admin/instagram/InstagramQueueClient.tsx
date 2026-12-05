@@ -388,6 +388,9 @@ export default function InstagramQueueClient({
   const router   = useRouter();
   const [busy, startTransition] = useTransition();
   const [genMsg, setGenMsg]     = useState<string | null>(null);
+  // Which generate button is running, so only that one says "Generating…";
+  // both stay disabled meanwhile (`busy`), since each refreshes the queue.
+  const [generating, setGenerating] = useState<"posts" | "reels" | null>(null);
 
   function refresh() {
     router.refresh();
@@ -395,6 +398,7 @@ export default function InstagramQueueClient({
 
   function generatePosts() {
     setGenMsg(null);
+    setGenerating("posts");
     startTransition(async () => {
       const r = await generatePostsAction(6);
       setGenMsg(
@@ -408,6 +412,7 @@ export default function InstagramQueueClient({
 
   function generateReels() {
     setGenMsg(null);
+    setGenerating("reels");
     startTransition(async () => {
       const r = await generateReelsAction(6);
       const cuts = [
@@ -457,14 +462,14 @@ export default function InstagramQueueClient({
             disabled={busy}
             className="text-sm bg-brand text-white px-4 py-2 rounded hover:bg-brand-hover disabled:opacity-50"
           >
-            {busy ? "Generating…" : "Generate posts"}
+            {busy && generating === "posts" ? "Generating…" : "Generate posts"}
           </button>
           <button
             onClick={generateReels}
             disabled={busy}
             className="text-sm bg-brand text-white px-4 py-2 rounded hover:bg-brand-hover disabled:opacity-50"
           >
-            {busy ? "Generating…" : "Generate reels"}
+            {busy && generating === "reels" ? "Generating…" : "Generate reels"}
           </button>
         </div>
       </div>
