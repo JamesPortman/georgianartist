@@ -1,5 +1,6 @@
 "use server";
 
+import { currentReelUrl } from "@/lib/reel-intro";
 import { captionsByWork, DRAFTED_PRODUCT_TYPE, filmsToReel, worksWithImagePost } from "@/lib/instagram-policy";
 import { revalidatePath } from "next/cache";
 import { prisma } from "@/lib/db";
@@ -229,6 +230,24 @@ export async function skipPostAction(id: string): Promise<void> {
   revalidatePath("/admin/instagram");
 }
 
+// ── Delete a posted record ────────────────────────────────────────────────────
+
+/**
+ * Remove a "posted" row from the history (Recently Posted's Delete). This
+ * deletes the site's record only: it does not touch the post on Instagram,
+ * which is removed in the app. With the record gone the work counts as never
+ * posted, so "Generate posts" / "Generate reels" may draft it again.
+ *
+ * Posted rows only, in one conditional statement: anything still queued or
+ * mid-publish is skipped or reconciled instead, never deleted from here.
+ */
+export async function deletePostedAction(id: string): Promise<{ error?: string }> {
+  await requireAuth();
+  const { count } = await prisma.instagramPost.deleteMany({ where: { id, status: "posted" } });
+  revalidatePath("/admin/instagram");
+  return count === 1 ? {} : { error: "Only a posted record can be deleted, and this one isn't (or is already gone)." };
+}
+
 // ── Unapprove / move back to pending ─────────────────────────────────────────
 
 export async function unapprovePostAction(id: string): Promise<void> {
@@ -412,9 +431,12 @@ export async function createVotingPostAction(formData: FormData): Promise<{ erro
 
 /**
  * Queue a reel for each visible, for-sale painting whose current making-of
- * film hasn't been queued as a reel yet (filmsToReel), as "pending". The film
- * is posted as the site shows it, 4:3. The caption is drafted to differ from
- * the work's earlier captions (its image post and earlier reels).
+ * film hasn't been queued as a reel yet (filmsToReel), as "pending". What is
+ * posted is the film's reel cut: the finished painting for three seconds, then
+ * the film at the site's 4:3 (lib/reel-intro.ts). A film with no current cut is
+ * reported and left for `npm run instagram:reel-cuts`, rather than posted
+ * without its opening. The caption is drafted to differ from the work's earlier
+ * captions (its image post and earlier reels).
  */
 export async function generateReelsAction(count: number = 6): Promise<{ added: number; error?: string }> {
   await requireAuth();
@@ -423,7 +445,7 @@ export async function generateReelsAction(count: number = 6): Promise<{ added: n
     prisma.makingOf.findMany({
       where: { visible: true, productId: { not: null } },
       orderBy: { sortOrder: "asc" },
-      select: { productId: true, videoUrl: true },
+      select: { productId: true, videoUrl: true, reelUrl: true },
     }),
     prisma.product.findMany({
       // Sold-out or hidden work never enters the queue, as for image posts.
@@ -444,6 +466,11 @@ export async function generateReelsAction(count: number = 6): Promise<{ added: n
   const errors: string[] = [];
   for (const film of candidates) {
     const product = workById.get(film.productId!)!;
+    const reelUrl = currentReelUrl(film);
+    if (!reelUrl) {
+      errors.push(`${product.title}: no reel cut yet (run npm run instagram:reel-cuts -- --commit)`);
+      continue;
+    }
     try {
       const caption = await generateCaption(
         {
@@ -462,10 +489,10 @@ export async function generateReelsAction(count: number = 6): Promise<{ added: n
         data: {
           type: "reel",
           productId: product.id,
-          imageUrl: film.videoUrl,
+          imageUrl: reelUrl,
           caption,
           status: "pending",
-          mediaFingerprint: await fetchMediaFingerprint(film.videoUrl),
+          mediaFingerprint: await fetchMediaFingerprint(reelUrl),
         },
       });
       added++;

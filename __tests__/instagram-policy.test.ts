@@ -63,6 +63,25 @@ describe("which films still need a reel", () => {
     expect(left.map((f) => f.productId)).toEqual(["lora-bay", "local-farm-painting"]);
   });
 
+  it("counts a film as reeled when its current reel cut was queued, but not a cut of an older film", () => {
+    const film = (v: string, cut: string | null) => ({
+      productId: v, videoUrl: `https://blob/making-of/faststart/${v}-v6.mp4`, reelUrl: cut,
+    });
+    const left = filmsToReel(
+      [
+        film("lora-bay", "https://blob/making-of/reels/lora-bay-v6-intro.mp4"),
+        film("peasemarsh", "https://blob/making-of/reels/peasemarsh-v5-intro.mp4"),
+        film("singhampton", null),
+      ],
+      [
+        { type: "reel", imageUrl: "https://blob/making-of/reels/lora-bay-v6-intro.mp4" },
+        // Stale cut on the row (an older film): its queued reel doesn't count.
+        { type: "reel", imageUrl: "https://blob/making-of/reels/peasemarsh-v5-intro.mp4" },
+      ]
+    );
+    expect(left.map((f) => f.productId)).toEqual(["peasemarsh", "singhampton"]);
+  });
+
   it("never returns a film with no painting", () => {
     expect(filmsToReel(films, []).map((f) => f.productId)).not.toContain(null);
   });

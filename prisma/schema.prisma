@@ -138,6 +138,11 @@ model MakingOf {
   videoUrl    String
   /// Final frame — the finished work — so the player isn't a blank box before playback
   posterUrl   String?
+  /// Blob URL of the reel cut: the finished painting (the poster) held for
+  /// three seconds, then the film. What Instagram reels post (lib/reel-intro.ts);
+  /// made by scripts/publish-films.ts or scripts/instagram/make-reel-cuts.ts.
+  /// Its path is derived from videoUrl's file, so a cut of an older film is stale.
+  reelUrl     String?
   /// A line or two about the piece, shown under the player
   description String?
   /// Matches Product.id when the work is on the site; null while it isn't

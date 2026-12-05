@@ -83,12 +83,12 @@ async function referencedUrls(): Promise<Set<string>> {
   const [products, posts, films] = await Promise.all([
     prisma.product.findMany({ select: { image: true, inspirationImage: true, homePhoto: true, mockupImage: true } }),
     prisma.instagramPost.findMany({ select: { imageUrl: true } }),
-    prisma.makingOf.findMany({ select: { videoUrl: true, posterUrl: true } }),
+    prisma.makingOf.findMany({ select: { videoUrl: true, posterUrl: true, reelUrl: true } }),
   ]);
   const urls = [
     ...products.flatMap((p) => [p.image, p.inspirationImage, p.homePhoto, p.mockupImage]),
     ...posts.map((p) => p.imageUrl),
-    ...films.flatMap((f) => [f.videoUrl, f.posterUrl]),
+    ...films.flatMap((f) => [f.videoUrl, f.posterUrl, f.reelUrl]),
   ];
   return new Set(urls.filter((u): u is string => !!u).map((u) => u.split("?")[0]!));
 }

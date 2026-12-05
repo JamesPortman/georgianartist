@@ -9,6 +9,7 @@ import { siteConfig } from "@/data/siteConfig";
 import {
   approvePostAction,
   skipPostAction,
+  deletePostedAction,
   unapprovePostAction,
   updateCaptionAction,
   regenerateCaptionAction,
@@ -420,6 +421,20 @@ export default function InstagramQueueClient({
     });
   }
 
+  function deletePosted(id: string) {
+    if (
+      !confirm(
+        "Delete this record from Recently Posted?\n\nThis does not remove the post from Instagram — delete it there in the app. The work will count as never posted, so it can be drafted again."
+      )
+    ) return;
+    setGenMsg(null);
+    startTransition(async () => {
+      const r = await deletePostedAction(id);
+      if (r.error) setGenMsg(r.error);
+      router.refresh();
+    });
+  }
+
   const pending  = queue.filter((p) => p.status === "pending");
   const approved = queue.filter((p) => p.status === "approved");
 
@@ -560,6 +575,15 @@ export default function InstagramQueueClient({
                   {typeChip(post.type)}
                   <p className="text-xs text-gray-400 mt-1">{fmtDate(post.postedAt)}</p>
                 </div>
+                <button
+                  type="button"
+                  disabled={busy}
+                  aria-label={`Delete the record of this post (${fmtDate(post.postedAt)})`}
+                  onClick={() => deletePosted(post.id)}
+                  className="text-xs text-red-700 border border-red-200 rounded px-2 py-1 hover:bg-red-50 disabled:opacity-50 flex-shrink-0"
+                >
+                  Delete
+                </button>
               </div>
             ))}
           </div>

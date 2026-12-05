@@ -491,12 +491,24 @@ work, the artist approves it, and a cron publishes on a schedule. Nothing publis
 - **Generating reels** — the "Generate reels" button (`generateReelsAction`) queues a `pending` reel for each
   visible, for-sale painting whose **current** making-of film has not been queued as a reel yet
   (`filmsToReel()`, judged by the film's file, so a republished film gets a new reel). The film is posted
-  **as the site shows it, 4:3**; Instagram accepts that shape and adds its own bars (owner's choice, Dec 2026).
+  **at the site's 4:3**; Instagram accepts that shape and adds its own bars (owner's choice, Dec 2026).
+  **Every reel opens on the finished painting for three seconds** (owner's request, 5 Dec 2026): what is
+  posted is the film's **reel cut**, `MakingOf.reelUrl` — the poster, fitted to the film's frame and silent,
+  then the film with its soundtrack (`lib/reel-intro.ts`). Cuts are made with ffmpeg on the Mac, never in a
+  function: `scripts/publish-films.ts` cuts each film as it publishes it (a failed cut warns, the film still
+  publishes), and `npm run instagram:reel-cuts` (dry run; `-- --commit`, `-- --id <film>`) cuts any film
+  without a current cut and switches queued (pending/approved) reels still posting the plain film. A cut's
+  Blob path is `making-of/reels/<film file>-intro.mp4`, so `currentReelUrl()` can tell a cut of an older
+  film is stale; "Generate reels" skips a film with no current cut and says so, rather than posting it
+  without its opening. The cut is referenced by `releaseBlob()`, the pruner and the backups like the film.
   `scripts/instagram/queue-reels.ts` is the older route, from local 9:16 cuts. **Photographs are never posted** (owner's decision, Dec 2026; `lib/instagram-policy.ts`):
   only paintings and their reels are drafted, and `publishQueuedPost` marks any photograph post that
   reaches it `skipped` instead of publishing (and emails from the cron). Voting and press posts, made
   by hand, are unaffected. Server actions in `app/actions/instagram.ts`; caption prompt and Graph API
   calls in `lib/instagram.ts` (model overridable via `ANTHROPIC_MODEL`).
+- **Deleting a posted record** — Recently Posted has **Delete** (`deletePostedAction`, posted rows only, one
+  conditional `deleteMany`). It removes the site's record, **not** the Instagram post (delete that in the
+  app), and with the record gone the work counts as never posted, so it can be drafted again.
 - **Approving** — `/admin/instagram`, behind the same `ADMIN_PASSWORD` session as the rest of the
   admin. Approving assigns the next free Mon/Wed/Fri slot.
 - **Posting** — Vercel Cron `app/api/cron/instagram` (`0 15 * * 1,3,5`) publishes the next approved

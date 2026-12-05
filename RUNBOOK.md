@@ -75,6 +75,9 @@ empty; the script names them, so you can copy them in by hand.
   the variable.
 - **Instagram posting stopped.** The token is probably invalid. Renew the
   Page token, confirm it never expires, update `IG_ACCESS_TOKEN`, and redeploy.
+- **"Generate reels" says a film has no reel cut.** Reels open on the finished
+  painting, so each film needs its cut. On the Mac (ffmpeg installed):
+  `npm run instagram:reel-cuts -- --commit`, then generate again.
 - **A secret leaked.** Rotate it at the provider, update Vercel, redeploy,
   then rerun `npm run secrets:backup`. Deleting it from git is not enough.
 

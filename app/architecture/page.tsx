@@ -336,6 +336,7 @@ export default function ArchitecturePage() {
           </Entity>
           <Entity name="MakingOf" note="Time-lapse films of the paintings">
             <Field k="videoUrl · posterUrl" v="Blob; too large to commit" />
+            <Field k="reelUrl" v="the Instagram cut: finished painting for 3 s, then the film; path derived from videoUrl" />
             <Field k="productId" v="optional; links up when the work exists" />
             <Field k="description · seconds" v="caption and running time" />
             <Field k="visible · sortOrder" v="publishing and order" />
@@ -459,7 +460,11 @@ export default function ArchitecturePage() {
           (<Code>lib/instagram-policy.ts</Code>). A painting can be posted once as a still image
           and as reels too; each new caption is shown the work&rsquo;s earlier ones and asked for
           a different angle. A second button queues a reel for each painting whose current
-          making-of film hasn&rsquo;t been one yet, posting the 4:3 film as the site shows it. Captions are drafted by the Claude API into{" "}
+          making-of film hasn&rsquo;t been one yet, posting the film&rsquo;s reel cut: the
+          finished painting held for three seconds, then the 4:3 film (<Code>lib/reel-intro.ts</Code>;
+          cut with ffmpeg on the artist&rsquo;s Mac, never in a function). A posted record can be
+          deleted from the history; that frees the work to be drafted again and leaves Instagram
+          untouched. Captions are drafted by the Claude API into{" "}
           <Code>pending</Code>; approving one assigns the next free Mon/Wed/Fri slot. The cron
           checks the token, then puts the post back to{" "}
           <Code>pending</Code>{" "}if its work has since been hidden or deleted (so a work taken down
@@ -542,7 +547,10 @@ export default function ArchitecturePage() {
             no film data is downloaded unless asked for. Each film can be hidden or shown at{" "}
             <Code>/admin/films</Code>: a hidden one leaves the Making Of page, its work&rsquo;s
             page and the map, and with none showing the Making Of link leaves the menu and the
-            sitemap.
+            sitemap. Each film also has a <strong>reel cut</strong> for Instagram beside it
+            (<Code>making-of/reels/</Code>), which opens on the finished painting for three
+            seconds; <Code>scripts/publish-films.ts</Code> makes it as it publishes, and{" "}
+            <Code>npm run instagram:reel-cuts</Code> makes any that are missing or stale.
           </li>
           <li>
             <strong>Share images</strong> come from <Code>/api/og-image</Code>, which composes a
@@ -1317,7 +1325,8 @@ export default function ArchitecturePage() {
           <li>
             <strong>The artwork has more than one copy.</strong> The catalogue&rsquo;s images
             are on Blob and in git history; films are uploaded from their local source files by{" "}
-            <Code>scripts/publish-films.ts</Code>.
+            <Code>scripts/publish-films.ts</Code>, and their reel cuts can be remade from the
+            films at any time.
           </li>
           <li>
             <strong>Destructive scripts archive first and default to a dry run.</strong> The Blob

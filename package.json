@@ -31,7 +31,8 @@
     "secrets:backup": "bash scripts/secrets-backup.sh",
     "instagram:generate": "tsx scripts/instagram/generate-posts.ts",
     "instagram:backfill-fingerprints": "tsx scripts/instagram/backfill-fingerprints.ts",
-    "instagram:queue-reels": "tsx scripts/instagram/queue-reels.ts"
+    "instagram:queue-reels": "tsx scripts/instagram/queue-reels.ts",
+    "instagram:reel-cuts": "tsx scripts/instagram/make-reel-cuts.ts"
   },
   "dependencies": {
     "@anthropic-ai/sdk": "^1.12.0",

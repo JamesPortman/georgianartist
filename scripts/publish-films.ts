@@ -4,6 +4,11 @@
  *
  * Run with:  npx tsx scripts/publish-films.ts [--dry-run]
  *
+ * Each film also gets its reel cut for Instagram — the finished painting held
+ * for three seconds, then the film (lib/reel-intro.ts) — uploaded beside it and
+ * stored as reelUrl. A cut that fails is reported, not fatal: the film still
+ * publishes, and `npm run instagram:reel-cuts -- --commit` makes the cut later.
+ *
  * Safe to re-run: a film already in the database is skipped, so nothing is
  * uploaded twice. Writes are single statements (create), never createMany,
  * because the Neon HTTP adapter cannot batch outside a transaction.
@@ -25,6 +30,7 @@ import { PrismaPg } from "@prisma/adapter-pg";
 import { put } from "@vercel/blob";
 import { blobToken } from "./blob-token";
 import { posterSizes } from "../data/making-of-poster-sizes";
+import { publishReelCut } from "./reel-cut";
 
 const DRY = process.argv.includes("--dry-run");
 const VIDEO_DIR = "/Users/jportman/Documents/To make paintings/Final Videos";
@@ -529,16 +535,25 @@ async function main() {
       token: blobToken(),
       access: "public", contentType: "image/jpeg", addRandomSuffix: false, allowOverwrite: true,
     });
+    // Always written, null included: a replaced film must not keep the old
+    // film's cut, which opens on the old painting.
+    let reelUrl: string | null = null;
+    try {
+      reelUrl = await publishReelCut({ filmPath: ready.path, posterPath, videoUrl: video.url });
+      console.log(`            reel cut -> ${reelUrl}`);
+    } catch (e) {
+      console.log(`!! ${f.id}: reel cut failed (${e instanceof Error ? e.message : String(e)}) — run npm run instagram:reel-cuts -- --commit --id ${f.id}`);
+    }
     if (existing) {
       await prisma.makingOf.update({
         where: { id: f.id },
-        data: { videoUrl: video.url, posterUrl: poster.url, description: f.description, seconds: f.seconds },
+        data: { videoUrl: video.url, posterUrl: poster.url, reelUrl, description: f.description, seconds: f.seconds },
       });
       console.log(`            replaced -> ${video.url}`);
     } else {
       await prisma.makingOf.create({
         data: {
-          id: f.id, title: f.title, videoUrl: video.url, posterUrl: poster.url,
+          id: f.id, title: f.title, videoUrl: video.url, posterUrl: poster.url, reelUrl,
           description: f.description, productId: f.productId, seconds: f.seconds,
           visible: true, sortOrder: await nextSortOrder(),
         },

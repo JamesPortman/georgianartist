@@ -6,6 +6,8 @@
  * Pure, so the drafting (app/actions/instagram.ts, scripts/instagram/
  * generate-posts.ts) and the publisher (lib/instagram-publish.ts) share one rule.
  */
+import { currentReelUrl } from "./reel-intro";
+
 export const NEVER_POSTED_TYPES = ["photograph"] as const;
 
 /** Whether a post of this type (InstagramPost.type) may be published. */
@@ -47,14 +49,22 @@ export function captionsByWork(posts: { productId: string | null; caption: strin
  * The making-of films not yet queued as a reel, judged by the film file: a
  * painting whose film is republished gets a new reel, since its earlier reels
  * show the old film. Any reel status counts, skipped included. The film is
- * posted as the site shows it (4:3); Instagram accepts that shape for a reel
- * and adds its own bars (owner's choice, December 2026).
+ * posted at the site's shape (4:3); Instagram accepts that shape for a reel
+ * and adds its own bars (owner's choice, December 2026), opening on the
+ * finished painting for three seconds (the reel cut, lib/reel-intro.ts).
  */
-export function filmsToReel<F extends { productId: string | null; videoUrl: string }>(
+export function filmsToReel<F extends { productId: string | null; videoUrl: string; reelUrl?: string | null }>(
   films: F[],
   posts: { type: string; imageUrl: string }[]
 ): F[] {
   const file = (u: string) => u.split("?")[0];
   const reeled = new Set(posts.filter((p) => p.type === "reel").map((p) => file(p.imageUrl)));
-  return films.filter((f) => f.productId && !reeled.has(file(f.videoUrl)));
+  // A reel posts the film's reel cut (lib/reel-intro.ts), or the plain film if
+  // it was queued before cuts existed; either way this film has been reeled.
+  // A cut of an older film doesn't count: it shows the old painting.
+  return films.filter((f) => {
+    if (!f.productId || reeled.has(file(f.videoUrl))) return false;
+    const cut = currentReelUrl(f);
+    return !(cut && reeled.has(file(cut)));
+  });
 }

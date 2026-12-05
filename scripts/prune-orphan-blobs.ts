@@ -121,7 +121,7 @@ async function collectReferences(): Promise<{ refs: Map<string, string[]>; count
       select: { id: true, image: true, inspirationImage: true, homePhoto: true, mockupImage: true },
     }),
     prisma.instagramPost.findMany({ select: { id: true, status: true, imageUrl: true } }),
-    prisma.makingOf.findMany({ select: { id: true, videoUrl: true, posterUrl: true } }),
+    prisma.makingOf.findMany({ select: { id: true, videoUrl: true, posterUrl: true, reelUrl: true } }),
     prisma.commissionExample.findMany({ select: { id: true, image: true, filmUrl: true, filmPosterUrl: true, photo: true } }),
   ]);
 
@@ -142,6 +142,7 @@ async function collectReferences(): Promise<{ refs: Map<string, string[]>; count
   for (const f of films) {
     add(f.videoUrl, `MakingOf.video:${f.id}`);
     add(f.posterUrl, `MakingOf.poster:${f.id}`);
+    add(f.reelUrl, `MakingOf.reel:${f.id}`);
   }
   for (const c of commissions) {
     add(c.image, `CommissionExample.image:${c.id}`);

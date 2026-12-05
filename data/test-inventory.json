@@ -2056,6 +2056,9 @@
           "name": "which films still need a reel › returns films whose current file has never been queued as a reel"
         },
         {
+          "name": "which films still need a reel › counts a film as reeled when its current reel cut was queued, but not a cut of an older film"
+        },
+        {
           "name": "which films still need a reel › never returns a film with no painting"
         }
       ]
@@ -3304,6 +3307,35 @@
         },
         {
           "name": "login limiter › fails open when the database is down"
+        }
+      ]
+    },
+    {
+      "file": "__tests__/reel-intro.test.ts",
+      "tests": [
+        {
+          "name": "reel cut path › is derived from the film's file name"
+        },
+        {
+          "name": "reel cut path › refuses a URL with no file"
+        },
+        {
+          "name": "whether a film's reel cut is current › is the cut when it was made from the film the row holds"
+        },
+        {
+          "name": "whether a film's reel cut is current › is null for a cut of an earlier film, no cut, or a malformed URL"
+        },
+        {
+          "name": "the ffmpeg command › holds the poster for three seconds, fitted to the film's frame, in front of the film"
+        },
+        {
+          "name": "the ffmpeg command › concats video only when the film has no soundtrack"
+        },
+        {
+          "name": "the ffmpeg command › takes another hold length"
+        },
+        {
+          "name": "the ffmpeg command › refuses sizes libx264 can't encode"
         }
       ]
     },
