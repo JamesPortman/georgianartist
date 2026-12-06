@@ -136,9 +136,8 @@ const FILMS: Film[] = [
     // 3 Dec 2026: the film had no soundtrack; now has its own music, made for it.
     // 5 Dec 2026: repainted to the full standard (Inglis density, the Nov 28 fixes,
     // edge-trimmed) and filmed in impasto from the new painting, with its own music.
-    replace: true,
     // 7: unused by any earlier cut, so the CDN can't serve an old file.
-    version: 7,
+    version: 7, // published 5 Dec 2026
   },
   {
     id: "northwinds-beach",
@@ -156,8 +155,7 @@ const FILMS: Film[] = [
     // 3 Dec 2026: repainted to the full standard (Inglis density, the Nov 28
     // fine-floor and region-trim fixes) and filmed in impasto from the new painting,
     // with its own music (it never had a soundtrack before).
-    replace: true,
-    version: 6,
+    version: 6, // published 5 Dec 2026
   },
   {
     id: "beaver-river-access",
@@ -170,9 +168,8 @@ const FILMS: Film[] = [
     // Nov 2026: repainted and re-filmed by hand; published at -v3.
     // 4 Dec 2026: repainted to the full standard (Inglis density, the Nov 28
     // fine-floor and region-trim fixes) and filmed in impasto from the new painting.
-    replace: true,
     // 7: past every earlier cut (-v3, -v5), so the CDN can't serve an old file.
-    version: 7,
+    version: 7, // published 5 Dec 2026
   },
   {
     id: "blue-mountain-sunset",
@@ -187,7 +184,11 @@ const FILMS: Film[] = [
     // height map), ending on the print itself.
     // 5: earlier cuts sit at -v2 to -v4, and a reused path would be served from
     // the CDN's cache.
-    version: 5, // published 30 Nov 2026
+    // 5 Dec 2026: repainted to the full standard (Inglis density, the Nov 28 fixes,
+    // edge-trimmed) and filmed in impasto from the new painting.
+    replace: true,
+    // 6: unused by any earlier cut (the last was -v5), so the CDN can't serve an old file.
+    version: 6,
   },
   {
     id: "bruce-trail-grey-highlands",
@@ -200,9 +201,8 @@ const FILMS: Film[] = [
     // Nov 2026: repainted with the D settings and re-filmed by hand; published at -v3.
     // 2 Dec 2026: repainted to the full standard (Inglis density, the Nov 28
     // fine-floor and region-trim fixes) and filmed in impasto from the new painting.
-    replace: true,
     // 6: unused by any earlier cut (the last was -v3), so the CDN can't serve an old file.
-    version: 6,
+    version: 6, // published 5 Dec 2026
   },
   {
     id: "bruce-trail-epping",
@@ -249,9 +249,8 @@ const FILMS: Film[] = [
     // the CDN's cache.
     // 4 Dec 2026: repainted to the full standard (Inglis density, the Nov 28
     // fine-floor and region-trim fixes) and filmed in impasto from the new painting.
-    replace: true,
     // 6: unused by any earlier cut (the last was -v5), so the CDN can't serve an old file.
-    version: 6,
+    version: 6, // published 5 Dec 2026
   },
   {
     id: "blue-mountain-trail",
@@ -265,10 +264,9 @@ const FILMS: Film[] = [
     // fine-floor and region-trim fixes.
     // 2 Dec 2026: the impasto cut - the same painting, every stroke lit with its
     // relief as it goes down, ending on the print itself.
-    replace: true,
     // 5: the previous cut is at -v4, and a reused path would be served from the
     // CDN's cache.
-    version: 5,
+    version: 5, // published 5 Dec 2026
   },
   {
     id: "alpine-ski-fall",
@@ -285,9 +283,8 @@ const FILMS: Film[] = [
     // the CDN's cache.
     // 4 Dec 2026: repainted to the full standard (Inglis density, the Nov 28
     // fine-floor and region-trim fixes) and filmed in impasto from the new painting.
-    replace: true,
     // 6: unused by any earlier cut (the last was -v5), so the CDN can't serve an old file.
-    version: 6,
+    version: 6, // published 5 Dec 2026
   },
   {
     id: "council-beach",
@@ -328,9 +325,8 @@ const FILMS: Film[] = [
     // Nov 2026: the Inglis Falls D painting (the one printed with texture), re-filmed; published at -v3.
     // 3 Dec 2026: repainted to the full standard (the Nov 28 fine-floor and
     // region-trim fixes, painted area by area) and filmed in impasto.
-    replace: true,
     // 6: unused by any earlier cut (the last was -v3), so the CDN can't serve an old file.
-    version: 6,
+    version: 6, // published 5 Dec 2026
   },
   {
     id: "top-of-blue-mountain",
@@ -363,9 +359,8 @@ const FILMS: Film[] = [
     // the CDN's cache.
     // 4 Dec 2026: repainted to the full standard (Inglis density, the Nov 28
     // fine-floor and region-trim fixes) and filmed in impasto from the new painting.
-    replace: true,
     // 6: unused by any earlier cut (the last was -v5), so the CDN can't serve an old file.
-    version: 6,
+    version: 6, // published 5 Dec 2026
   },
   {
     id: "the-grotto",
@@ -412,9 +407,8 @@ const FILMS: Film[] = [
     // the CDN's cache.
     // 4 Dec 2026: repainted to the full standard (Inglis density, the Nov 28
     // fine-floor and region-trim fixes) and filmed in impasto from the new painting.
-    replace: true,
     // 6: unused by any earlier cut (the last was -v5), so the CDN can't serve an old file.
-    version: 6,
+    version: 6, // published 5 Dec 2026
   },
   {
     id: "scenic-caves",
@@ -454,9 +448,8 @@ const FILMS: Film[] = [
     seconds: 56,    // 3 Dec 2026: the film had no soundtrack; now has its own music, made for it.
     // 5 Dec 2026: repainted to the full standard (Inglis density, the Nov 28 fixes,
     // edge-trimmed) and filmed in impasto from the new painting, with its own music.
-    replace: true,
     // 8: unused by any earlier cut, so the CDN can't serve an old file.
-    version: 8,
+    version: 8, // published 5 Dec 2026
   },
   {
     id: "lora-bay",
