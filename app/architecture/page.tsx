@@ -119,7 +119,8 @@ export default function ArchitecturePage() {
             remarketing audiences, and no per-country Google domain the CSP could never list),
             plus a first-party tracker
             writing one row per event to Postgres
-            (no raw IP stored), with its own dashboard. The owner&rsquo;s browsers are excluded at
+            (no raw IP stored), with its own dashboard, which lists each visitor&rsquo;s actions in
+            order, the likeliest buyers first. The owner&rsquo;s browsers are excluded at
             ingest, not filtered afterwards.
           </OpsCard>
         </div>

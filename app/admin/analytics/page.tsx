@@ -5,7 +5,8 @@ import Link from "next/link";
 import AnalyticsClient from "./AnalyticsClient";
 import ExcludeBrowser from "./ExcludeBrowser";
 import { getExclusionsAction } from "@/app/actions/analytics";
-import { countryName, fillDailySeries, TREND_DAYS, withViewsTrend } from "@/lib/analytics";
+import { countryName, fillDailySeries, groupActionsByVisitor, TREND_DAYS, withViewsTrend } from "@/lib/analytics";
+import { productPath } from "@/lib/product-path";
 import { siteConfig } from "@/data/siteConfig";
 
 export const metadata = { title: "Analytics | Admin" };
@@ -15,6 +16,8 @@ const RANGES = [7, 30, 90] as const;
 /** A number of days, or everything since the first recorded event. */
 type Range = (typeof RANGES)[number] | "all";
 const DAY_MS = 24 * 60 * 60 * 1000;
+/** Most action events "Actions by visitor" lists for one period. */
+const ACTION_DETAIL_MAX = 1000;
 
 const ACTION_LABELS: Record<string, string> = {
   buy_open: "Buy Now opened",
@@ -91,6 +94,7 @@ export default async function AnalyticsPage({
     productPageRows,
     recent,
     products,
+    actionEvents,
   ] = await Promise.all([
     prisma.analyticsEvent.count({ where: { kind: "pageview", createdAt: cur } }),
     prisma.analyticsEvent.count({ where: { kind: "pageview", createdAt: prev } }),
@@ -163,12 +167,31 @@ export default async function AnalyticsPage({
       orderBy: { createdAt: "desc" },
       take: 50,
     }),
-    prisma.product.findMany({ select: { id: true, title: true } }),
+    prisma.product.findMany({ select: { id: true, title: true, slug: true, type: true } }),
+    // Every action in the period, for "Actions by visitor". Capped so a flood
+    // of bot submissions can't make the page unbounded; the card still counts all.
+    prisma.analyticsEvent.findMany({
+      where: { kind: "action", createdAt: cur },
+      orderBy: { createdAt: "desc" },
+      take: ACTION_DETAIL_MAX,
+      select: {
+        id: true,
+        visitorId: true,
+        createdAt: true,
+        action: true,
+        productId: true,
+        path: true,
+        city: true,
+        country: true,
+        device: true,
+      },
+    }),
   ]);
 
   const exclusions = await getExclusionsAction();
 
   const titleById = new Map(products.map((p) => [p.id, p.title]));
+  const productById = new Map(products.map((p) => [p.id, p]));
   const idFromPath = (p: string) => p.split("/").filter(Boolean).pop() ?? p;
 
   const daily = withViewsTrend(fillDailySeries(dailyRows, seriesStart, days + lead), lead);
@@ -221,6 +244,25 @@ export default async function AnalyticsPage({
     city: e.city,
   }));
 
+  const visitorActions = groupActionsByVisitor(actionEvents).map((g) => ({
+    visitorId: g.visitorId,
+    strongest: g.strongest ? ACTION_LABELS[g.strongest] ?? g.strongest : null,
+    intent: g.intent,
+    events: g.events.map((e) => {
+      const product = e.productId ? productById.get(e.productId) : undefined;
+      return {
+        id: e.id,
+        createdAt: e.createdAt.toISOString(),
+        action: e.action ? ACTION_LABELS[e.action] ?? e.action : "unknown",
+        product: product?.title ?? e.productId,
+        href: product ? productPath(product) : null,
+        path: e.path,
+        place: [e.city, e.country].filter(Boolean).join(", ") || "unknown",
+        device: e.device,
+      };
+    }),
+  }));
+
   return (
     <div className="min-h-screen bg-gray-50">
       <header className="sticky top-0 z-30 bg-brand text-white px-6 py-4 flex items-center justify-between">
@@ -262,6 +304,8 @@ export default async function AnalyticsPage({
           referrers={referrers}
           countries={countries}
           recentEvents={recentEvents}
+          visitorActions={visitorActions}
+          actionsTruncated={actions > actionEvents.length}
         />
         <ExcludeBrowser rows={exclusions} />
       </main>

@@ -254,3 +254,74 @@ export function countryName(code: string): string {
     return code;
   }
 }
+
+/**
+ * How strongly an action signals intent to buy or get in touch, for ordering
+ * the dashboard's "Actions by visitor" list: someone who sent an enquiry comes
+ * before someone who opened Buy Now, who comes before someone who browsed.
+ * Unknown actions rank with browsing; spam ranks last.
+ */
+export const ACTION_INTENT: Record<string, number> = {
+  buy_submit: 6,
+  contact_submit: 5,
+  buy_open: 4,
+  soldout_enquiry: 3,
+  newsletter_submit: 2,
+  product_click: 1,
+  outbound_click: 1,
+  spam_blocked: -1,
+};
+
+export const intentOf = (action: string | null): number => ACTION_INTENT[action ?? ""] ?? 1;
+
+export interface ActionEventRow {
+  visitorId: string;
+  createdAt: Date;
+  action: string | null;
+  productId: string | null;
+  path: string;
+  city: string | null;
+  country: string | null;
+  device: string;
+}
+
+export interface VisitorActions<E extends ActionEventRow = ActionEventRow> {
+  visitorId: string;
+  /** The highest intentOf() among this visitor's actions. */
+  intent: number;
+  /** The action that earned `intent` (the earliest, if several tie). */
+  strongest: string | null;
+  last: Date;
+  /** Oldest first, so the list reads as what they did in order. */
+  events: E[];
+}
+
+/**
+ * The action events of a period, one group per visitor: strongest intent first,
+ * then the most actions, then the most recent. Locations and devices stay on
+ * each event, since one visitor's cookie can travel between them.
+ */
+export function groupActionsByVisitor<E extends ActionEventRow>(events: E[]): VisitorActions<E>[] {
+  const groups = new Map<string, VisitorActions<E>>();
+  const sorted = [...events].sort((a, b) => a.createdAt.getTime() - b.createdAt.getTime());
+  for (const e of sorted) {
+    let g = groups.get(e.visitorId);
+    if (!g) {
+      g = { visitorId: e.visitorId, intent: -Infinity, strongest: null, last: e.createdAt, events: [] };
+      groups.set(e.visitorId, g);
+    }
+    g.events.push(e);
+    g.last = e.createdAt;
+    const i = intentOf(e.action);
+    if (i > g.intent) {
+      g.intent = i;
+      g.strongest = e.action;
+    }
+  }
+  return [...groups.values()].sort(
+    (a, b) =>
+      b.intent - a.intent ||
+      b.events.length - a.events.length ||
+      b.last.getTime() - a.last.getTime(),
+  );
+}

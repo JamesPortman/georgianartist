@@ -41,6 +41,29 @@
       ]
     },
     {
+      "file": "__tests__/analytics-actions-by-visitor.test.ts",
+      "tests": [
+        {
+          "name": "groupActionsByVisitor › returns nothing for no events"
+        },
+        {
+          "name": "groupActionsByVisitor › puts one visitor's events in time order, whatever order they arrive in"
+        },
+        {
+          "name": "groupActionsByVisitor › ranks by intent before number of actions"
+        },
+        {
+          "name": "groupActionsByVisitor › breaks an intent tie on the number of actions, then on recency"
+        },
+        {
+          "name": "groupActionsByVisitor › keeps the earliest of equally strong actions as the strongest"
+        },
+        {
+          "name": "groupActionsByVisitor › ranks spam below everything, and unknown actions as browsing"
+        }
+      ]
+    },
+    {
       "file": "__tests__/analytics-exclusion.test.ts",
       "tests": [
         {

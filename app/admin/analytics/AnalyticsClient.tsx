@@ -30,6 +30,27 @@ interface RecentEvent {
   city: string | null;
 }
 
+interface VisitorActionEvent {
+  id: string;
+  createdAt: string;
+  action: string;
+  /** The work's title, or its id if it no longer exists; null for no work. */
+  product: string | null;
+  /** The work's current page, when it still exists. */
+  href: string | null;
+  path: string;
+  place: string;
+  device: string;
+}
+
+interface VisitorActionGroup {
+  visitorId: string;
+  /** Label of the visitor's strongest action. */
+  strongest: string | null;
+  intent: number;
+  events: VisitorActionEvent[];
+}
+
 interface Props {
   range: number | "all";
   /** First day shown, YYYY-MM-DD (the first recorded event, for "all"). */
@@ -46,16 +67,31 @@ interface Props {
   referrers: BarItem[];
   countries: BarItem[];
   recentEvents: RecentEvent[];
+  /** The period's actions, grouped by visitor, strongest intent first. */
+  visitorActions: VisitorActionGroup[];
+  /** True when the period had more actions than the list could hold. */
+  actionsTruncated: boolean;
 }
 
 const RANGES: (number | "all")[] = [7, 30, 90, "all"];
 
-function Card({ label, value, prev }: { label: string; value: number; prev: number | null }) {
+function Card({
+  label,
+  value,
+  prev,
+  href,
+}: {
+  label: string;
+  value: number;
+  prev: number | null;
+  /** Makes the card a link to the panel that explains the number. */
+  href?: string;
+}) {
   const d = prev === null ? null : pctChange(value, prev);
   const color = !d || d.up === null ? "text-gray-400" : d.up ? "text-green-600" : "text-red-500";
   const arrow = !d || d.up === null ? "" : d.up ? "▲" : "▼";
-  return (
-    <div className="bg-white rounded-lg border border-gray-200 p-4">
+  const body = (
+    <>
       <p className="text-xs uppercase tracking-wide text-gray-400">{label}</p>
       <p className="text-2xl font-semibold text-gray-900 mt-1">{value.toLocaleString()}</p>
       {d && (
@@ -63,7 +99,18 @@ function Card({ label, value, prev }: { label: string; value: number; prev: numb
           {arrow} {d.text} <span className="text-gray-400">vs previous period</span>
         </p>
       )}
-    </div>
+      {href && <p className="text-xs mt-2 text-brand group-hover:underline">See who did what ↓</p>}
+    </>
+  );
+  return href ? (
+    <a
+      href={href}
+      className="group block bg-white rounded-lg border border-gray-200 p-4 hover:border-brand/40 focus-visible:outline focus-visible:outline-2 focus-visible:outline-brand"
+    >
+      {body}
+    </a>
+  ) : (
+    <div className="bg-white rounded-lg border border-gray-200 p-4">{body}</div>
   );
 }
 
@@ -78,9 +125,9 @@ function longDate(iso: string) {
   });
 }
 
-function Panel({ title, children }: { title: string; children: React.ReactNode }) {
+function Panel({ title, id, children }: { title: string; id?: string; children: React.ReactNode }) {
   return (
-    <div className="bg-white rounded-lg border border-gray-200 p-5">
+    <div id={id} className="bg-white rounded-lg border border-gray-200 p-5 scroll-mt-20">
       <h2 className="text-sm font-semibold text-gray-700 mb-4">{title}</h2>
       {children}
     </div>
@@ -101,9 +148,12 @@ export default function AnalyticsClient({
   referrers,
   countries,
   recentEvents,
+  visitorActions,
+  actionsTruncated,
 }: Props) {
   const router = useRouter();
   const [showAll, setShowAll] = useState(false);
+  const [allVisitors, setAllVisitors] = useState(false);
 
   function setRange(r: number | "all") {
     router.push(`/admin/analytics?range=${r}`);
@@ -137,7 +187,12 @@ export default function AnalyticsClient({
       <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
         <Card label="Page views" value={summary.pageviews} prev={compare ? summary.prevPageviews : null} />
         <Card label="Unique visitors" value={summary.uniqueVisitors} prev={compare ? summary.prevUnique : null} />
-        <Card label="Actions" value={summary.actions} prev={compare ? summary.prevActions : null} />
+        <Card
+          label="Actions"
+          value={summary.actions}
+          prev={compare ? summary.prevActions : null}
+          href={summary.actions > 0 ? "#actions" : undefined}
+        />
       </div>
 
       {/* Time series */}
@@ -172,6 +227,26 @@ export default function AnalyticsClient({
           <BarList items={countries} color={BRAND.green} emptyText="No geo data yet." />
         </Panel>
       </div>
+
+      {/* Who did what: the Actions card links here */}
+      <Panel title="Actions by visitor" id="actions">
+        <ActionsByVisitor
+          groups={allVisitors ? visitorActions : visitorActions.slice(0, VISITORS_SHOWN)}
+        />
+        {visitorActions.length > VISITORS_SHOWN && (
+          <button
+            onClick={() => setAllVisitors((s) => !s)}
+            className="mt-3 text-sm text-brand hover:underline"
+          >
+            {allVisitors ? "Show fewer" : `Show all ${visitorActions.length} visitors`}
+          </button>
+        )}
+        {actionsTruncated && (
+          <p className="mt-3 text-xs text-gray-500">
+            Only the most recent actions are listed; the card above counts them all.
+          </p>
+        )}
+      </Panel>
 
       {/* Detail table */}
       <Panel title="Recent activity">
@@ -238,5 +313,79 @@ export default function AnalyticsClient({
         )}
       </Panel>
     </div>
+  );
+}
+
+/** Visitors listed before "Show all". */
+const VISITORS_SHOWN = 10;
+/** intentOf() from Buy Now opened upward: worth following up. */
+const WARM_INTENT = 4;
+
+function shortTime(iso: string) {
+  return new Date(iso).toLocaleString(undefined, {
+    month: "short",
+    day: "numeric",
+    hour: "2-digit",
+    minute: "2-digit",
+  });
+}
+
+function ActionsByVisitor({ groups }: { groups: VisitorActionGroup[] }) {
+  if (groups.length === 0) {
+    return <p className="text-sm text-gray-400 py-6 text-center">No actions in this period.</p>;
+  }
+  return (
+    <ol className="space-y-4">
+      {groups.map((g, i) => {
+        const first = g.events[0];
+        const places = [...new Set(g.events.map((e) => e.place))].join(" / ");
+        const devices = [...new Set(g.events.map((e) => e.device))].join(" / ");
+        const warm = g.intent >= WARM_INTENT;
+        return (
+          <li
+            key={g.visitorId}
+            className={`rounded-md border p-3 ${warm ? "border-brand/30 bg-brand-tint" : "border-gray-100"}`}
+          >
+            <div className="flex flex-wrap items-baseline gap-x-2 gap-y-1 text-sm">
+              <span className="font-medium text-gray-800">Visitor {i + 1}</span>
+              <span className="text-gray-500">
+                {places} · <span className="capitalize">{devices}</span>
+              </span>
+              <span className="text-gray-500">
+                · {g.events.length} {g.events.length === 1 ? "action" : "actions"}
+              </span>
+              {g.strongest && warm && (
+                <span className="inline-block px-1.5 py-0.5 rounded bg-brand text-white text-xs font-medium">
+                  {g.strongest}
+                </span>
+              )}
+              {first && <span className="text-xs text-gray-500 ml-auto">from {shortTime(first.createdAt)}</span>}
+            </div>
+            <ul className="mt-2 space-y-1 text-sm">
+              {g.events.map((e) => (
+                <li key={e.id} className="flex flex-wrap gap-x-2 text-gray-600">
+                  <span className="text-gray-500 whitespace-nowrap tabular-nums">{shortTime(e.createdAt)}</span>
+                  <span>{e.action}</span>
+                  {e.product &&
+                    (e.href ? (
+                      <a
+                        href={e.href}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="text-brand underline underline-offset-2 hover:no-underline"
+                      >
+                        {e.product}
+                      </a>
+                    ) : (
+                      <span className="text-gray-800">{e.product}</span>
+                    ))}
+                  {!e.product && <span className="text-gray-500">on {e.path}</span>}
+                </li>
+              ))}
+            </ul>
+          </li>
+        );
+      })}
+    </ol>
   );
 }

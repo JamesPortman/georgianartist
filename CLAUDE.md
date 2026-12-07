@@ -710,7 +710,7 @@ Google Analytics 4 (ID: `G-KKZVBB0PWX`, set as `analytics.ga4` in `data/siteConf
 There is also a **first-party tracker** — `components/AnalyticsTracker.tsx` posts to
 `app/api/track`, which enriches server-side (UA, Vercel edge geo) and writes one
 `AnalyticsEvent` row. No raw IP is stored; visitors are counted by an anonymous httpOnly
-cookie (`gba_vid`). The dashboard is `/admin/analytics`. Form outcomes don't come
+cookie (`gba_vid`). The dashboard is `/admin/analytics`. Its **Actions** card links to **Actions by visitor**: the period's actions grouped by `gba_vid`, in time order, ranked by intent (`groupActionsByVisitor()` / `ACTION_INTENT` in `lib/analytics.ts`: an enquiry, then Buy Now opened, then browsing; spam last), with Buy Now and up highlighted. A new action name ranks as browsing until it is given a weight there. Form outcomes don't come
 from the tracker: the form routes write them through the same `writeEvent()`
 (see [Public forms](#public-forms)). What the browser may report is one list,
 `BROWSER_ACTIONS` in `lib/analytics.ts`, and `/api/track` builds its allow-list
