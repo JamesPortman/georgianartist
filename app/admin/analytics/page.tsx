@@ -240,7 +240,7 @@ export default async function AnalyticsPage({
     product: e.productId ? titleById.get(e.productId) ?? e.productId : null,
     device: e.device,
     browser: e.browser,
-    country: e.country,
+    country: e.country ? countryName(e.country) : null,
     city: e.city,
   }));
 
@@ -257,7 +257,7 @@ export default async function AnalyticsPage({
         product: product?.title ?? e.productId,
         href: product ? productPath(product) : null,
         path: e.path,
-        place: [e.city, e.country].filter(Boolean).join(", ") || "unknown",
+        place: [e.city, e.country && countryName(e.country)].filter(Boolean).join(", ") || "unknown",
         device: e.device,
       };
     }),
