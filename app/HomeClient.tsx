@@ -6,7 +6,7 @@ import type { Product } from "@/data/products";
 import ProductCard from "@/components/ProductCard";
 import PressStrip from "@/components/PressStrip";
 import Testimonial from "@/components/Testimonial";
-import { SOLD_OUT_FILTER, matchesAvailability, soldOutLast } from "@/lib/availability";
+import { SOLD_OUT_FILTER, matchesAvailability, promotedFirst, soldOutLast } from "@/lib/availability";
 import GalleryGrid from "@/components/GalleryGrid";
 import { siteConfig } from "@/data/siteConfig";
 
@@ -14,11 +14,10 @@ type SortKey = "featured" | "price-desc" | "price-asc" | "name-asc";
 
 function sortProducts(list: Product[], sort: SortKey) {
   return list.slice().sort((a, b) => {
-    // Featured is the catalogue's own order, as the page loaded it: sortOrder,
-    // set by drag-to-reorder in the admin and, since 28 Sep 2026, by visitor
-    // engagement (lib/engagement-rank.ts). It used to regroup by New/Sale/price,
-    // which meant the admin order only ever broke ties. New and On Sale still
-    // have their own filters; sold-out work still goes last (soldOutLast).
+    // Featured: New, then On sale, then the rest, each in the catalogue's own
+    // order (sortOrder: drag-to-reorder in the admin, and visitor engagement,
+    // lib/engagement-rank.ts); see promotedFirst below. Sold-out work still goes
+    // last (soldOutLast).
     if (sort === "featured") return 0;
     if (sort === "price-asc") return a.price - b.price;
     if (sort === "name-asc") return a.title.localeCompare(b.title);
@@ -52,6 +51,7 @@ function GalleryContent({ products, categories }: { products: Product[]; categor
     }),
     activeSort
   ));
+  const shown = activeSort === "featured" ? soldOutLast(promotedFirst(filtered)) : filtered;
 
   function updateParam(key: string, value: string) {
     const params = new URLSearchParams(searchParams.toString());
@@ -117,7 +117,7 @@ function GalleryContent({ products, categories }: { products: Product[]; categor
       </div>
 
       {/* Grid */}
-      {filtered.length === 0 ? (
+      {shown.length === 0 ? (
         <div>
           <p className="text-gray-500 text-sm">No paintings match your search.</p>
           <button
@@ -130,7 +130,7 @@ function GalleryContent({ products, categories }: { products: Product[]; categor
       ) : (
         <GalleryGrid
           heading="Paintings"
-          items={filtered}
+          items={shown}
           labelSoldOut={false}
           render={(product, priority) => (
             <ProductCard key={product.id} product={product} priority={priority} labelSoldOut={false} />

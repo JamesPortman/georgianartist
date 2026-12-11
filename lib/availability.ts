@@ -58,6 +58,18 @@ export function soldOutLast<T extends { soldOut?: boolean }>(items: T[]): T[] {
 }
 
 /**
+ * New work first, then work on sale, then everything else, each group keeping
+ * the order it arrived in (the catalogue's sortOrder): the "Featured" order of
+ * both galleries (the owner's request, Dec 2026). A work that is both new and
+ * on sale counts as new. Applied before `soldOutLast`, which still has the
+ * last word: a sold-out work flagged New does not jump the queue.
+ */
+export function promotedFirst<T extends { isNew?: boolean; onSale?: boolean }>(items: T[]): T[] {
+  const rank = (p: T) => (p.isNew ? 0 : p.onSale ? 1 : 2);
+  return [0, 1, 2].flatMap((r) => items.filter((p) => rank(p) === r));
+}
+
+/**
  * schema.org availability for a work's JSON-LD.
  *
  * Structured data is read by machines that will not notice the "Sold out"

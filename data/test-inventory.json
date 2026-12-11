@@ -335,6 +335,21 @@
         },
         {
           "name": "soldOutLast › does not mutate what it was given"
+        },
+        {
+          "name": "promotedFirst › puts new work first, then work on sale, then the rest, each in its own order"
+        },
+        {
+          "name": "promotedFirst › counts a work that is both new and on sale as new"
+        },
+        {
+          "name": "promotedFirst › leaves a list with nothing promoted as it was, and keeps every item once"
+        },
+        {
+          "name": "promotedFirst › does not change the list it was given"
+        },
+        {
+          "name": "promotedFirst › still lets soldOutLast put a sold-out new work after everything for sale"
         }
       ]
     },
@@ -3988,10 +4003,10 @@
       "file": "e2e/featured-order.spec.ts",
       "tests": [
         {
-          "name": "/: Featured shows the catalogue order, sold-out last"
+          "name": "/: Featured shows New, then On sale, then the catalogue order, sold-out last"
         },
         {
-          "name": "/photographs: Featured shows the catalogue order, sold-out last"
+          "name": "/photographs: Featured shows New, then On sale, then the catalogue order, sold-out last"
         }
       ]
     },

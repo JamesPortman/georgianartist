@@ -4,6 +4,7 @@ import {
   excludesSoldOut,
   matchesAvailability,
   soldOutLast,
+  promotedFirst,
   availabilitySchema,
 } from "../lib/availability";
 
@@ -119,5 +120,44 @@ describe("soldOutLast", () => {
     const input = [w("a", true), w("b")];
     soldOutLast(input);
     expect(input.map((x) => x.id)).toEqual(["a", "b"]);
+  });
+});
+
+describe("promotedFirst", () => {
+  const ids = (l: { id: string }[]) => l.map((p) => p.id);
+  const list = [
+    { id: "plain-a" },
+    { id: "sale-a", onSale: true },
+    { id: "new-a", isNew: true },
+    { id: "plain-b", isNew: false, onSale: false },
+    { id: "both", isNew: true, onSale: true },
+    { id: "sale-b", onSale: true },
+    { id: "new-b", isNew: true },
+  ];
+
+  it("puts new work first, then work on sale, then the rest, each in its own order", () => {
+    expect(ids(promotedFirst(list))).toEqual(["new-a", "both", "new-b", "sale-a", "sale-b", "plain-a", "plain-b"]);
+  });
+
+  it("counts a work that is both new and on sale as new", () => {
+    expect(ids(promotedFirst([{ id: "sale", onSale: true }, { id: "both", isNew: true, onSale: true }]))).toEqual(["both", "sale"]);
+  });
+
+  it("leaves a list with nothing promoted as it was, and keeps every item once", () => {
+    const plain: { id: string; isNew?: boolean }[] = [{ id: "c" }, { id: "a" }, { id: "b" }];
+    expect(ids(promotedFirst(plain))).toEqual(["c", "a", "b"]);
+    expect(promotedFirst(list)).toHaveLength(list.length);
+    expect(promotedFirst([])).toEqual([]);
+  });
+
+  it("does not change the list it was given", () => {
+    const before = ids(list);
+    promotedFirst(list);
+    expect(ids(list)).toEqual(before);
+  });
+
+  it("still lets soldOutLast put a sold-out new work after everything for sale", () => {
+    const out = soldOutLast(promotedFirst([{ id: "plain" }, { id: "gone", isNew: true, soldOut: true }, { id: "fresh", isNew: true }]));
+    expect(ids(out)).toEqual(["fresh", "plain", "gone"]);
   });
 });

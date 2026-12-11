@@ -4,7 +4,7 @@ import { useSearchParams, useRouter } from "next/navigation";
 import type { Photograph } from "@/data/photographs";
 import type { Product } from "@/data/products";
 import ProductCard from "@/components/ProductCard";
-import { SOLD_OUT_FILTER, matchesAvailability, soldOutLast } from "@/lib/availability";
+import { SOLD_OUT_FILTER, matchesAvailability, promotedFirst, soldOutLast } from "@/lib/availability";
 import GalleryGrid from "@/components/GalleryGrid";
 
 type SortKey = "featured" | "price-asc" | "price-desc" | "name-asc";
@@ -27,7 +27,8 @@ function toProduct(p: Photograph): Product {
 
 function sortPhotographs(list: Photograph[], sort: SortKey) {
   return list.slice().sort((a, b) => {
-    // The catalogue's own order (sortOrder), as for the paintings — see HomeClient.
+    // Featured: New, then On sale, then the rest (promotedFirst below), as for
+    // the paintings — see HomeClient.
     if (sort === "featured") return 0;
     if (sort === "price-desc") return b.price - a.price;
     if (sort === "name-asc") return a.title.localeCompare(b.title);
@@ -68,6 +69,7 @@ export default function PhotographsClient({
     }),
     activeSort
   ));
+  const shown = activeSort === "featured" ? soldOutLast(promotedFirst(filtered)) : filtered;
 
   return (
     <div className="max-w-6xl mx-auto px-4 py-10">
@@ -115,7 +117,7 @@ export default function PhotographsClient({
         </select>
       </div>
 
-      {filtered.length === 0 ? (
+      {shown.length === 0 ? (
         <div>
           <p className="text-gray-500 text-sm">
             {activeCategory === SOLD_OUT_FILTER
@@ -132,7 +134,7 @@ export default function PhotographsClient({
       ) : (
         <GalleryGrid
           heading="All photographs"
-          items={filtered}
+          items={shown}
           soldOutView={activeCategory === SOLD_OUT_FILTER}
           render={(photo, priority) => (
             <ProductCard key={photo.id} product={toProduct(photo)} basePath="/photographs" priority={priority} />
