@@ -51,7 +51,7 @@ export default async function LocationsPage({
   return (
     <div className="max-w-5xl mx-auto px-4 py-12">
       <h1 className="text-3xl font-semibold text-gray-800 mb-2">Locations</h1>
-      <p className="text-gray-600 leading-relaxed max-w-2xl mb-8">
+      <p className="text-gray-600 leading-relaxed mb-6">
         Every piece is rooted in a real place: a beach, a bend in the Beaver River, a trail along
         the escarpment. Here is where {places.length} of them were made, from the Blue Mountains and
         the Beaver Valley out to Manitoulin and the tip of the Bruce Peninsula. Where a painting and
