@@ -3580,22 +3580,22 @@
       "file": "__tests__/showcase.test.ts",
       "tests": [
         {
-          "name": "distinctShowcases › gives every gift-shop card a different work"
+          "name": "randomShowcases › gives every gift-shop card a different work"
         },
         {
-          "name": "distinctShowcases › uses the calendar's chosen painting while it's for sale"
+          "name": "randomShowcases › follows the random numbers it is given"
         },
         {
-          "name": "distinctShowcases › falls back to an automatic pick once that painting is hidden or sold out"
+          "name": "randomShowcases › changes between visits"
         },
         {
-          "name": "distinctShowcases › is stable: the same catalogue gives the same picks"
+          "name": "randomShowcases › can show every work, not only the first few"
         },
         {
-          "name": "distinctShowcases › repeats only when there are fewer works than cards, and never crashes on none"
+          "name": "randomShowcases › repeats only when there are fewer works than cards, and never crashes on none"
         },
         {
-          "name": "distinctShowcases › names the preference by product id, never by image path"
+          "name": "randomShowcases › does not change the list it was given"
         }
       ]
     },

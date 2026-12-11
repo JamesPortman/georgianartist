@@ -3,7 +3,7 @@ import Link from "next/link";
 import Image from "next/image";
 import { giftShopProducts } from "@/data/giftShop";
 import { siteConfig } from "@/data/siteConfig";
-import { distinctShowcases, getVisibleWorks } from "@/lib/showcase";
+import { getVisibleWorks, randomShowcases } from "@/lib/showcase";
 
 export const metadata: Metadata = {
   title: `Gift Shop | ${siteConfig.brand}`,
@@ -18,10 +18,8 @@ export const dynamic = "force-dynamic";
 
 export default async function GiftShopPage() {
   const works = await getVisibleWorks(undefined, { forSale: true });
-  const thumbs = distinctShowcases(
-    works,
-    giftShopProducts.map((p) => ({ key: p.id, preferred: p.showcase }))
-  );
+  // A different set of works on every visit (lib/showcase.ts randomShowcases).
+  const thumbs = randomShowcases(works, giftShopProducts.length);
   return (
     <div className="max-w-6xl mx-auto px-4 py-12">
       <div className="text-center mb-10">
@@ -40,7 +38,8 @@ export default async function GiftShopPage() {
           return (
             <Link key={product.id} href={product.href} className="block">
               <div className="relative bg-white border border-gray-200 rounded-sm overflow-hidden group transition-shadow hover:shadow-md">
-                <div className="relative w-full aspect-[4/3] bg-gray-100">
+                {/* data-rotating: the visual regression test masks it (it changes per visit). */}
+                <div data-rotating className="relative w-full aspect-[4/3] bg-gray-100">
                   {thumb && (
                     <Image
                       src={thumb.image}

@@ -65,7 +65,8 @@ for (const vp of VIEWPORTS) {
         await expect(page).toHaveScreenshot(`${p.name}-${vp.name}.png`, {
           // The sale banner names the season and the footer the year: both
           // change with the calendar, not with the code.
-          mask: [page.locator("[data-seasonal]"), page.locator("footer")],
+          // The gift shop's example images change on every visit (data-rotating).
+          mask: [page.locator("[data-seasonal]"), page.locator("footer"), page.locator("[data-rotating]")],
         });
       });
     }

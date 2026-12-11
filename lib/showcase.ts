@@ -62,35 +62,27 @@ export function showcaseFor(works: Showcase[], key: string): Showcase | null {
 }
 
 /**
- * One work per slot, all different — for a row of cards, where the same
- * painting twice looks like a mistake (the gift shop once showed the same
- * farm on two of its three cards). A slot's `preferred` work is used while it
- * is in `works` (visible, and for sale if the caller asked); the rest get
- * their deterministic pick, stepping past anything already taken. Repeats only
- * when there are fewer works than slots.
+ * `count` different works, chosen at random: the gift shop's three cards show a
+ * new set on every visit (the owner's request, Dec 2026). It used to be a fixed,
+ * deterministic pick with a preferred painting for the calendar. The page renders
+ * per request on the server, so there is no flicker between server and browser,
+ * and each image is still cached on its own. Repeats only when there are fewer
+ * works than cards; `random` is injectable for tests.
  */
-export function distinctShowcases(
+export function randomShowcases(
   works: Showcase[],
-  slots: { key: string; preferred?: string }[]
+  count: number,
+  random: () => number = Math.random,
 ): (Showcase | null)[] {
-  if (!works.length) return slots.map(() => null);
-  const taken = new Set<string>();
-  const chosen: (Showcase | null)[] = slots.map(({ preferred }) => {
-    const hit = preferred ? works.find((w) => w.id === preferred && !taken.has(w.id)) : undefined;
-    if (hit) taken.add(hit.id);
-    return hit ?? null;
-  });
-  return slots.map(({ key }, i) => {
-    const hit = chosen[i];
-    if (hit) return hit;
-    const start = pick(key, works.length);
-    for (let step = 0; step < works.length; step++) {
-      const w = works[(start + step) % works.length];
-      if (w && !taken.has(w.id)) {
-        taken.add(w.id);
-        return w;
-      }
-    }
-    return works[start] ?? null;
-  });
+  if (!works.length) return Array.from({ length: count }, () => null);
+  const pool = [...works];
+  // A partial Fisher-Yates shuffle: the first `count` places end up a uniform
+  // random selection without repeats.
+  for (let i = 0; i < Math.min(count, pool.length); i++) {
+    const j = i + Math.floor(random() * (pool.length - i));
+    const a = pool[i]!;
+    pool[i] = pool[j]!;
+    pool[j] = a;
+  }
+  return Array.from({ length: count }, (_, i) => pool[i % pool.length] ?? null);
 }
