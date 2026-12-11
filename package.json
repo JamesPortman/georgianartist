@@ -35,8 +35,8 @@
     "instagram:reel-cuts": "tsx scripts/instagram/make-reel-cuts.ts"
   },
   "dependencies": {
-    "@anthropic-ai/sdk": "^1.12.0",
-    "@neondatabase/serverless": "^1.2.1",
+    "@anthropic-ai/sdk": "^1.14.0",
+    "@neondatabase/serverless": "^1.2.2",
     "@prisma/adapter-neon": "^7.10.1",
     "@prisma/adapter-pg": "^7.10.1",
     "@prisma/client": "^7.10.1",
@@ -52,20 +52,20 @@
     "pg": "^8.23.1",
     "react": "19.3.1",
     "react-dom": "19.3.1",
-    "resend": "^6.39.0",
-    "sharp": "^0.35.5"
+    "resend": "^6.41.0",
+    "sharp": "^0.35.6"
   },
   "devDependencies": {
-    "@axe-core/playwright": "^4.14.0",
+    "@axe-core/playwright": "^4.14.1",
     "@playwright/test": "^1.65.1",
     "@stryker-mutator/core": "^10.1.1",
     "@tailwindcss/postcss": "^4.3.5",
     "@testing-library/dom": "^10.4.2",
     "@testing-library/react": "^16.3.3",
-    "@types/leaflet": "^1.9.22",
-    "@types/node": "^24.19.2",
+    "@types/leaflet": "^1.9.23",
+    "@types/node": "^24.19.4",
     "@types/pg": "^8.23.1",
-    "@types/react": "^19.3.0",
+    "@types/react": "^19.3.3",
     "@types/react-dom": "^19.3.0",
     "@types/ws": "^8.18.2",
     "@vitejs/plugin-react": "^6.3.0",
@@ -78,8 +78,8 @@
     "tailwindcss": "^4.3.3",
     "tsx": "^4.23.15",
     "typescript": "^6",
-    "vitest": "^5.1.1",
-    "ws": "^8.23.0"
+    "vitest": "^5.1.2",
+    "ws": "^8.23.1"
   },
   "overrides": {
     "typed-rest-client": {
