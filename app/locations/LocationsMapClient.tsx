@@ -98,7 +98,11 @@ export default function LocationsMapClient({
       const L = (await import("leaflet")).default;
       if (cancelled || !holder.current) return;
 
-      map = L.map(holder.current, { scrollWheelZoom: false });
+      // zoomSnap 0.1: fitBounds can stop between whole zoom levels, so the
+      // collection fills the map rather than rounding down a level and leaving
+      // a wide empty margin (owner's request, Dec 2026). The +/- buttons still
+      // step a whole level.
+      map = L.map(holder.current, { scrollWheelZoom: false, zoomSnap: 0.1, zoomDelta: 1 });
       L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
         attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
         maxZoom: 18,
@@ -151,7 +155,8 @@ export default function LocationsMapClient({
         markers[target]?.openPopup();
         setActive(loc.key);
       } else {
-        map.fitBounds(group.getBounds(), { padding: [40, 40] });
+        // Padding: enough for the largest pin (20 px) to sit inside the edge.
+        map.fitBounds(group.getBounds(), { padding: [20, 20] });
       }
       // Keep a reference so the list can drive the map
       const el = holder.current as HTMLDivElement & { _map?: unknown; _markers?: unknown };
