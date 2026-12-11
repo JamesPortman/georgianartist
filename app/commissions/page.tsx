@@ -4,6 +4,7 @@ import { siteConfig } from "@/data/siteConfig";
 import { COMMISSION_TERMS } from "@/lib/commissions";
 import CommissionExamples from "./CommissionExamples";
 import CommissionRequestForm from "./CommissionRequestForm";
+import Testimonial from "@/components/Testimonial";
 
 export const metadata: Metadata = {
   title: `Commissions | ${siteConfig.brand}`,
@@ -57,6 +58,8 @@ export default async function CommissionsPage() {
       <div className="max-w-2xl">
         <CommissionRequestForm />
       </div>
+
+      <Testimonial />
     </div>
   );
 }

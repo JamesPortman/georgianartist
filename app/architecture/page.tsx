@@ -497,8 +497,9 @@ export default function ArchitecturePage() {
         <Flow title="Sell out an edition">
           <Code>soldOut</Code> is distinct from <Code>visible</Code>: a sold-out work keeps its page
           and stays indexed, its JSON-LD availability becomes <Code>SoldOut</Code>, prices and the
-          order form give way to an enquiry panel, and it moves to its own section at the end of
-          the gallery and out of the gift shop.
+          order form give way to an enquiry panel, and it leaves the gift shop. In the paintings
+          gallery it sits at the end, unlabelled (no badge, price or filter); the photographs
+          gallery gives it its own &ldquo;Sold out&rdquo; section.
         </Flow>
       </Section>
 

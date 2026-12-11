@@ -1,7 +1,7 @@
 import { siteConfig } from "@/data/siteConfig";
 
 /**
- * A collector's words, under the gallery.
+ * A collector's words, under the gallery and at the foot of Commissions.
  *
  * A component rather than markup inside HomeClient, for the same reason
  * PressStrip is one: it is somebody else's words, it is optional, and a fork

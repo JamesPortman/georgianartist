@@ -10,8 +10,10 @@
  * kept the shop grid purely buyable, but it also hid the site's best evidence:
  * collectors' photos of paintings in their homes exist only on sold-out work,
  * so the most persuasive thing on the site sat behind a dropdown. It now
- * follows the work for sale, marked, and never interleaved with it — whatever
- * sort is chosen, `soldOutLast` puts it at the end.
+ * follows the work for sale, never interleaved with it — whatever sort is
+ * chosen, `soldOutLast` puts it at the end. The photographs gallery marks it
+ * and offers the Sold-out filter; the paintings gallery does neither (the
+ * owner's decision, Dec 2026) and treats an old ?category=__soldout__ as All.
  *
  * It lives here rather than inline in the two gallery clients because those
  * clients filter differently — the paintings grid has New and Sale pseudo-
@@ -53,23 +55,6 @@ export function matchesAvailability(
  */
 export function soldOutLast<T extends { soldOut?: boolean }>(items: T[]): T[] {
   return [...items.filter((p) => !p.soldOut), ...items.filter((p) => p.soldOut)];
-}
-
-/**
- * Sold-out works a search would match.
- *
- * Powers the "nothing matched, but N sold pieces did" hint, which now only
- * applies in views that leave sold-out work out (New, On sale) — everywhere
- * else those works are already in the grid. Someone searching for a painting
- * they saw in a friend's kitchen is exactly who the archive is for.
- */
-export function soldOutMatches<T extends { soldOut?: boolean; title: string }>(
-  items: T[],
-  query: string
-): T[] {
-  const q = query.trim().toLowerCase();
-  if (!q) return [];
-  return items.filter((p) => p.soldOut && p.title.toLowerCase().includes(q));
 }
 
 /**

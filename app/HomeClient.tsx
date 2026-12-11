@@ -6,13 +6,7 @@ import type { Product } from "@/data/products";
 import ProductCard from "@/components/ProductCard";
 import PressStrip from "@/components/PressStrip";
 import Testimonial from "@/components/Testimonial";
-import {
-  SOLD_OUT_FILTER,
-  excludesSoldOut,
-  matchesAvailability,
-  soldOutLast,
-  soldOutMatches,
-} from "@/lib/availability";
+import { SOLD_OUT_FILTER, matchesAvailability, soldOutLast } from "@/lib/availability";
 import GalleryGrid from "@/components/GalleryGrid";
 import { siteConfig } from "@/data/siteConfig";
 
@@ -35,7 +29,12 @@ function sortProducts(list: Product[], sort: SortKey) {
 function GalleryContent({ products, categories }: { products: Product[]; categories: string[] }) {
   const searchParams = useSearchParams();
   const router = useRouter();
-  const activeCategory = searchParams.get("category");
+  // The paintings gallery has no Sold out filter or labels (the owner's
+  // decision, Dec 2026): sold-out work sits unmarked at the end of the grid,
+  // and its own page says the edition is sold out. An old ?category=__soldout__
+  // link shows the whole gallery rather than an unlabelled archive.
+  const requested = searchParams.get("category");
+  const activeCategory = requested === SOLD_OUT_FILTER ? null : requested;
   const activeSort = (searchParams.get("sort") ?? "featured") as SortKey;
   const searchQuery = searchParams.get("q") ?? "";
 
@@ -47,19 +46,12 @@ function GalleryContent({ products, categories }: { products: Product[]; categor
       if (!matchesAvailability(p, activeCategory)) return false;
       if (activeCategory === "__new__") return !!p.isNew;
       if (activeCategory === "__sale__") return !!p.onSale;
-      const matchesCategory =
-        !activeCategory || activeCategory === SOLD_OUT_FILTER || p.category === activeCategory;
+      const matchesCategory = !activeCategory || p.category === activeCategory;
       const matchesSearch = !searchQuery || p.title.toLowerCase().includes(searchQuery.toLowerCase());
       return matchesCategory && matchesSearch;
     }),
     activeSort
   ));
-
-  // Sold-out works the current search would have found in a view that leaves
-  // them out (New, On sale). Everywhere else they are already in the grid.
-  const alsoSoldOut = excludesSoldOut(activeCategory)
-    ? soldOutMatches(products, searchQuery)
-    : [];
 
   function updateParam(key: string, value: string) {
     const params = new URLSearchParams(searchParams.toString());
@@ -103,7 +95,6 @@ function GalleryContent({ products, categories }: { products: Product[]; categor
           <option value="">All</option>
           <option value="__new__">✦ New Arrivals</option>
           <option value="__sale__">★ On Sale</option>
-          <option value={SOLD_OUT_FILTER}>✕ Sold Out</option>
           {categories.map((cat) => (
             <option key={cat} value={cat}>{cat}</option>
           ))}
@@ -128,24 +119,7 @@ function GalleryContent({ products, categories }: { products: Product[]; categor
       {/* Grid */}
       {filtered.length === 0 ? (
         <div>
-          <p className="text-gray-500 text-sm">
-            {activeCategory === SOLD_OUT_FILTER
-              ? "Nothing in the archive yet."
-              : "No paintings match your search."}
-          </p>
-          {alsoSoldOut.length > 0 && (
-            <p className="mt-2 text-sm text-gray-600">
-              {alsoSoldOut.length === 1
-                ? "One sold-out piece matches: "
-                : `${alsoSoldOut.length} sold-out pieces match: `}
-              <button
-                onClick={() => updateParam("category", SOLD_OUT_FILTER)}
-                className="text-brand underline underline-offset-2 hover:no-underline"
-              >
-                see the archive
-              </button>
-            </p>
-          )}
+          <p className="text-gray-500 text-sm">No paintings match your search.</p>
           <button
             onClick={() => router.replace("/", { scroll: false })}
             className="mt-2 text-sm text-brand hover:underline"
@@ -157,8 +131,10 @@ function GalleryContent({ products, categories }: { products: Product[]; categor
         <GalleryGrid
           heading="Paintings"
           items={filtered}
-          soldOutView={activeCategory === SOLD_OUT_FILTER}
-          render={(product, priority) => <ProductCard key={product.id} product={product} priority={priority} />}
+          labelSoldOut={false}
+          render={(product, priority) => (
+            <ProductCard key={product.id} product={product} priority={priority} labelSoldOut={false} />
+          )}
         />
       )}
 

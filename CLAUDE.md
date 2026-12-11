@@ -233,7 +233,7 @@ was 186 hex literals, which is how the site acquired four different hover
 greens for the same button.
 
 `testimonial` and `press` in the same file are the two places the site quotes
-somebody else — a collector under the gallery, and the Blank Spaces feature.
+somebody else — a collector under the gallery (and again at the foot of `/commissions`), and the Blank Spaces feature.
 Both are nullable, and **null removes the section entirely** rather than
 leaving an empty heading, because a fork starts with no collectors and no
 coverage. `components/Testimonial.tsx` and `components/PressStrip.tsx` own that

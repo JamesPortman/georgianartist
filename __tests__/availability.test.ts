@@ -4,7 +4,6 @@ import {
   excludesSoldOut,
   matchesAvailability,
   soldOutLast,
-  soldOutMatches,
   availabilitySchema,
 } from "../lib/availability";
 
@@ -57,29 +56,6 @@ describe("matchesAvailability", () => {
     // every row that predates the column must keep selling.
     expect(matchesAvailability(legacy, null)).toBe(true);
     expect(matchesAvailability(legacy, SOLD_OUT_FILTER)).toBe(false);
-  });
-});
-
-describe("soldOutMatches", () => {
-  const catalogue = [available, soldOutWork, { soldOut: true, title: "Delphi Point Winter" }];
-
-  it("finds sold-out works a search would otherwise have surfaced", () => {
-    expect(soldOutMatches(catalogue, "delphi")).toHaveLength(2);
-  });
-
-  it("is case- and whitespace-insensitive", () => {
-    // The five case-sensitivity bugs in this repo were all matching failures.
-    expect(soldOutMatches(catalogue, "  DELPHI  ")).toHaveLength(2);
-  });
-
-  it("never offers available work as an archive suggestion", () => {
-    expect(soldOutMatches(catalogue, "council")).toEqual([]);
-  });
-
-  it("returns nothing for an empty query", () => {
-    // Otherwise an empty category view would claim every sold piece "matches".
-    expect(soldOutMatches(catalogue, "")).toEqual([]);
-    expect(soldOutMatches(catalogue, "   ")).toEqual([]);
   });
 });
 

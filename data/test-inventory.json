@@ -298,18 +298,6 @@
           "name": "matchesAvailability › treats a missing flag as available"
         },
         {
-          "name": "soldOutMatches › finds sold-out works a search would otherwise have surfaced"
-        },
-        {
-          "name": "soldOutMatches › is case- and whitespace-insensitive"
-        },
-        {
-          "name": "soldOutMatches › never offers available work as an archive suggestion"
-        },
-        {
-          "name": "soldOutMatches › returns nothing for an empty query"
-        },
-        {
           "name": "availabilitySchema › marks sold-out work SoldOut"
         },
         {
@@ -1714,6 +1702,9 @@
     {
       "file": "__tests__/GalleryGrid.test.tsx",
       "tests": [
+        {
+          "name": "GalleryGrid › without labels, keeps sold-out work last in the same grid, with no heading"
+        },
         {
           "name": "GalleryGrid › puts sold-out work in its own section under a heading"
         },
@@ -3219,6 +3210,9 @@
         },
         {
           "name": "ProductCard: sold out › drops the New and Sale badges rather than stacking them"
+        },
+        {
+          "name": "ProductCard: sold out › says nothing on a card asked not to label it: no badge, no price"
         },
         {
           "name": "ProductCard: sold out › still links through to the work's page"

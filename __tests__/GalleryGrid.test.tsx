@@ -18,6 +18,14 @@ const items = [
 const card = (p: { id: string }) => <div key={p.id} data-testid="card">{p.id}</div>;
 
 describe("GalleryGrid", () => {
+  it("without labels, keeps sold-out work last in the same grid, with no heading", () => {
+    // The paintings gallery (owner's decision, Dec 2026).
+    render(<GalleryGrid items={[{ id: "lora-bay" }, { id: "peasemarsh" }, { id: "lone-tree", soldOut: true }]} render={card} labelSoldOut={false} />);
+    expect(screen.queryByRole("region", { name: /sold out/i })).toBeNull();
+    expect(screen.queryByText(/sold out/i)).toBeNull();
+    expect(screen.getAllByTestId("card").map((c) => c.textContent)).toEqual(["lora-bay", "peasemarsh", "lone-tree"]);
+  });
+
   it("puts sold-out work in its own section under a heading", () => {
     render(<GalleryGrid items={items} render={card} />);
 

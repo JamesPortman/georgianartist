@@ -91,6 +91,16 @@ describe("ProductCard: sold out", () => {
     expect(screen.queryByText("Sale")).toBeNull();
   });
 
+  it("says nothing on a card asked not to label it: no badge, no price", () => {
+    // The paintings gallery (owner's decision, Dec 2026). The work's own page
+    // still says the edition is sold out.
+    render(<ProductCard product={sold} labelSoldOut={false} />);
+    expect(screen.queryByText("Sold out")).toBeNull();
+    expect(screen.queryByText(/from CA\$/)).toBeNull();
+    expect(screen.queryByText("New")).toBeNull();
+    expect(screen.getByText("Peasemarsh")).toBeTruthy();
+  });
+
   it("still links through to the work's page", () => {
     // The page stays up: it holds the search ranking and offers the enquiry.
     render(<ProductCard product={sold} />);

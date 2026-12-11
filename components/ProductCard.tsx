@@ -11,11 +11,18 @@ export default function ProductCard({
   product,
   basePath = "/products",
   priority = false,
+  labelSoldOut = true,
 }: {
   product: Product;
   basePath?: string;
   /** Load the image eagerly, with high priority: for the first cards on screen. */
   priority?: boolean;
+  /**
+   * Whether a sold-out card says so. The paintings gallery passes false (the
+   * owner's decision, Dec 2026): the card shows the title alone, no badge and
+   * no price, and the work's page still says the edition is sold out.
+   */
+  labelSoldOut?: boolean;
 }) {
   const blur = product.blurDataURL ?? blurDataURLs[product.id];
 
@@ -40,7 +47,7 @@ export default function ProductCard({
           {/* Sold out replaces New/Sale rather than stacking with them — a card
               badged "New" and "Sold out" at once reads as a mistake. */}
           {product.soldOut ? (
-            <span className="absolute top-2 left-2 bg-gray-800 text-white text-xs font-semibold px-1.5 py-0.5 rounded">
+            labelSoldOut && <span className="absolute top-2 left-2 bg-gray-800 text-white text-xs font-semibold px-1.5 py-0.5 rounded">
               Sold out
             </span>
           ) : (
@@ -61,7 +68,7 @@ export default function ProductCard({
         <div className="p-3">
           <h3 className="text-sm font-medium text-gray-800 leading-snug">{product.title}</h3>
           {product.soldOut ? (
-            <p className="text-sm text-gray-500 mt-1">Sold out</p>
+            labelSoldOut && <p className="text-sm text-gray-500 mt-1">Sold out</p>
           ) : (
             <p className="text-sm text-gray-600 mt-1">from CA${product.price.toFixed(2)}</p>
           )}

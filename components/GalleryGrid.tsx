@@ -13,7 +13,9 @@ import type { ReactNode } from "react";
  * In the Sold-out filter view every item is sold out, so the heading would
  * only repeat the filter — it renders as one plain grid there.
  *
- * Shared by both galleries so they cannot drift apart.
+ * Shared by both galleries so they cannot drift apart. The paintings gallery
+ * passes `labelSoldOut={false}` (the owner's decision, Dec 2026): its sold-out
+ * work still comes last, but in the same grid, with no heading.
  */
 const GRID = "grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-5";
 
@@ -31,6 +33,7 @@ export default function GalleryGrid<T extends { id: string; soldOut?: boolean }>
   render,
   soldOutView = false,
   heading,
+  labelSoldOut = true,
 }: {
   items: T[];
   /**
@@ -45,10 +48,12 @@ export default function GalleryGrid<T extends { id: string; soldOut?: boolean }>
    * h3 titles sit under an h2 rather than straight under the page's h1.
    */
   heading?: string;
+  /** False: no "Sold out" section; sold-out items follow the rest in one grid. */
+  labelSoldOut?: boolean;
 }) {
   const title = heading ? <h2 className="sr-only">{heading}</h2> : null;
   const first = (list: T[]) => list.map((item, i) => render(item, i < ABOVE_THE_FOLD));
-  if (soldOutView) return <>{title}<div className={GRID}>{first(items)}</div></>;
+  if (soldOutView || !labelSoldOut) return <>{title}<div className={GRID}>{first(items)}</div></>;
 
   const forSale = items.filter((p) => !p.soldOut);
   const sold = items.filter((p) => p.soldOut);
