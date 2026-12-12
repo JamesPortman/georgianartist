@@ -1,5 +1,5 @@
 import { describe, it, expect } from "vitest";
-import { captionsByWork, DRAFTED_PRODUCT_TYPE, filmsToReel, isPostableType, NEVER_POSTED_TYPES, worksWithImagePost } from "@/lib/instagram-policy";
+import { captionForPost, captionsByWork, DRAFTED_PRODUCT_TYPE, filmsToReel, isPostableType, NEVER_POSTED_TYPES, SOUND_NUDGE, withSoundNudge, worksWithImagePost } from "@/lib/instagram-policy";
 
 describe("what is posted to Instagram", () => {
   it("never a photograph", () => {
@@ -69,20 +69,40 @@ describe("which films still need a reel", () => {
     });
     const left = filmsToReel(
       [
-        film("lora-bay", "https://blob/making-of/reels/lora-bay-v6-intro.mp4"),
-        film("peasemarsh", "https://blob/making-of/reels/peasemarsh-v5-intro.mp4"),
+        film("lora-bay", "https://blob/making-of/reels/lora-bay-v6-reel.mp4"),
+        film("peasemarsh", "https://blob/making-of/reels/peasemarsh-v5-reel.mp4"),
         film("singhampton", null),
       ],
       [
-        { type: "reel", imageUrl: "https://blob/making-of/reels/lora-bay-v6-intro.mp4" },
+        { type: "reel", imageUrl: "https://blob/making-of/reels/lora-bay-v6-reel.mp4" },
         // Stale cut on the row (an older film): its queued reel doesn't count.
-        { type: "reel", imageUrl: "https://blob/making-of/reels/peasemarsh-v5-intro.mp4" },
+        { type: "reel", imageUrl: "https://blob/making-of/reels/peasemarsh-v5-reel.mp4" },
       ]
     );
     expect(left.map((f) => f.productId)).toEqual(["peasemarsh", "singhampton"]);
   });
 
+  it("counts a film as reeled when a reel posted its cut made the earlier way", () => {
+    const film = { productId: "lora-bay", videoUrl: "https://blob/making-of/faststart/lora-bay-v6.mp4", reelUrl: "https://blob/making-of/reels/lora-bay-v6-reel.mp4" };
+    expect(filmsToReel([film], [{ type: "reel", imageUrl: "https://blob/making-of/reels/lora-bay-v6-intro.mp4" }])).toEqual([]);
+  });
+
   it("never returns a film with no painting", () => {
     expect(filmsToReel(films, []).map((f) => f.productId)).not.toContain(null);
+  });
+});
+
+describe("the sound nudge on reel captions", () => {
+  it("opens a reel caption with it, once", () => {
+    const once = withSoundNudge("  Lora Bay, at first light.");
+    expect(once).toBe(`${SOUND_NUDGE}\n\nLora Bay, at first light.`);
+    expect(withSoundNudge(once)).toBe(once);
+  });
+
+  it("is added to reels only", () => {
+    expect(captionForPost("reel", "Lora Bay")).toBe(`${SOUND_NUDGE}\n\nLora Bay`);
+    for (const type of ["painting", "photograph", "voting", "press"]) {
+      expect(captionForPost(type, "Lora Bay")).toBe("Lora Bay");
+    }
   });
 });

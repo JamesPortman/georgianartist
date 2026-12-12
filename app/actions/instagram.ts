@@ -1,7 +1,7 @@
 "use server";
 
-import { currentReelUrl, expectedReelUrl } from "@/lib/reel-intro";
-import { captionsByWork, DRAFTED_PRODUCT_TYPE, filmsToReel, worksWithImagePost } from "@/lib/instagram-policy";
+import { currentReelUrl, expectedReelUrl, isCutOfFilm } from "@/lib/reel-intro";
+import { captionForPost, captionsByWork, DRAFTED_PRODUCT_TYPE, filmsToReel, withSoundNudge, worksWithImagePost } from "@/lib/instagram-policy";
 import { revalidatePath } from "next/cache";
 import { prisma } from "@/lib/db";
 import { requireAuth } from "@/app/actions/admin";
@@ -464,9 +464,12 @@ async function adoptUploadedCuts(
     select: { id: true, imageUrl: true },
   });
   for (const post of queued) {
-    const film = films.find((f) => fileOf(f.videoUrl) === fileOf(post.imageUrl));
+    // Queued with the plain film, or with an earlier way of cutting it.
+    const film = films.find(
+      (f) => fileOf(f.videoUrl) === fileOf(post.imageUrl) || isCutOfFilm(f.videoUrl, post.imageUrl)
+    );
     const cut = film && currentReelUrl(film);
-    if (!cut) continue;
+    if (!cut || fileOf(cut) === fileOf(post.imageUrl)) continue;
     await prisma.instagramPost.update({
       where: { id: post.id },
       data: { imageUrl: cut, mediaFingerprint: await fetchMediaFingerprint(cut) },
@@ -538,7 +541,7 @@ export async function generateReelsAction(
           image: product.image,
         },
         earlierCaptions.get(product.id)
-      );
+      ).then((c) => withSoundNudge(c));
       await prisma.instagramPost.create({
         data: {
           type: "reel",
@@ -588,7 +591,7 @@ export async function regenerateCaptionAction(id: string): Promise<{ error?: str
       price: product.price,
       description: product.description,
       image: product.image,
-    }, others.map((o) => o.caption));
+    }, others.map((o) => o.caption)).then((c) => captionForPost(post.type, c));
     // Re-baseline: the caption now describes the artwork as it is today, so
     // the fingerprint must move with it. Without this a post held back for a
     // stale caption would stay held even after being fixed.
@@ -668,7 +671,7 @@ export async function regenerateStaleCaptionsAction(
         price: product.price,
         description: product.description,
         image: product.image,
-      });
+      }).then((c) => captionForPost(post.type, c));
       await prisma.instagramPost.update({
         where: { id: post.id },
         data: { caption, mediaFingerprint: await fetchMediaFingerprint(post.imageUrl) },

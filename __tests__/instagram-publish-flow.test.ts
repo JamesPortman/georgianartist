@@ -230,14 +230,14 @@ describe("claiming and publishing", () => {
     expect(ig.createReelContainer).not.toHaveBeenCalled();
     expect(ig.publishMediaContainer).not.toHaveBeenCalled();
     expect(state.writes).toEqual([
-      { where: { id: "post-1", status: "approved" }, data: { status: "posting", postingStartedAt: NOW, containerId: null } },
+      { where: { id: "post-1", status: "approved" }, data: { status: "posting", postingStartedAt: NOW, containerId: null, caption: "Lora Bay, at first light." } },
     ]);
   });
 
   it("claims the post, records its container, publishes, then records the post: in that order", async () => {
     ig.createMediaContainer.mockImplementation(async () => {
       expect(state.writes).toEqual([
-        { where: { id: "post-1", status: "approved" }, data: { status: "posting", postingStartedAt: NOW, containerId: null } },
+        { where: { id: "post-1", status: "approved" }, data: { status: "posting", postingStartedAt: NOW, containerId: null, caption: "Lora Bay, at first light." } },
       ]);
       return { id: "container-9", temporaryUrl: "https://blob/tmp-1.jpg" };
     });
@@ -261,13 +261,15 @@ describe("claiming and publishing", () => {
   });
 
   it.each([
-    ["a reel", { type: "reel" }, false],
-    ["a video file, whatever its type", { type: "painting" }, true],
-  ])("sends %s as a reel, never through the image path", async (_, over, isVideo) => {
+    ["a reel", { type: "reel" }, false, "\u{1F50A} Sound on\n\nLora Bay, at first light."],
+    ["a video file, whatever its type", { type: "painting" }, true, "Lora Bay, at first light."],
+  ])("sends %s as a reel, never through the image path", async (_, over, isVideo, caption) => {
     ig.isVideoUrl.mockReturnValue(isVideo);
     const r = await settle(publishQueuedPost(post(over), "manual"));
     expect(r).toEqual({ outcome: "posted", instagramId: "media-1", isReel: true });
-    expect(ig.createReelContainer).toHaveBeenCalledWith("https://example.com/lora-bay.jpg", "Lora Bay, at first light.");
+    // A reel queued without the sound nudge gets it, on the row and to Meta.
+    expect(state.writes[0]).toMatchObject({ data: { status: "posting", caption } });
+    expect(ig.createReelContainer).toHaveBeenCalledWith("https://example.com/lora-bay.jpg", caption);
     expect(ig.createMediaContainer).not.toHaveBeenCalled();
     expect(ig.publishMediaContainer).toHaveBeenCalledWith("reel-container-3");
     expect(ig.discardPreparedImage).toHaveBeenCalledWith(null); // reels make no letterboxed copy

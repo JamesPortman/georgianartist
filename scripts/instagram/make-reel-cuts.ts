@@ -1,6 +1,7 @@
 /**
  * Give every published making-of film its reel cut — the finished painting
- * held for three seconds, then the film — and point any queued reel at it.
+ * held for three seconds, then the film, with the soundtrack from the first
+ * frame — and point any queued reel at it.
  *
  * Usage:
  *   npm run instagram:reel-cuts                 # dry run: lists what it would do
@@ -14,8 +15,8 @@
  * they are published; this script is for the ones published before that, and
  * for any whose cut failed there.
  *
- * Queued reels (pending or approved) that still post the plain film are
- * switched to the cut, keeping their caption and schedule, and their media
+ * Queued reels (pending or approved) that still post the plain film, or a cut
+ * made an earlier way (lib/reel-intro.ts), are switched to the current cut, keeping their caption and schedule, and their media
  * fingerprint is re-read so the publisher's repaint check compares against the
  * cut. Posted and skipped reels are left alone.
  */
@@ -32,7 +33,7 @@ import { PrismaNeonHttp } from "@prisma/adapter-neon";
 import { PrismaPg } from "@prisma/adapter-pg";
 import { assertDatabaseAllowed } from "../../lib/db-guard";
 import { fetchMediaFingerprint } from "../../lib/instagram";
-import { currentReelUrl } from "../../lib/reel-intro";
+import { currentReelUrl, isCutOfFilm } from "../../lib/reel-intro";
 import { publishReelCut } from "../reel-cut";
 
 const COMMIT = process.argv.includes("--commit");
@@ -102,12 +103,16 @@ async function main() {
       }
     }
 
-    // Queued reels still posting this film without its opening still.
+    // Queued reels still posting this film without its opening still, or an
+    // earlier way of cutting it.
     const queued = await prisma.instagramPost.findMany({
       where: { type: "reel", status: { in: ["pending", "approved"] } },
       select: { id: true, status: true, imageUrl: true },
     });
-    for (const post of queued.filter((p) => fileOf(p.imageUrl) === fileOf(film.videoUrl))) {
+    const stale = (u: string) =>
+      fileOf(u) === fileOf(film.videoUrl) ||
+      (isCutOfFilm(film.videoUrl, u) && (!reelUrl || fileOf(u) !== fileOf(reelUrl)));
+    for (const post of queued.filter((p) => stale(p.imageUrl))) {
       if (!COMMIT || !reelUrl) {
         console.log(`            would switch queued reel ${post.id.slice(0, 8)} (${post.status}) to the cut`);
         continue;

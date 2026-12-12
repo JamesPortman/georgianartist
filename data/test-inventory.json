@@ -2088,7 +2088,16 @@
           "name": "which films still need a reel › counts a film as reeled when its current reel cut was queued, but not a cut of an older film"
         },
         {
+          "name": "which films still need a reel › counts a film as reeled when a reel posted its cut made the earlier way"
+        },
+        {
           "name": "which films still need a reel › never returns a film with no painting"
+        },
+        {
+          "name": "the sound nudge on reel captions › opens a reel caption with it, once"
+        },
+        {
+          "name": "the sound nudge on reel captions › is added to reels only"
         }
       ]
     },
@@ -3355,7 +3364,13 @@
           "name": "whether a film's reel cut is current › is the cut when it was made from the film the row holds"
         },
         {
-          "name": "whether a film's reel cut is current › is null for a cut of an earlier film, no cut, or a malformed URL"
+          "name": "whether a film's reel cut is current › is null for a cut of an earlier film, an earlier way of cutting, no cut, or a malformed URL"
+        },
+        {
+          "name": "whether a URL is a cut of a film › is true for the current cut and an earlier way of cutting the same film file"
+        },
+        {
+          "name": "whether a URL is a cut of a film › is false for another film file, the film itself, or anything else"
         },
         {
           "name": "the ffmpeg command › holds the poster for three seconds, fitted to the film's frame, in front of the film"

@@ -493,19 +493,27 @@ work, the artist approves it, and a cron publishes on a schedule. Nothing publis
   (`filmsToReel()`, judged by the film's file, so a republished film gets a new reel). The film is posted
   **at the site's 4:3**; Instagram accepts that shape and adds its own bars (owner's choice, Dec 2026).
   **Every reel opens on the finished painting for three seconds** (owner's request, 5 Dec 2026): what is
-  posted is the film's **reel cut**, `MakingOf.reelUrl` — the poster, fitted to the film's frame and silent,
-  then the film with its soundtrack (`lib/reel-intro.ts`). Cuts are made with ffmpeg on the Mac, never in a
+  posted is the film's **reel cut**, `MakingOf.reelUrl` — the poster, fitted to the film's frame, then the
+  film. **The soundtrack starts under the still** (owner's request, 12 Dec 2026: Instagram starts reels muted,
+  and someone who unmutes at once should hear something), so it runs three seconds ahead of the picture and
+  is padded with silence over the film's closing hold (`lib/reel-intro.ts`). **Every reel caption opens with
+  "🔊 Sound on"** (`withSoundNudge()` in `lib/instagram-policy.ts`), added when a reel caption is drafted and
+  again when one is published, so a reel queued before the nudge gets it too; the claim stores the caption
+  it sends, since reconciliation finds a post by its caption. Whether a reel starts muted is Instagram's
+  choice per viewer, and the API has no setting for it. Cuts are made with ffmpeg on the Mac, never in a
   function: `scripts/publish-films.ts` cuts each film as it publishes it (a failed cut warns, the film still
   publishes), and `npm run instagram:reel-cuts` (dry run; `-- --commit`, `-- --id <film>`) cuts any film
-  without a current cut and switches queued (pending/approved) reels still posting the plain film. A cut's
-  Blob path is `making-of/reels/<film file>-intro.mp4`, so `currentReelUrl()` can tell a cut of an older
-  film is stale; "Generate reels" skips a film with no current cut and says so, rather than posting it
+  without a current cut and switches queued (pending/approved) reels still posting the plain film or an
+  earlier cut. A cut's Blob path is `making-of/reels/<film file>-reel.mp4`, so `currentReelUrl()` can tell a
+  cut of an older film is stale. The suffix names the way of cutting (`-intro` was the silent opening): a new
+  way gets a new suffix, so neither the CDN nor Meta is served an old cut from cache, and `isCutOfFilm()`
+  still recognises the earlier ones as this film's (a reel that posted one has reeled the film); "Generate reels" skips a film with no current cut and says so, rather than posting it
   without its opening. **The Mac can't reach the production database** (its `DATABASE_URL` is a
   sensitive Vercel variable, so `vercel env pull` writes a placeholder, and `.env.local` points at a dev
   branch), so the script's database writes land on the dev branch. "Generate reels" therefore first
   **adopts uploaded cuts** (`adoptUploadedCuts`): for each film without a current cut it HEADs
   `expectedReelUrl()` on the film's own Blob store, records the cut if it is there, and switches queued
-  reels still posting the plain film. The upload is what matters; the button does the rest. The cut is referenced by `releaseBlob()`, the pruner and the backups like the film.
+  reels still posting the plain film or an earlier cut. The upload is what matters; the button does the rest. The cut is referenced by `releaseBlob()`, the pruner and the backups like the film.
   `scripts/instagram/queue-reels.ts` is the older route, from local 9:16 cuts. **Photographs are never posted** (owner's decision, Dec 2026; `lib/instagram-policy.ts`):
   only paintings and their reels are drafted, and `publishQueuedPost` marks any photograph post that
   reaches it `skipped` instead of publishing (and emails from the cron). Voting and press posts, made

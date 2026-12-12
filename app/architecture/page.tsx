@@ -462,7 +462,9 @@ export default function ArchitecturePage() {
           and as reels too; each new caption is shown the work&rsquo;s earlier ones and asked for
           a different angle. A second button queues a reel for each painting whose current
           making-of film hasn&rsquo;t been one yet, posting the film&rsquo;s reel cut: the
-          finished painting held for three seconds, then the 4:3 film (<Code>lib/reel-intro.ts</Code>;
+          finished painting held for three seconds, then the 4:3 film, with the soundtrack
+          starting under the still and the caption opening &ldquo;Sound on&rdquo;, since
+          Instagram starts reels muted (<Code>lib/reel-intro.ts</Code>;
           cut with ffmpeg on the artist&rsquo;s Mac, never in a function; the button finds a cut
           uploaded from the Mac at its expected Blob path and records it, since the Mac can&rsquo;t
           reach the production database). A posted record can be

@@ -6,7 +6,7 @@
  * Pure, so the drafting (app/actions/instagram.ts, scripts/instagram/
  * generate-posts.ts) and the publisher (lib/instagram-publish.ts) share one rule.
  */
-import { currentReelUrl } from "./reel-intro";
+import { isCutOfFilm } from "./reel-intro";
 
 export const NEVER_POSTED_TYPES = ["photograph"] as const;
 
@@ -58,13 +58,34 @@ export function filmsToReel<F extends { productId: string | null; videoUrl: stri
   posts: { type: string; imageUrl: string }[]
 ): F[] {
   const file = (u: string) => u.split("?")[0];
-  const reeled = new Set(posts.filter((p) => p.type === "reel").map((p) => file(p.imageUrl)));
-  // A reel posts the film's reel cut (lib/reel-intro.ts), or the plain film if
-  // it was queued before cuts existed; either way this film has been reeled.
-  // A cut of an older film doesn't count: it shows the old painting.
+  const reels = posts.filter((p) => p.type === "reel").map((p) => p.imageUrl);
+  const reeled = new Set(reels.map(file));
+  // A reel posts a reel cut of the film (lib/reel-intro.ts), made either way of
+  // cutting, or the plain film if it was queued before cuts existed; any of
+  // them means this film has been reeled. A cut of an older film doesn't
+  // count: it shows the old painting.
   return films.filter((f) => {
     if (!f.productId || reeled.has(file(f.videoUrl))) return false;
-    const cut = currentReelUrl(f);
-    return !(cut && reeled.has(file(cut)));
+    return !reels.some((url) => isCutOfFilm(f.videoUrl, url));
   });
+}
+
+/**
+ * The line every reel caption opens with (owner's request, 12 Dec 2026).
+ * Instagram decides whether a reel starts muted (always in a browser; in the
+ * app, whatever the viewer chose last), and the API has no say in it, so the
+ * caption asks. It goes first because Instagram folds a caption after its
+ * first line or two.
+ */
+export const SOUND_NUDGE = "\u{1F50A} Sound on";
+
+/** A reel caption with SOUND_NUDGE on top; unchanged if it already has it. */
+export function withSoundNudge(caption: string): string {
+  if (caption.includes(SOUND_NUDGE)) return caption;
+  return `${SOUND_NUDGE}\n\n${caption.trimStart()}`;
+}
+
+/** The caption a post of this type is stored and published with. */
+export function captionForPost(type: string, caption: string): string {
+  return type === "reel" ? withSoundNudge(caption) : caption;
 }

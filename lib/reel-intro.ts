@@ -25,15 +25,45 @@ function fileOf(url: string): string {
 }
 
 /**
- * Where the reel cut of a film lives on Blob: `making-of/reels/<film>-intro.mp4`,
+ * The cut's file-name suffix, one per way of cutting. `-intro` opened on a
+ * silent still; `-reel` (12 Dec 2026) starts the soundtrack under the still.
+ * A new way of cutting gets a new suffix, so the CDN, and Meta fetching the
+ * file, never get the old cut from a cache, and every film's old cut reads as
+ * stale (currentReelUrl) until it is cut again.
+ */
+const CUT_SUFFIX = "-reel";
+const EARLIER_CUT_SUFFIXES = ["-intro"];
+
+function filmStem(videoUrl: string): string {
+  const name = fileOf(videoUrl).split("/").pop() ?? "";
+  const stem = name.replace(/\.mp4$/i, "");
+  if (!stem) throw new Error(`Not a film URL: ${videoUrl}`);
+  return stem;
+}
+
+/**
+ * Where the reel cut of a film lives on Blob: `making-of/reels/<film>-reel.mp4`,
  * `<film>` being the film's own file name. A republished film has a new file
  * name, so its cut gets a new path too, and the CDN never serves an old cut.
  */
 export function reelCutPathname(videoUrl: string): string {
-  const name = fileOf(videoUrl).split("/").pop() ?? "";
-  const stem = name.replace(/\.mp4$/i, "");
-  if (!stem) throw new Error(`Not a film URL: ${videoUrl}`);
-  return `making-of/reels/${stem}-intro.mp4`;
+  return `making-of/reels/${filmStem(videoUrl)}${CUT_SUFFIX}.mp4`;
+}
+
+/**
+ * Whether `url` is a reel cut of this film file, made either way (current or
+ * earlier). A reel posting any of them has reeled this film; a queued reel
+ * posting an earlier one should be switched to the current cut.
+ */
+export function isCutOfFilm(videoUrl: string, url: string): boolean {
+  let path: string;
+  try {
+    path = new URL(fileOf(url)).pathname.replace(/^\/+/, "");
+  } catch {
+    return false;
+  }
+  const stem = filmStem(videoUrl);
+  return [CUT_SUFFIX, ...EARLIER_CUT_SUFFIXES].some((sfx) => path === `making-of/reels/${stem}${sfx}.mp4`);
 }
 
 /**
@@ -71,8 +101,10 @@ export type FilmProbe = {
 
 /**
  * ffmpeg arguments that put the poster, fitted to the film's frame, in front of
- * the film for REEL_INTRO_SECONDS. The still is silent; the film's soundtrack
- * starts with the film. Re-encodes (a still can't be stream-copied in front of
+ * the film for REEL_INTRO_SECONDS. The soundtrack starts under the still, so a
+ * viewer who unmutes at once hears it (owner's request, 12 Dec 2026), and so
+ * runs REEL_INTRO_SECONDS ahead of the film; it is padded with silence to the
+ * end, where the film holds on the finished painting. Re-encodes (a still can't be stream-copied in front of
  * H.264), with moov at the front so Meta and players start fetching at once.
  */
 export function reelIntroArgs(opts: {
@@ -97,11 +129,11 @@ export function reelIntroArgs(opts: {
   const maps = ["-map", "[v]"];
   if (probe.hasAudio) {
     filters.push(
-      `anullsrc=r=48000:cl=stereo,atrim=duration=${seconds}[hush]`,
-      `[1:a]aresample=48000,aformat=channel_layouts=stereo[sound]`,
-      `[still][hush][film][sound]concat=n=2:v=1:a=1[v][a]`
+      `[still][film]concat=n=2:v=1:a=0[v]`,
+      // apad is endless; -shortest ends the file with the picture.
+      `[1:a]aresample=48000,aformat=channel_layouts=stereo,apad[a]`
     );
-    maps.push("-map", "[a]");
+    maps.push("-map", "[a]", "-shortest");
   } else {
     filters.push(`[still][film]concat=n=2:v=1:a=0[v]`);
   }

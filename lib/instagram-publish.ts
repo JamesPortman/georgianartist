@@ -1,4 +1,4 @@
-import { isPostableType } from "@/lib/instagram-policy";
+import { captionForPost, isPostableType } from "@/lib/instagram-policy";
 import { prisma } from "@/lib/db";
 import {
   createMediaContainer,
@@ -217,9 +217,13 @@ export async function publishQueuedPost(
   // 2026). Now one wins and the other stops here. containerId is cleared:
   // this attempt makes its own container, and a stale one must not be
   // reconciled as if it were this attempt's.
+  // A reel queued before captions carried the sound nudge gets it here, and
+  // the claim stores it, so the caption Meta is sent is the one on the row
+  // (reconciliation finds a published post by its caption).
+  const caption = captionForPost(post.type, post.caption);
   const claim = await prisma.instagramPost.updateMany({
     where: { id: post.id, status: "approved" },
-    data: { status: "posting", postingStartedAt: new Date(), containerId: null },
+    data: { status: "posting", postingStartedAt: new Date(), containerId: null, caption },
   });
   if (claim.count !== 1) {
     return {
@@ -239,9 +243,9 @@ export async function publishQueuedPost(
 
   try {
     if (isReel) {
-      creationId = await createReelContainer(post.imageUrl, post.caption);
+      creationId = await createReelContainer(post.imageUrl, caption);
     } else {
-      const container = await createMediaContainer(post.imageUrl, post.caption);
+      const container = await createMediaContainer(post.imageUrl, caption);
       creationId = container.id;
       temporaryUrl = container.temporaryUrl;
     }
@@ -282,7 +286,7 @@ export async function publishQueuedPost(
     console.error(`[instagram:${source}] publish errored for post ${post.id}; reconciling with Meta:`, msg);
 
     const outcome = await reconcilePosting(
-      { id: post.id, caption: post.caption, containerId: creationId, postingStartedAt: new Date() },
+      { id: post.id, caption, containerId: creationId, postingStartedAt: new Date() },
       { label, isReel }
     );
     await discardPreparedImage(temporaryUrl);
