@@ -108,7 +108,7 @@ const every = (hours: number[]) => Array.from({ length: 7 }, () => hours);
 const only = (days: number[], hour: number) => Array.from({ length: 7 }, (_, d) => (days.includes(d) ? [hour] : []));
 
 const WEEK: Job[] = [
-  { name: "Health check", when: "every 10 min", marks: "band" },
+  { name: "Health check", when: "every hour", marks: "band" },
   { name: "Catalogue snapshot", when: "every 6 h", marks: every([2, 8, 14, 20]) },
   { name: "Analytics prune", when: "daily, 1:30 am", marks: every([1.5]) },
   { name: "Instagram post", when: "Mon, Wed, Fri, 11 am", marks: only([0, 2, 4], 11) },

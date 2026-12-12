@@ -105,7 +105,7 @@ empty; the script names them, so you can copy them in by hand.
   Vercel Authentication, and can't publish to Instagram.
 - **Crons** (`vercel.json`; times are UTC, so Eastern is 4 h earlier in
   summer and 5 in winter): backup every 6 h (00, 06, 12, 18), analytics prune 05:30, Instagram
-  15:00 Mon/Wed/Fri, health every 10 min.
+  15:00 Mon/Wed/Fri, health hourly (on the hour).
 - **Monthly: restore drill.** Make an empty Neon branch, then
   `DRILL_DATABASE_URL=<branch url> DATABASE_ALLOW_HOST=<branch host> npm run backup:drill`.
   It restores the newest production snapshot and fails unless every table
