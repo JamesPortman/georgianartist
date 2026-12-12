@@ -3,6 +3,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { siteConfig } from "@/data/siteConfig";
 import inventory from "@/data/test-inventory.json";
+import ToptalBadge from "@/components/ToptalBadge";
 import { ExpandAll, OpenSectionOnHash } from "./SectionToggles";
 import {
   CoverageGrid,
@@ -1518,6 +1519,8 @@ load/visitors.js                   k6 load test: simulated visitors, read-only
 vercel.json                        branch deploy rules · crons`}
         </pre>
       </Section>
+
+      <ToptalBadge />
     </div>
   );
 }
