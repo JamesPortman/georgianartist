@@ -18,6 +18,9 @@ type Range = (typeof RANGES)[number] | "all";
 const DAY_MS = 24 * 60 * 60 * 1000;
 /** Most action events "Actions by visitor" lists for one period. */
 const ACTION_DETAIL_MAX = 1000;
+/** "Actions by visitor" goes back at least this far, whatever period is chosen
+ *  (owner's request, Dec 2026): a week of actions is too few to read. */
+const VISITOR_ACTION_DAYS = 60;
 
 const ACTION_LABELS: Record<string, string> = {
   buy_open: "Buy Now opened",
@@ -70,6 +73,9 @@ export default async function AnalyticsPage({
   const prevStart = compare ? new Date(start.getTime() - days * DAY_MS) : start;
 
   const cur = { gte: start, lt: now };
+  // "Actions by visitor" has its own window: the period, or 60 days if longer.
+  const visitorStart = new Date(Math.min(start.getTime(), now.getTime() - VISITOR_ACTION_DAYS * DAY_MS));
+  const visitorDays = Math.max(days, VISITOR_ACTION_DAYS);
   const prev = { gte: prevStart, lt: start };
 
   // The moving average needs the six days before the range, so its first days
@@ -168,12 +174,13 @@ export default async function AnalyticsPage({
       take: 50,
     }),
     prisma.product.findMany({ select: { id: true, title: true, slug: true, type: true } }),
-    // Every action in the period, for "Actions by visitor". Capped so a flood
-    // of bot submissions can't make the page unbounded; the card still counts all.
+    // Every action in its window, for "Actions by visitor". Capped so a flood
+    // of bot submissions can't make the page unbounded; one more than the cap
+    // is read so the page can say when the list was cut short.
     prisma.analyticsEvent.findMany({
-      where: { kind: "action", createdAt: cur },
+      where: { kind: "action", createdAt: { gte: visitorStart, lt: now } },
       orderBy: { createdAt: "desc" },
-      take: ACTION_DETAIL_MAX,
+      take: ACTION_DETAIL_MAX + 1,
       select: {
         id: true,
         visitorId: true,
@@ -244,7 +251,8 @@ export default async function AnalyticsPage({
     city: e.city,
   }));
 
-  const visitorActions = groupActionsByVisitor(actionEvents).map((g) => ({
+  const actionsTruncated = actionEvents.length > ACTION_DETAIL_MAX;
+  const visitorActions = groupActionsByVisitor(actionEvents.slice(0, ACTION_DETAIL_MAX)).map((g) => ({
     visitorId: g.visitorId,
     strongest: g.strongest ? ACTION_LABELS[g.strongest] ?? g.strongest : null,
     intent: g.intent,
@@ -305,7 +313,8 @@ export default async function AnalyticsPage({
           countries={countries}
           recentEvents={recentEvents}
           visitorActions={visitorActions}
-          actionsTruncated={actions > actionEvents.length}
+          visitorActionDays={range === "all" ? null : visitorDays}
+          actionsTruncated={actionsTruncated}
         />
         <ExcludeBrowser rows={exclusions} />
       </main>

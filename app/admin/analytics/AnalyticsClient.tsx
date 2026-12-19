@@ -67,9 +67,12 @@ interface Props {
   referrers: BarItem[];
   countries: BarItem[];
   recentEvents: RecentEvent[];
-  /** The period's actions, grouped by visitor, strongest intent first. */
+  /** Actions grouped by visitor, newest visitor first. Its window is the
+   *  period or 60 days, whichever is longer. */
   visitorActions: VisitorActionGroup[];
-  /** True when the period had more actions than the list could hold. */
+  /** How many days that window covers; null for "all". */
+  visitorActionDays: number | null;
+  /** True when the window had more actions than the list could hold. */
   actionsTruncated: boolean;
 }
 
@@ -149,6 +152,7 @@ export default function AnalyticsClient({
   countries,
   recentEvents,
   visitorActions,
+  visitorActionDays,
   actionsTruncated,
 }: Props) {
   const router = useRouter();
@@ -229,6 +233,9 @@ export default function AnalyticsClient({
 
       {/* Who did what: the Actions card links here */}
       <Panel title="Actions by visitor" id="actions">
+        <p className="-mt-2 mb-3 text-xs text-gray-500">
+          {visitorActionDays === null ? "All time" : `Last ${visitorActionDays} days`}, newest first.
+        </p>
         {/* Every visitor, newest first, in a box that scrolls on its own so a busy
             period doesn't push the rest of the dashboard down the page. Focusable,
             so the keyboard can scroll it. */}
@@ -242,7 +249,7 @@ export default function AnalyticsClient({
         </div>
         {actionsTruncated && (
           <p className="mt-3 text-xs text-gray-500">
-            Only the most recent actions are listed; the card above counts them all.
+            Only the most recent actions are listed.
           </p>
         )}
       </Panel>
@@ -329,12 +336,15 @@ function shortTime(iso: string) {
 
 function ActionsByVisitor({ groups }: { groups: VisitorActionGroup[] }) {
   if (groups.length === 0) {
-    return <p className="text-sm text-gray-400 py-6 text-center">No actions in this period.</p>;
+    return <p className="text-sm text-gray-400 py-6 text-center">No actions yet.</p>;
   }
   return (
     <ol className="space-y-4">
       {groups.map((g, i) => {
-        const first = g.events[0];
+        // The grouping keeps each visitor's actions oldest first; the owner reads
+        // them newest first (Dec 2026), the same way the visitors are listed.
+        const newestFirst = [...g.events].reverse();
+        const latest = newestFirst[0];
         const places = [...new Set(g.events.map((e) => e.place))].join(" / ");
         const devices = [...new Set(g.events.map((e) => e.device))].join(" / ");
         const warm = g.intent >= WARM_INTENT;
@@ -356,10 +366,10 @@ function ActionsByVisitor({ groups }: { groups: VisitorActionGroup[] }) {
                   {g.strongest}
                 </span>
               )}
-              {first && <span className="text-xs text-gray-500 ml-auto">from {shortTime(first.createdAt)}</span>}
+              {latest && <span className="text-xs text-gray-500 ml-auto">last seen {shortTime(latest.createdAt)}</span>}
             </div>
             <ul className="mt-2 space-y-1 text-sm">
-              {g.events.map((e) => (
+              {newestFirst.map((e) => (
                 <li key={e.id} className="flex flex-wrap gap-x-2 text-gray-600">
                   <span className="text-gray-500 whitespace-nowrap tabular-nums">{shortTime(e.createdAt)}</span>
                   <span>{e.action}</span>
