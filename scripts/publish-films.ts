@@ -169,7 +169,12 @@ const FILMS: Film[] = [
     // 4 Dec 2026: repainted to the full standard (Inglis density, the Nov 28
     // fine-floor and region-trim fixes) and filmed in impasto from the new painting.
     // 7: past every earlier cut (-v3, -v5), so the CDN can't serve an old file.
-    version: 7, // published 5 Dec 2026
+    // 19 Dec 2026: repainted with the Dec 18 colour fixes (neutral snow, water and sky keep
+    // the photo's own colour instead of a lilac or teal tint; tight curls straightened) and
+    // filmed in impasto from the new painting. Remove `replace` once published.
+    // 8: unused by any earlier cut, so the CDN can't serve an old file.
+    replace: true,
+    version: 8,
   },
   {
     id: "blue-mountain-sunset",
@@ -217,7 +222,12 @@ const FILMS: Film[] = [
     // height map), ending on the print itself.
     // 5: earlier cuts sit at -v2 to -v4, and a reused path would be served from
     // the CDN's cache.
-    version: 5, // published 30 Nov 2026
+    // 19 Dec 2026: repainted with the Dec 18 colour fixes (neutral snow, water and sky keep
+    // the photo's own colour instead of a lilac or teal tint; tight curls straightened) and
+    // filmed in impasto from the new painting. Remove `replace` once published.
+    // 6: unused by any earlier cut, so the CDN can't serve an old file.
+    replace: true,
+    version: 6,
   },
   {
     id: "local-farm-sunflowers",
@@ -284,7 +294,12 @@ const FILMS: Film[] = [
     // 4 Dec 2026: repainted to the full standard (Inglis density, the Nov 28
     // fine-floor and region-trim fixes) and filmed in impasto from the new painting.
     // 6: unused by any earlier cut (the last was -v5), so the CDN can't serve an old file.
-    version: 6, // published 5 Dec 2026
+    // 19 Dec 2026: repainted with the Dec 18 colour fixes (neutral snow, water and sky keep
+    // the photo's own colour instead of a lilac or teal tint; tight curls straightened) and
+    // filmed in impasto from the new painting. Remove `replace` once published.
+    // 7: unused by any earlier cut, so the CDN can't serve an old file.
+    replace: true,
+    version: 7,
   },
   {
     id: "council-beach",
@@ -408,7 +423,12 @@ const FILMS: Film[] = [
     // 4 Dec 2026: repainted to the full standard (Inglis density, the Nov 28
     // fine-floor and region-trim fixes) and filmed in impasto from the new painting.
     // 6: unused by any earlier cut (the last was -v5), so the CDN can't serve an old file.
-    version: 6, // published 5 Dec 2026
+    // 19 Dec 2026: repainted with the Dec 18 colour fixes (neutral snow, water and sky keep
+    // the photo's own colour instead of a lilac or teal tint; tight curls straightened) and
+    // filmed in impasto from the new painting. Remove `replace` once published.
+    // 7: unused by any earlier cut, so the CDN can't serve an old file.
+    replace: true,
+    version: 7,
   },
   {
     id: "scenic-caves",
@@ -436,7 +456,12 @@ const FILMS: Film[] = [
     // height map), ending on the print itself.
     // 5: the previous cut is at -v4, and a reused path would be served from
     // the CDN's cache.
-    version: 5, // published 30 Nov 2026
+    // 19 Dec 2026: repainted with the Dec 18 colour fixes (neutral snow, water and sky keep
+    // the photo's own colour instead of a lilac or teal tint; tight curls straightened) and
+    // filmed in impasto from the new painting. Remove `replace` once published.
+    // 6: unused by any earlier cut, so the CDN can't serve an old file.
+    replace: true,
+    version: 6,
   },
   {
     id: "delphi-point",

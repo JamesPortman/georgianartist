@@ -48,23 +48,26 @@ const REPAINTED: Record<string, string> = {
   // 5 Dec 2026: every rendering remade from the edge-trimmed files (rebelle/edge_trim.py - the
   // bare-canvas strip Rebelle leaves at the canvas edge cut off colour and height map alike),
   // so the shop shows exactly what Arius prints. Scenic Caves follows when its repaint lands.
+  // 19 Dec 2026 (r4): Bruce Trail at Epping, Singhampton, Alpine Ski Club in the Fall, Beaver
+  // River Access and Near Killarney repainted with the Dec 18 colour fixes (neutral snow, water
+  // and sky keep the photo's own colour; tight curls straightened), rendered from the new files.
   "the-grotto-painting": "r3",
   "top-of-blue-mountain": "r3",
   "local-farm-painting": "r3",
   "blue-mountain-trail-painting": "r3",
-  "singhampton": "r3",
-  "bruce-trail-epping": "r3",
+  "singhampton": "r4",
+  "bruce-trail-epping": "r4",
   "inglis-falls": "r3",
   "bruce-trail": "r3",
   "bridal-veil-falls-painting": "r3",
-  "beaver-river-access": "r3",
+  "beaver-river-access": "r4",
   "manitoulin-island": "r3",
   "northwinds-beach": "r3",
   "lora-bay": "r3",
   "delphi-point-painting": "r3",
   "ravenna-canola-painting": "r3",
-  "alpine-ski-fall": "r3",
-  "near-killarney": "r3",
+  "alpine-ski-fall": "r4",
+  "near-killarney": "r4",
   "peasemarsh": "r3",
   "blue-mountain-sunrise-painting": "r3",
   "blue-mountain-sunset-painting": "r3",
