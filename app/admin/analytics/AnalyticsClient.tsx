@@ -153,7 +153,6 @@ export default function AnalyticsClient({
 }: Props) {
   const router = useRouter();
   const [showAll, setShowAll] = useState(false);
-  const [allVisitors, setAllVisitors] = useState(false);
 
   function setRange(r: number | "all") {
     router.push(`/admin/analytics?range=${r}`);
@@ -230,17 +229,17 @@ export default function AnalyticsClient({
 
       {/* Who did what: the Actions card links here */}
       <Panel title="Actions by visitor" id="actions">
-        <ActionsByVisitor
-          groups={allVisitors ? visitorActions : visitorActions.slice(0, VISITORS_SHOWN)}
-        />
-        {visitorActions.length > VISITORS_SHOWN && (
-          <button
-            onClick={() => setAllVisitors((s) => !s)}
-            className="mt-3 text-sm text-brand hover:underline"
-          >
-            {allVisitors ? "Show fewer" : `Show all ${visitorActions.length} visitors`}
-          </button>
-        )}
+        {/* Every visitor, newest first, in a box that scrolls on its own so a busy
+            period doesn't push the rest of the dashboard down the page. Focusable,
+            so the keyboard can scroll it. */}
+        <div
+          className="max-h-[32rem] overflow-y-auto pr-2 focus-visible:outline focus-visible:outline-2 focus-visible:outline-brand"
+          tabIndex={0}
+          role="region"
+          aria-label="Actions by visitor, newest first"
+        >
+          <ActionsByVisitor groups={visitorActions} />
+        </div>
         {actionsTruncated && (
           <p className="mt-3 text-xs text-gray-500">
             Only the most recent actions are listed; the card above counts them all.
@@ -316,8 +315,6 @@ export default function AnalyticsClient({
   );
 }
 
-/** Visitors listed before "Show all". */
-const VISITORS_SHOWN = 10;
 /** intentOf() from Buy Now opened upward: worth following up. */
 const WARM_INTENT = 4;
 

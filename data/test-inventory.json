@@ -50,10 +50,13 @@
           "name": "groupActionsByVisitor › puts one visitor's events in time order, whatever order they arrive in"
         },
         {
-          "name": "groupActionsByVisitor › ranks by intent before number of actions"
+          "name": "groupActionsByVisitor › lists visitors by their latest action, newest first, whatever their intent"
         },
         {
-          "name": "groupActionsByVisitor › breaks an intent tie on the number of actions, then on recency"
+          "name": "groupActionsByVisitor › dates a visitor by their latest action, not their first"
+        },
+        {
+          "name": "groupActionsByVisitor › breaks a tie on the latest action by intent, then by the number of actions"
         },
         {
           "name": "groupActionsByVisitor › keeps the earliest of equally strong actions as the strongest"

@@ -256,9 +256,10 @@ export function countryName(code: string): string {
 }
 
 /**
- * How strongly an action signals intent to buy or get in touch, for ordering
- * the dashboard's "Actions by visitor" list: someone who sent an enquiry comes
- * before someone who opened Buy Now, who comes before someone who browsed.
+ * How strongly an action signals intent to buy or get in touch, for the
+ * dashboard's "Actions by visitor" list: it decides which visitors are
+ * highlighted and breaks ties between visitors last seen at the same moment
+ * (an enquiry outranks Buy Now opened, which outranks browsing).
  * Unknown actions rank with browsing; spam ranks last.
  */
 export const ACTION_INTENT: Record<string, number> = {
@@ -297,8 +298,12 @@ export interface VisitorActions<E extends ActionEventRow = ActionEventRow> {
 }
 
 /**
- * The action events of a period, one group per visitor: strongest intent first,
- * then the most actions, then the most recent. Locations and devices stay on
+ * The action events of a period, one group per visitor, newest first: ordered
+ * by each visitor's latest action (the owner asked for date order, Dec 2026;
+ * until then it was strongest intent first). Visitors whose latest actions
+ * share a timestamp fall back to intent, then to the number of actions.
+ * `intent` still marks who opened Buy Now or got in touch, so the dashboard can
+ * highlight them wherever they land in the list. Locations and devices stay on
  * each event, since one visitor's cookie can travel between them.
  */
 export function groupActionsByVisitor<E extends ActionEventRow>(events: E[]): VisitorActions<E>[] {
@@ -320,8 +325,8 @@ export function groupActionsByVisitor<E extends ActionEventRow>(events: E[]): Vi
   }
   return [...groups.values()].sort(
     (a, b) =>
+      b.last.getTime() - a.last.getTime() ||
       b.intent - a.intent ||
-      b.events.length - a.events.length ||
-      b.last.getTime() - a.last.getTime(),
+      b.events.length - a.events.length,
   );
 }

@@ -171,10 +171,9 @@ const FILMS: Film[] = [
     // 7: past every earlier cut (-v3, -v5), so the CDN can't serve an old file.
     // 19 Dec 2026: repainted with the Dec 18 colour fixes (neutral snow, water and sky keep
     // the photo's own colour instead of a lilac or teal tint; tight curls straightened) and
-    // filmed in impasto from the new painting. Remove `replace` once published.
+    // filmed in impasto from the new painting.
     // 8: unused by any earlier cut, so the CDN can't serve an old file.
-    replace: true,
-    version: 8,
+    version: 8, // published 19 Dec 2026
   },
   {
     id: "blue-mountain-sunset",
@@ -191,9 +190,8 @@ const FILMS: Film[] = [
     // the CDN's cache.
     // 5 Dec 2026: repainted to the full standard (Inglis density, the Nov 28 fixes,
     // edge-trimmed) and filmed in impasto from the new painting.
-    replace: true,
     // 6: unused by any earlier cut (the last was -v5), so the CDN can't serve an old file.
-    version: 6,
+    version: 6, // published 19 Dec 2026
   },
   {
     id: "bruce-trail-grey-highlands",
@@ -224,10 +222,9 @@ const FILMS: Film[] = [
     // the CDN's cache.
     // 19 Dec 2026: repainted with the Dec 18 colour fixes (neutral snow, water and sky keep
     // the photo's own colour instead of a lilac or teal tint; tight curls straightened) and
-    // filmed in impasto from the new painting. Remove `replace` once published.
+    // filmed in impasto from the new painting.
     // 6: unused by any earlier cut, so the CDN can't serve an old file.
-    replace: true,
-    version: 6,
+    version: 6, // published 19 Dec 2026
   },
   {
     id: "local-farm-sunflowers",
@@ -296,10 +293,9 @@ const FILMS: Film[] = [
     // 6: unused by any earlier cut (the last was -v5), so the CDN can't serve an old file.
     // 19 Dec 2026: repainted with the Dec 18 colour fixes (neutral snow, water and sky keep
     // the photo's own colour instead of a lilac or teal tint; tight curls straightened) and
-    // filmed in impasto from the new painting. Remove `replace` once published.
+    // filmed in impasto from the new painting.
     // 7: unused by any earlier cut, so the CDN can't serve an old file.
-    replace: true,
-    version: 7,
+    version: 7, // published 19 Dec 2026
   },
   {
     id: "council-beach",
@@ -425,10 +421,9 @@ const FILMS: Film[] = [
     // 6: unused by any earlier cut (the last was -v5), so the CDN can't serve an old file.
     // 19 Dec 2026: repainted with the Dec 18 colour fixes (neutral snow, water and sky keep
     // the photo's own colour instead of a lilac or teal tint; tight curls straightened) and
-    // filmed in impasto from the new painting. Remove `replace` once published.
+    // filmed in impasto from the new painting.
     // 7: unused by any earlier cut, so the CDN can't serve an old file.
-    replace: true,
-    version: 7,
+    version: 7, // published 19 Dec 2026
   },
   {
     id: "scenic-caves",
@@ -458,10 +453,9 @@ const FILMS: Film[] = [
     // the CDN's cache.
     // 19 Dec 2026: repainted with the Dec 18 colour fixes (neutral snow, water and sky keep
     // the photo's own colour instead of a lilac or teal tint; tight curls straightened) and
-    // filmed in impasto from the new painting. Remove `replace` once published.
+    // filmed in impasto from the new painting.
     // 6: unused by any earlier cut, so the CDN can't serve an old file.
-    replace: true,
-    version: 6,
+    version: 6, // published 19 Dec 2026
   },
   {
     id: "delphi-point",
