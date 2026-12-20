@@ -159,8 +159,7 @@ const FILMS: Film[] = [
     // the photo's own colour instead of a lilac or teal tint; tight curls straightened) and
     // filmed in impasto from the new painting.
     // 7: unused by any earlier cut, so the CDN can't serve an old file.
-    replace: true,
-    version: 7,
+    version: 7, // published 20 Dec 2026
   },
   {
     id: "beaver-river-access",
@@ -266,8 +265,7 @@ const FILMS: Film[] = [
     // the photo's own colour instead of a lilac or teal tint; tight curls straightened) and
     // filmed in impasto from the new painting.
     // 7: unused by any earlier cut, so the CDN can't serve an old file.
-    replace: true,
-    version: 7,
+    version: 7, // published 20 Dec 2026
   },
   {
     id: "blue-mountain-trail",
@@ -496,8 +494,7 @@ const FILMS: Film[] = [
     // the photo's own colour instead of a lilac or teal tint; tight curls straightened) and
     // filmed in impasto from the new painting.
     // 7: unused by any earlier cut, so the CDN can't serve an old file.
-    replace: true,
-    version: 7,
+    version: 7, // published 20 Dec 2026
   },
 ];
 
