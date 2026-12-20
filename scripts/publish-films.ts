@@ -155,7 +155,12 @@ const FILMS: Film[] = [
     // 3 Dec 2026: repainted to the full standard (Inglis density, the Nov 28
     // fine-floor and region-trim fixes) and filmed in impasto from the new painting,
     // with its own music (it never had a soundtrack before).
-    version: 6, // published 5 Dec 2026
+    // 20 Dec 2026: repainted with the Dec 18 colour fixes (neutral snow, water and sky keep
+    // the photo's own colour instead of a lilac or teal tint; tight curls straightened) and
+    // filmed in impasto from the new painting.
+    // 7: unused by any earlier cut, so the CDN can't serve an old file.
+    replace: true,
+    version: 7,
   },
   {
     id: "beaver-river-access",
@@ -257,7 +262,12 @@ const FILMS: Film[] = [
     // 4 Dec 2026: repainted to the full standard (Inglis density, the Nov 28
     // fine-floor and region-trim fixes) and filmed in impasto from the new painting.
     // 6: unused by any earlier cut (the last was -v5), so the CDN can't serve an old file.
-    version: 6, // published 5 Dec 2026
+    // 20 Dec 2026: repainted with the Dec 18 colour fixes (neutral snow, water and sky keep
+    // the photo's own colour instead of a lilac or teal tint; tight curls straightened) and
+    // filmed in impasto from the new painting.
+    // 7: unused by any earlier cut, so the CDN can't serve an old file.
+    replace: true,
+    version: 7,
   },
   {
     id: "blue-mountain-trail",
@@ -482,7 +492,12 @@ const FILMS: Film[] = [
     // fine-floor and region-trim fixes) and filmed in impasto from the new painting.
     // 6: the previous cut is at -v5, and a reused path would be served from the
     // CDN's cache.
-    version: 6, // published 2 Dec 2026
+    // 20 Dec 2026: repainted with the Dec 18 colour fixes (neutral snow, water and sky keep
+    // the photo's own colour instead of a lilac or teal tint; tight curls straightened) and
+    // filmed in impasto from the new painting.
+    // 7: unused by any earlier cut, so the CDN can't serve an old file.
+    replace: true,
+    version: 7,
   },
 ];
 
