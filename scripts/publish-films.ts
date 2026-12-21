@@ -137,7 +137,12 @@ const FILMS: Film[] = [
     // 5 Dec 2026: repainted to the full standard (Inglis density, the Nov 28 fixes,
     // edge-trimmed) and filmed in impasto from the new painting, with its own music.
     // 7: unused by any earlier cut, so the CDN can't serve an old file.
-    version: 7, // published 5 Dec 2026
+    // 21 Dec 2026: repainted with the Dec 18 colour fixes (sky, lake and white water keep the
+    // photo's own colour instead of a pastel or lilac tint) on the flat brush, and filmed in
+    // impasto from the new painting.
+    // 8: unused by any earlier cut, so the CDN can't serve an old file.
+    replace: true,
+    version: 8,
   },
   {
     id: "northwinds-beach",
@@ -339,7 +344,12 @@ const FILMS: Film[] = [
     // 1 Dec 2026: repainted to the full standard (Inglis density, the Nov 28
     // fine-floor and region-trim fixes) and filmed in impasto from the new painting.
     // 6: unused by any earlier cut (the last was -v3), so the CDN can't serve an old file.
-    version: 6, // published 2 Dec 2026
+    // 21 Dec 2026: repainted with the Dec 18 colour fixes (sky, lake and white water keep the
+    // photo's own colour instead of a pastel or lilac tint) on the flat brush, and filmed in
+    // impasto from the new painting.
+    // 7: unused by any earlier cut, so the CDN can't serve an old file.
+    replace: true,
+    version: 7,
   },
   {
     id: "inglis-falls",

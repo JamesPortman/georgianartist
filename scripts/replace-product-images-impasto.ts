@@ -55,6 +55,7 @@ const REPAINTED: Record<string, string> = {
   // of the eight January pictures.
   // 21 Dec 2026 (r4): Local Farm, Bruce Trail in the Grey Highlands and Inglis Falls, the same
   // fixes on the flat brush.
+  // 21 Dec 2026 (r4): Manitoulin Island and Bridal Veil Falls, the same fixes on the flat brush.
   "the-grotto-painting": "r3",
   "top-of-blue-mountain": "r3",
   "local-farm-painting": "r4",
@@ -63,9 +64,9 @@ const REPAINTED: Record<string, string> = {
   "bruce-trail-epping": "r4",
   "inglis-falls": "r4",
   "bruce-trail": "r4",
-  "bridal-veil-falls-painting": "r3",
+  "bridal-veil-falls-painting": "r4",
   "beaver-river-access": "r4",
-  "manitoulin-island": "r3",
+  "manitoulin-island": "r4",
   "northwinds-beach": "r4",
   "lora-bay": "r4",
   "delphi-point-painting": "r3",
