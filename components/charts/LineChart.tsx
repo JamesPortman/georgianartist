@@ -31,7 +31,9 @@ export default function LineChart({ data }: { data: DailyPoint[] }) {
     );
   }
 
-  const maxY = Math.max(1, ...data.map((d) => Math.max(d.views, d.visitors)));
+  // The scale includes the average: after a busy week it sits above every day
+  // in the range, and left out it was drawn past the top of the chart.
+  const maxY = Math.max(1, ...data.map((d) => Math.max(d.views, d.visitors, d.viewsTrend ?? 0)));
   const n = data.length;
   const x = (i: number) => padL + (n === 1 ? innerW / 2 : (i / (n - 1)) * innerW);
   const y = (v: number) => padT + innerH - (v / maxY) * innerH;

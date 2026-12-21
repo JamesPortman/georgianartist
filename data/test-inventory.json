@@ -2397,6 +2397,9 @@
           "name": "LineChart › draws and labels the 7-day average when the data has it"
         },
         {
+          "name": "LineChart › keeps an average above every day inside the chart"
+        },
+        {
           "name": "LineChart › draws no average line without trend data"
         }
       ]

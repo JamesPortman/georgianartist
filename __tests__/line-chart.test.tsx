@@ -17,6 +17,19 @@ describe("LineChart", () => {
     expect(getByText(/7-day average/)).toBeTruthy();
   });
 
+  it("keeps an average above every day inside the chart", () => {
+    // After a busy week the average is higher than any day in the range.
+    const { container } = render(
+      <LineChart data={days.map((d) => ({ ...d, viewsTrend: 30 }))} />
+    );
+    const d = container.querySelector('[data-series="views-trend"]')?.getAttribute("d") ?? "";
+    const ys = [...d.matchAll(/[ML] [\d.]+ ([\d.-]+)/g)].map((m) => Number(m[1]));
+    expect(ys.length).toBe(days.length);
+    // padT is 12: nothing may be drawn above the top gridline.
+    for (const y of ys) expect(y).toBeGreaterThanOrEqual(12);
+    expect(container.textContent).toContain("30");
+  });
+
   it("draws no average line without trend data", () => {
     const { container, queryByText } = render(<LineChart data={days} />);
     expect(container.querySelector('[data-series="views-trend"]')).toBeNull();
