@@ -1,10 +1,15 @@
 import { defineConfig } from "vitest/config";
 import react from "@vitejs/plugin-react";
+import { fileURLToPath } from "node:url";
 
 export default defineConfig({
   plugins: [react()],
   resolve: {
     tsconfigPaths: true,
+    // "@/" spelled out as well: from Vite 8.4, tsconfigPaths applies the paths
+    // only to files tsconfig's "include" matches, and its "**/*.ts" skips dot
+    // folders, so app/.well-known/security.txt/route.ts stopped resolving "@/lib/…".
+    alias: { "@": fileURLToPath(new URL(".", import.meta.url)) },
   },
   test: {
     environment: "jsdom",
