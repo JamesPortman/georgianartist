@@ -53,14 +53,16 @@ const REPAINTED: Record<string, string> = {
   // and sky keep the photo's own colour; tight curls straightened), rendered from the new files.
   // 20 Dec 2026 (r4): Northwinds Beach, Lora Bay and Peasemarsh, the same fixes - the last three
   // of the eight January pictures.
+  // 21 Dec 2026 (r4): Local Farm, Bruce Trail in the Grey Highlands and Inglis Falls, the same
+  // fixes on the flat brush.
   "the-grotto-painting": "r3",
   "top-of-blue-mountain": "r3",
-  "local-farm-painting": "r3",
+  "local-farm-painting": "r4",
   "blue-mountain-trail-painting": "r3",
   "singhampton": "r4",
   "bruce-trail-epping": "r4",
-  "inglis-falls": "r3",
-  "bruce-trail": "r3",
+  "inglis-falls": "r4",
+  "bruce-trail": "r4",
   "bridal-veil-falls-painting": "r3",
   "beaver-river-access": "r4",
   "manitoulin-island": "r3",

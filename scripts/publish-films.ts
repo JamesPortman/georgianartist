@@ -209,7 +209,12 @@ const FILMS: Film[] = [
     // 2 Dec 2026: repainted to the full standard (Inglis density, the Nov 28
     // fine-floor and region-trim fixes) and filmed in impasto from the new painting.
     // 6: unused by any earlier cut (the last was -v3), so the CDN can't serve an old file.
-    version: 6, // published 5 Dec 2026
+    // 21 Dec 2026: repainted with the Dec 18 colour fixes (white water, cloud and grey rock keep
+    // the photo's own colour instead of a lilac or teal tint) on the flat brush, and filmed in
+    // impasto from the new painting.
+    // 7: unused by any earlier cut, so the CDN can't serve an old file.
+    replace: true,
+    version: 7,
   },
   {
     id: "bruce-trail-epping",
@@ -243,7 +248,12 @@ const FILMS: Film[] = [
     // height map), ending on the print itself.
     // 5: earlier cuts sit at -v2 to -v4, and a reused path would be served from
     // the CDN's cache.
-    version: 5, // published 30 Nov 2026
+    // 21 Dec 2026: repainted with the Dec 18 colour fixes (white water, cloud and grey rock keep
+    // the photo's own colour instead of a lilac or teal tint) on the flat brush, and filmed in
+    // impasto from the new painting.
+    // 6: unused by any earlier cut, so the CDN can't serve an old file.
+    replace: true,
+    version: 6,
   },
   {
     id: "peasemarsh",
@@ -345,7 +355,12 @@ const FILMS: Film[] = [
     // 3 Dec 2026: repainted to the full standard (the Nov 28 fine-floor and
     // region-trim fixes, painted area by area) and filmed in impasto.
     // 6: unused by any earlier cut (the last was -v3), so the CDN can't serve an old file.
-    version: 6, // published 5 Dec 2026
+    // 21 Dec 2026: repainted with the Dec 18 colour fixes (white water, cloud and grey rock keep
+    // the photo's own colour instead of a lilac or teal tint) on the flat brush, and filmed in
+    // impasto from the new painting.
+    // 7: unused by any earlier cut, so the CDN can't serve an old file.
+    replace: true,
+    version: 7,
   },
   {
     id: "top-of-blue-mountain",
