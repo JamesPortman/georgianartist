@@ -213,8 +213,7 @@ const FILMS: Film[] = [
     // the photo's own colour instead of a lilac or teal tint) on the flat brush, and filmed in
     // impasto from the new painting.
     // 7: unused by any earlier cut, so the CDN can't serve an old file.
-    replace: true,
-    version: 7,
+    version: 7, // published 21 Dec 2026
   },
   {
     id: "bruce-trail-epping",
@@ -252,8 +251,7 @@ const FILMS: Film[] = [
     // the photo's own colour instead of a lilac or teal tint) on the flat brush, and filmed in
     // impasto from the new painting.
     // 6: unused by any earlier cut, so the CDN can't serve an old file.
-    replace: true,
-    version: 6,
+    version: 6, // published 21 Dec 2026
   },
   {
     id: "peasemarsh",
@@ -359,8 +357,7 @@ const FILMS: Film[] = [
     // the photo's own colour instead of a lilac or teal tint) on the flat brush, and filmed in
     // impasto from the new painting.
     // 7: unused by any earlier cut, so the CDN can't serve an old file.
-    replace: true,
-    version: 7,
+    version: 7, // published 21 Dec 2026
   },
   {
     id: "top-of-blue-mountain",
