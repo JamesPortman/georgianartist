@@ -384,8 +384,7 @@ const FILMS: Film[] = [
     // 22 Dec 2026: repainted with the Dec 18 colour fixes, the sky opened between the leaves in the
     // photo's own colour, and a soft sun in place of the starburst; filmed in impasto from it.
     // 6: unused by any earlier cut, so the CDN can't serve an old file.
-    replace: true,
-    version: 6,
+    version: 6, // published 22 Dec 2026
   },
   {
     id: "ravenna-canola",

@@ -25,15 +25,24 @@ function toggle(page: Page) {
 }
 
 async function setVisible(page: Page, visible: boolean) {
-  await page.goto("/admin/films", { waitUntil: "domcontentloaded" });
-  const box = toggle(page);
-  await expect(box).toBeVisible({ timeout: 30_000 });
-  if ((await box.isChecked()) !== visible) await box.click();
-  // The server action has finished once a fresh load shows the new state.
+  // Click, wait for the save's own response, then check on a fresh load. A
+  // click can be lost: before the page hydrates nothing is listening, and a
+  // reload straight after a click cancels the save. This used to click once
+  // and then only reload, so a lost click could never pass (PR #388's CI).
   await expect(async () => {
     await page.goto("/admin/films", { waitUntil: "domcontentloaded" });
+    const box = toggle(page);
+    await expect(box).toBeVisible({ timeout: 15_000 });
+    if ((await box.isChecked()) !== visible) {
+      const saved = page.waitForResponse(
+        (r) => r.request().method() === "POST" && new URL(r.url()).pathname === "/admin/films",
+        { timeout: 10_000 },
+      );
+      await Promise.all([saved.then((r) => r.finished()), box.click()]);
+      await page.goto("/admin/films", { waitUntil: "domcontentloaded" });
+    }
     await expect(toggle(page)).toBeChecked({ checked: visible, timeout: 5_000 });
-  }).toPass({ timeout: 60_000 });
+  }).toPass({ timeout: 90_000 });
 }
 
 test("the admin's Films page needs a session", async ({ page }) => {
