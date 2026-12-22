@@ -6,7 +6,8 @@
  * The row is created HIDDEN (visible: false), so nothing goes on sale until
  * the owner has read the listing in the admin and ticked Visible. The standard
  * landscape sizes and prices apply (sizeType "landscape": 12 x 16, 18 x 24,
- * 24 x 32 in). Category and map coordinates are copied from Council Beach.
+ * 24 x 32 in). Category and map coordinates are those Council Beach had (its
+ * listing is no longer in the catalogue).
  * Its making-of film is not published here: a film is shown on /making-of as
  * soon as it exists, and would link to a hidden page.
  *
@@ -39,7 +40,11 @@ const DRY = process.argv.includes("--dry-run");
 const FILE = "/Users/jportman/Documents/To make paintings/Impasto product images/council-beach-sunrise.jpg";
 
 const ID = "council-beach-sunrise";
-const SIBLING = "council-beach"; // category and map coordinates come from here
+// Council Beach itself was removed from the catalogue, so its category and map
+// coordinates come from its entry in the seed data (data/products.ts).
+const CATEGORY = "Georgian Bay";
+const LAT = 44.540863;
+const LNG = -80.407364;
 const SIZE_TYPE = "landscape";
 const TITLE = "Council Beach Sunrise";
 const DESCRIPTION =
@@ -79,19 +84,12 @@ async function main() {
     process.exitCode = 1;
     return;
   }
-  const sibling = await prisma.product.findUnique({ where: { id: SIBLING } });
-  if (!sibling) {
-    console.log(`!! no product "${SIBLING}" to copy the category and coordinates from; nothing written`);
-    process.exitCode = 1;
-    return;
-  }
-
   const raw = fs.readFileSync(FILE);
   const meta = await sharp(raw).metadata();
   const image = embedCopyright(raw);
   const blur = await sharp(raw).resize(16).jpeg({ quality: 50 }).toBuffer();
   const price = standardPrice(SIZE_TYPE);
-  console.log(`   create   ${ID}  (painting, ${SIZE_TYPE}, from CA$${price}, ${sibling.category}, hidden)`);
+  console.log(`   create   ${ID}  (painting, ${SIZE_TYPE}, from CA$${price}, ${CATEGORY}, hidden)`);
   console.log(`   image    ${meta.width}x${meta.height}  ${(image.length / 1e6).toFixed(1)} MB`);
   if (DRY) return;
 
@@ -103,13 +101,13 @@ async function main() {
       type: "painting",
       title: TITLE,
       image: stored,
-      category: sibling.category,
+      category: CATEGORY,
       sizeType: SIZE_TYPE,
       price,
       description: DESCRIPTION,
       blurDataURL: `data:image/jpeg;base64,${blur.toString("base64")}`,
-      inspirationLat: sibling.inspirationLat,
-      inspirationLng: sibling.inspirationLng,
+      inspirationLat: LAT,
+      inspirationLng: LNG,
       isNew: true,
       onSale: false,
       soldOut: false,

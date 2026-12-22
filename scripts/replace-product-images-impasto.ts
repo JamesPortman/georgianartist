@@ -56,8 +56,9 @@ const REPAINTED: Record<string, string> = {
   // 21 Dec 2026 (r4): Local Farm, Bruce Trail in the Grey Highlands and Inglis Falls, the same
   // fixes on the flat brush.
   // 21 Dec 2026 (r4): Manitoulin Island and Bridal Veil Falls, the same fixes on the flat brush.
+  // 22 Dec 2026 (r4): Top of Blue Mountain, the same fixes, with the soft sun.
   "the-grotto-painting": "r3",
-  "top-of-blue-mountain": "r3",
+  "top-of-blue-mountain": "r4",
   "local-farm-painting": "r4",
   "blue-mountain-trail-painting": "r3",
   "singhampton": "r4",

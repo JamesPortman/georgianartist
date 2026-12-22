@@ -381,7 +381,11 @@ const FILMS: Film[] = [
     // relief as it goes down, ending on the print itself.
     // 5: the previous cut is at -v4, and a reused path would be served from the
     // CDN's cache.
-    version: 5, // published 2 Dec 2026
+    // 22 Dec 2026: repainted with the Dec 18 colour fixes, the sky opened between the leaves in the
+    // photo's own colour, and a soft sun in place of the starburst; filmed in impasto from it.
+    // 6: unused by any earlier cut, so the CDN can't serve an old file.
+    replace: true,
+    version: 6,
   },
   {
     id: "ravenna-canola",
