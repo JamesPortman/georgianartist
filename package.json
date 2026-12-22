@@ -91,6 +91,9 @@
     "@prisma/config": {
       "effect": "^3.22.5"
     },
+    "prisma": {
+      "mysql2": "^3.24.7"
+    },
     "@stryker-mutator/core": {
       "minimatch": "^11.0.8"
     }

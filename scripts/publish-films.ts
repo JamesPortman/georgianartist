@@ -141,8 +141,7 @@ const FILMS: Film[] = [
     // photo's own colour instead of a pastel or lilac tint) on the flat brush, and filmed in
     // impasto from the new painting.
     // 8: unused by any earlier cut, so the CDN can't serve an old file.
-    replace: true,
-    version: 8,
+    version: 8, // published 21 Dec 2026
   },
   {
     id: "northwinds-beach",
@@ -348,8 +347,7 @@ const FILMS: Film[] = [
     // photo's own colour instead of a pastel or lilac tint) on the flat brush, and filmed in
     // impasto from the new painting.
     // 7: unused by any earlier cut, so the CDN can't serve an old file.
-    replace: true,
-    version: 7,
+    version: 7, // published 21 Dec 2026
   },
   {
     id: "inglis-falls",
