@@ -83,6 +83,10 @@ async function main() {
     process.exitCode = 1;
     return;
   }
+  if (/mimi-r[4-9]-/.test(row.filmUrl ?? "")) {
+    console.log("   skip     Mimi already shows a later version (replace-commission-mimi-toned.ts)");
+    return;
+  }
   if (!row.filmUrl?.includes("mimi-r3-")) {
     // The film ends on Mimi v3, so the page must already show that painting.
     console.log("!! Mimi v3 is not on the page yet: run scripts/replace-commission-mimi-v3.ts first");

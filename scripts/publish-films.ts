@@ -141,7 +141,11 @@ const FILMS: Film[] = [
     // photo's own colour instead of a pastel or lilac tint) on the flat brush, and filmed in
     // impasto from the new painting.
     // 8: unused by any earlier cut, so the CDN can't serve an old file.
-    version: 8, // published 21 Dec 2026
+    // 23 Dec 2026: repainted (pale areas keep the photo's own brightness instead of washing out)
+    // and filmed in impasto from the new painting, opening on a chalk drawing of the composition.
+    // 9: unused by any earlier cut, so the CDN can't serve an old file.
+    replace: true,
+    version: 9,
   },
   {
     id: "northwinds-beach",
@@ -163,7 +167,11 @@ const FILMS: Film[] = [
     // the photo's own colour instead of a lilac or teal tint; tight curls straightened) and
     // filmed in impasto from the new painting.
     // 7: unused by any earlier cut, so the CDN can't serve an old file.
-    version: 7, // published 20 Dec 2026
+    // 23 Dec 2026: repainted (pale areas keep the photo's own brightness instead of washing out)
+    // and filmed in impasto from the new painting, opening on a chalk drawing of the composition.
+    // 8: unused by any earlier cut, so the CDN can't serve an old file.
+    replace: true,
+    version: 8,
   },
   {
     id: "beaver-river-access",
@@ -181,7 +189,11 @@ const FILMS: Film[] = [
     // the photo's own colour instead of a lilac or teal tint; tight curls straightened) and
     // filmed in impasto from the new painting.
     // 8: unused by any earlier cut, so the CDN can't serve an old file.
-    version: 8, // published 19 Dec 2026
+    // 23 Dec 2026: the same painting, filmed again: thinner paint in the plain areas, as it is now
+    // printed, a quicker opening, and a chalk drawing of the composition before the painting starts.
+    // 9: unused by any earlier cut, so the CDN can't serve an old file.
+    replace: true,
+    version: 9,
   },
   {
     id: "blue-mountain-sunset",
@@ -217,7 +229,11 @@ const FILMS: Film[] = [
     // the photo's own colour instead of a lilac or teal tint) on the flat brush, and filmed in
     // impasto from the new painting.
     // 7: unused by any earlier cut, so the CDN can't serve an old file.
-    version: 7, // published 21 Dec 2026
+    // 23 Dec 2026: the same painting, filmed again with a quicker opening and a chalk drawing of
+    // the composition before the painting starts.
+    // 8: unused by any earlier cut, so the CDN can't serve an old file.
+    replace: true,
+    version: 8,
   },
   {
     id: "bruce-trail-epping",
@@ -236,7 +252,11 @@ const FILMS: Film[] = [
     // the photo's own colour instead of a lilac or teal tint; tight curls straightened) and
     // filmed in impasto from the new painting.
     // 6: unused by any earlier cut, so the CDN can't serve an old file.
-    version: 6, // published 19 Dec 2026
+    // 23 Dec 2026: the same painting, filmed again: thinner paint in the plain areas, as it is now
+    // printed, a quicker opening, and a chalk drawing of the composition before the painting starts.
+    // 7: unused by any earlier cut, so the CDN can't serve an old file.
+    replace: true,
+    version: 7,
   },
   {
     id: "local-farm-sunflowers",
@@ -255,7 +275,11 @@ const FILMS: Film[] = [
     // the photo's own colour instead of a lilac or teal tint) on the flat brush, and filmed in
     // impasto from the new painting.
     // 6: unused by any earlier cut, so the CDN can't serve an old file.
-    version: 6, // published 21 Dec 2026
+    // 23 Dec 2026: the same painting, filmed again with a quicker opening and a chalk drawing of
+    // the composition before the painting starts.
+    // 7: unused by any earlier cut, so the CDN can't serve an old file.
+    replace: true,
+    version: 7,
   },
   {
     id: "peasemarsh",
@@ -277,7 +301,11 @@ const FILMS: Film[] = [
     // the photo's own colour instead of a lilac or teal tint; tight curls straightened) and
     // filmed in impasto from the new painting.
     // 7: unused by any earlier cut, so the CDN can't serve an old file.
-    version: 7, // published 20 Dec 2026
+    // 23 Dec 2026: the same painting, filmed again: thinner paint in the plain areas, as it is now
+    // printed, a quicker opening, and a chalk drawing of the composition before the painting starts.
+    // 8: unused by any earlier cut, so the CDN can't serve an old file.
+    replace: true,
+    version: 8,
   },
   {
     id: "blue-mountain-trail",
@@ -285,7 +313,7 @@ const FILMS: Film[] = [
     file: "Blue Mountain Trail - making of.mp4",
     productId: "blue-mountain-trail-painting",
     description:
-      "The trail up Blue Mountain in October, the pale yellow canopy and the coral maple on the left laid in first as soft masses, then the violet trunks drawn down through them and the green undergrowth and leaf detail worked in around their feet.",
+      "The trail up Blue Mountain in October, the pale yellow canopy and the coral maple on the left laid in first as soft masses, then the grey-brown trunks drawn down through them and the green undergrowth and leaf detail worked in around their feet.",
     seconds: 56,
     // 29 Nov 2026: repainted at 3308 x 1654 and Inglis Falls density, with the
     // fine-floor and region-trim fixes.
@@ -293,7 +321,11 @@ const FILMS: Film[] = [
     // relief as it goes down, ending on the print itself.
     // 5: the previous cut is at -v4, and a reused path would be served from the
     // CDN's cache.
-    version: 5, // published 5 Dec 2026
+    // 23 Dec 2026: repainted (pale areas keep the photo's own brightness instead of washing out)
+    // and filmed in impasto from the new painting, opening on a chalk drawing of the composition.
+    // 6: unused by any earlier cut, so the CDN can't serve an old file.
+    replace: true,
+    version: 6,
   },
   {
     id: "alpine-ski-fall",
@@ -315,7 +347,11 @@ const FILMS: Film[] = [
     // the photo's own colour instead of a lilac or teal tint; tight curls straightened) and
     // filmed in impasto from the new painting.
     // 7: unused by any earlier cut, so the CDN can't serve an old file.
-    version: 7, // published 19 Dec 2026
+    // 23 Dec 2026: the same painting, filmed again: thinner paint in the plain areas, as it is now
+    // printed, a quicker opening, and a chalk drawing of the composition before the painting starts.
+    // 8: unused by any earlier cut, so the CDN can't serve an old file.
+    replace: true,
+    version: 8,
   },
   {
     id: "council-beach",
@@ -347,7 +383,11 @@ const FILMS: Film[] = [
     // photo's own colour instead of a pastel or lilac tint) on the flat brush, and filmed in
     // impasto from the new painting.
     // 7: unused by any earlier cut, so the CDN can't serve an old file.
-    version: 7, // published 21 Dec 2026
+    // 23 Dec 2026: the same painting, filmed again with a quicker opening and a chalk drawing of
+    // the composition before the painting starts.
+    // 8: unused by any earlier cut, so the CDN can't serve an old file.
+    replace: true,
+    version: 8,
   },
   {
     id: "inglis-falls",
@@ -365,7 +405,11 @@ const FILMS: Film[] = [
     // the photo's own colour instead of a lilac or teal tint) on the flat brush, and filmed in
     // impasto from the new painting.
     // 7: unused by any earlier cut, so the CDN can't serve an old file.
-    version: 7, // published 21 Dec 2026
+    // 23 Dec 2026: the same painting, filmed again with a quicker opening and a chalk drawing of
+    // the composition before the painting starts.
+    // 8: unused by any earlier cut, so the CDN can't serve an old file.
+    replace: true,
+    version: 8,
   },
   {
     id: "top-of-blue-mountain",
@@ -384,7 +428,11 @@ const FILMS: Film[] = [
     // 22 Dec 2026: repainted with the Dec 18 colour fixes, the sky opened between the leaves in the
     // photo's own colour, and a soft sun in place of the starburst; filmed in impasto from it.
     // 6: unused by any earlier cut, so the CDN can't serve an old file.
-    version: 6, // published 22 Dec 2026
+    // 23 Dec 2026: the same painting, filmed again with a quicker opening and a chalk drawing of
+    // the composition before the painting starts.
+    // 7: unused by any earlier cut, so the CDN can't serve an old file.
+    replace: true,
+    version: 7,
   },
   {
     id: "ravenna-canola",
@@ -402,7 +450,11 @@ const FILMS: Film[] = [
     // 4 Dec 2026: repainted to the full standard (Inglis density, the Nov 28
     // fine-floor and region-trim fixes) and filmed in impasto from the new painting.
     // 6: unused by any earlier cut (the last was -v5), so the CDN can't serve an old file.
-    version: 6, // published 5 Dec 2026
+    // 23 Dec 2026: repainted (pale areas keep the photo's own brightness instead of washing out)
+    // and filmed in impasto from the new painting, opening on a chalk drawing of the composition.
+    // 7: unused by any earlier cut, so the CDN can't serve an old file.
+    replace: true,
+    version: 7,
   },
   {
     id: "the-grotto",
@@ -418,7 +470,11 @@ const FILMS: Film[] = [
     // relief as it goes down, ending on the print itself.
     // 5: the previous cut is at -v4, and a reused path would be served from the
     // CDN's cache.
-    version: 5, // published 2 Dec 2026
+    // 23 Dec 2026: repainted (pale areas keep the photo's own brightness instead of washing out)
+    // and filmed in impasto from the new painting, opening on a chalk drawing of the composition.
+    // 6: unused by any earlier cut, so the CDN can't serve an old file.
+    replace: true,
+    version: 6,
   },
   {
     id: "blue-mountain-sunrise",
@@ -454,7 +510,11 @@ const FILMS: Film[] = [
     // the photo's own colour instead of a lilac or teal tint; tight curls straightened) and
     // filmed in impasto from the new painting.
     // 7: unused by any earlier cut, so the CDN can't serve an old file.
-    version: 7, // published 19 Dec 2026
+    // 23 Dec 2026: repainted (pale areas keep the photo's own brightness instead of washing out)
+    // and filmed in impasto from the new painting, opening on a chalk drawing of the composition.
+    // 8: unused by any earlier cut, so the CDN can't serve an old file.
+    replace: true,
+    version: 8,
   },
   {
     id: "scenic-caves",
@@ -486,7 +546,11 @@ const FILMS: Film[] = [
     // the photo's own colour instead of a lilac or teal tint; tight curls straightened) and
     // filmed in impasto from the new painting.
     // 6: unused by any earlier cut, so the CDN can't serve an old file.
-    version: 6, // published 19 Dec 2026
+    // 23 Dec 2026: the same painting, filmed again: thinner paint in the plain areas, as it is now
+    // printed, a quicker opening, and a chalk drawing of the composition before the painting starts.
+    // 7: unused by any earlier cut, so the CDN can't serve an old file.
+    replace: true,
+    version: 7,
   },
   {
     id: "delphi-point",
@@ -517,7 +581,11 @@ const FILMS: Film[] = [
     // the photo's own colour instead of a lilac or teal tint; tight curls straightened) and
     // filmed in impasto from the new painting.
     // 7: unused by any earlier cut, so the CDN can't serve an old file.
-    version: 7, // published 20 Dec 2026
+    // 23 Dec 2026: the same painting, filmed again: thinner paint in the plain areas, as it is now
+    // printed, a quicker opening, and a chalk drawing of the composition before the painting starts.
+    // 8: unused by any earlier cut, so the CDN can't serve an old file.
+    replace: true,
+    version: 8,
   },
 ];
 

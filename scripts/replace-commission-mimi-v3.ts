@@ -120,8 +120,9 @@ async function main() {
       process.exitCode = 1;
       continue;
     }
-    if (row.filmUrl?.includes(`${ex.key}-`)) {
-      console.log("   skip     already shows the repaint\n");
+    // "mimi-r4-" and later are newer than this script's files (replace-commission-mimi-toned.ts)
+    if (row.filmUrl?.includes(`${ex.key}-`) || /mimi-r[4-9]-/.test(row.filmUrl ?? "")) {
+      console.log("   skip     already shows this repaint or a later one\n");
       continue;
     }
 
