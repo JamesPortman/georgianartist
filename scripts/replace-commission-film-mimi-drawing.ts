@@ -1,0 +1,121 @@
+/**
+ * One-off (Dec 22, 2026): replace Mimi's making-of film on /commissions with
+ * the cut that opens on a chalk drawing: after the ground coat the big shapes
+ * are sketched, then painted over (the drawing exists only in the film). Same
+ * painting (Mimi v3), same 56 seconds and music, so her picture and the film's
+ * still stay as they are.
+ *
+ * Uploads to the public store under commissions/ with a fresh random suffix
+ * (a new URL, so the CDN can't serve the old cut) and repoints the row. The
+ * old film is left for scripts/prune-orphan-blobs.ts, as in
+ * replace-commission-film-mimi.ts, which this is a copy of.
+ *
+ * Run with:
+ *   cd /Users/jportman/NewSite && DATABASE_ALLOW_HOST=<production host> /opt/homebrew/bin/npx tsx scripts/replace-commission-film-mimi-drawing.ts [--dry-run]
+ *
+ * Safe to re-run: it does nothing once the film URL carries "mimi-r3-drawing".
+ * That name still holds "mimi-r3-", so replace-commission-mimi-v3.ts goes on
+ * skipping her too, rather than putting the older cut back.
+ */
+
+import dotenv from "dotenv";
+dotenv.config();
+dotenv.config({ path: ".env.local", override: true });
+import fs from "node:fs";
+import { put } from "@vercel/blob";
+import { PrismaClient } from "@prisma/client";
+import { PrismaNeonHttp } from "@prisma/adapter-neon";
+import { PrismaPg } from "@prisma/adapter-pg";
+import { assertDatabaseAllowed } from "../lib/db-guard";
+import { blobToken } from "./blob-token";
+
+const DRY = process.argv.includes("--dry-run");
+const FILM =
+  "/Users/jportman/Documents/To make paintings/Detail repaints - D process/website/112 Mimi v3 with drawing/Mimi v3 - making of.mp4";
+
+/** True when the MP4's moov atom comes before its mdat, so playback starts on a small read. */
+function isFaststart(file: string): boolean {
+  const fd = fs.openSync(file, "r");
+  const size = fs.fstatSync(fd).size;
+  const boxes: string[] = [];
+  let off = 0;
+  try {
+    while (off + 8 <= size && boxes.length < 8) {
+      const b = Buffer.alloc(16);
+      if (fs.readSync(fd, b, 0, 16, off) < 8) break;
+      let len = b.readUInt32BE(0);
+      const type = b.toString("latin1", 4, 8);
+      if (len === 1) len = Number(b.readBigUInt64BE(8));
+      else if (len === 0) len = size - off;
+      if (len < 8) break;
+      boxes.push(type);
+      off += len;
+    }
+  } finally {
+    fs.closeSync(fd);
+  }
+  const m = boxes.indexOf("moov");
+  const d = boxes.indexOf("mdat");
+  return m !== -1 && (d === -1 || m < d);
+}
+
+const url = process.env.DATABASE_URL!;
+assertDatabaseAllowed(); // off Vercel, only a local or named database (lib/db-guard.ts)
+const prisma = new PrismaClient({
+  adapter: /neon\.tech/i.test(url) ? new PrismaNeonHttp(url, {}) : new PrismaPg({ connectionString: url }),
+});
+
+async function main() {
+  console.log(DRY ? "DRY RUN: nothing uploaded, nothing written\n" : "Replacing Mimi's making-of film\n");
+  if (!fs.existsSync(FILM)) {
+    console.log(`!! missing ${FILM}`);
+    process.exitCode = 1;
+    return;
+  }
+  if (!isFaststart(FILM)) {
+    console.log(`!! ${FILM} is not faststart; re-encode with -movflags +faststart first`);
+    process.exitCode = 1;
+    return;
+  }
+  const row = await prisma.commissionExample.findFirst({ where: { name: "Mimi" } });
+  if (!row) {
+    console.log("!! no commission example named Mimi");
+    process.exitCode = 1;
+    return;
+  }
+  if (!row.filmUrl?.includes("mimi-r3-")) {
+    // The film ends on Mimi v3, so the page must already show that painting.
+    console.log("!! Mimi v3 is not on the page yet: run scripts/replace-commission-mimi-v3.ts first");
+    process.exitCode = 1;
+    return;
+  }
+  if (row.filmUrl?.includes("mimi-r3-drawing")) {
+    console.log("   skip     Mimi already shows the cut with the drawing");
+    return;
+  }
+  const film = fs.readFileSync(FILM);
+  console.log(`   film     ${(film.length / 1e6).toFixed(1)} MB  (faststart)`);
+  if (DRY) return;
+
+  const filmBlob = await put("commissions/mimi-r3-drawing-making-of.mp4", film, {
+    access: "public",
+    token: blobToken(),
+    contentType: "video/mp4",
+    addRandomSuffix: true,
+    multipart: true,
+  });
+  await prisma.commissionExample.update({
+    where: { id: row.id },
+    data: { filmUrl: filmBlob.url },
+  });
+  console.log(`   update   ${row.id}: ${filmBlob.url}`);
+  console.log(`   old cut  ${row.filmUrl} (left for prune-orphan-blobs.ts)`);
+  console.log("\nDone. /commissions shows it within the hour, or at once after Refresh site in the admin.");
+}
+
+main()
+  .catch((e) => {
+    console.error(e);
+    process.exitCode = 1;
+  })
+  .finally(() => prisma.$disconnect());
