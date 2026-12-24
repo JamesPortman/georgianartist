@@ -144,7 +144,11 @@ const FILMS: Film[] = [
     // 23 Dec 2026: repainted (pale areas keep the photo's own brightness instead of washing out)
     // and filmed in impasto from the new painting, opening on a chalk drawing of the composition.
     // 9: unused by any earlier cut, so the CDN can't serve an old file.
-    version: 9, // published 23 Dec 2026
+    // 24 Dec 2026: repainted: the far hills keep one clean ridge against the sky and a grey smudge on
+    // the lake is gone. Filmed in impasto from the new painting, opening on the same chalk drawing.
+    // 10: unused by any earlier cut, so the CDN can't serve an old file.
+    replace: true,
+    version: 10,
   },
   {
     id: "northwinds-beach",
@@ -254,7 +258,12 @@ const FILMS: Film[] = [
     // 23 Dec 2026: the same painting, filmed again: thinner paint in the plain areas, as it is now
     // printed, a quicker opening, and a chalk drawing of the composition before the painting starts.
     // 7: unused by any earlier cut, so the CDN can't serve an old file.
-    version: 7, // published 23 Dec 2026
+    // 24 Dec 2026: repainted: no stray strokes of tree colour in the open sky or on the snow, and the
+    // twig lying on the snow is painted as a twig. Filmed in impasto from the new painting, opening on
+    // the same chalk drawing.
+    // 8: unused by any earlier cut, so the CDN can't serve an old file.
+    replace: true,
+    version: 8,
   },
   {
     id: "local-farm-sunflowers",
@@ -345,7 +354,11 @@ const FILMS: Film[] = [
     // 23 Dec 2026: the same painting, filmed again: thinner paint in the plain areas, as it is now
     // printed, a quicker opening, and a chalk drawing of the composition before the painting starts.
     // 8: unused by any earlier cut, so the CDN can't serve an old file.
-    version: 8, // published 23 Dec 2026
+    // 24 Dec 2026: repainted without the stray strokes of tree colour in the open sky, and filmed in
+    // impasto from the new painting, opening on the same chalk drawing.
+    // 9: unused by any earlier cut, so the CDN can't serve an old file.
+    replace: true,
+    version: 9,
   },
   {
     id: "council-beach",
@@ -463,7 +476,11 @@ const FILMS: Film[] = [
     // 23 Dec 2026: repainted (pale areas keep the photo's own brightness instead of washing out)
     // and filmed in impasto from the new painting, opening on a chalk drawing of the composition.
     // 6: unused by any earlier cut, so the CDN can't serve an old file.
-    version: 6, // published 23 Dec 2026
+    // 24 Dec 2026: repainted so no stroke crosses the horizon and without the stray yellow strokes in
+    // the sky, and filmed in impasto from the new painting, opening on the same chalk drawing.
+    // 7: unused by any earlier cut, so the CDN can't serve an old file.
+    replace: true,
+    version: 7,
   },
   {
     id: "blue-mountain-sunrise",
@@ -537,7 +554,11 @@ const FILMS: Film[] = [
     // 23 Dec 2026: the same painting, filmed again: thinner paint in the plain areas, as it is now
     // printed, a quicker opening, and a chalk drawing of the composition before the painting starts.
     // 7: unused by any earlier cut, so the CDN can't serve an old file.
-    version: 7, // published 23 Dec 2026
+    // 24 Dec 2026: repainted without the stray strokes of tree colour in the open sky and on the snow,
+    // and filmed in impasto from the new painting, opening on the same chalk drawing.
+    // 8: unused by any earlier cut, so the CDN can't serve an old file.
+    replace: true,
+    version: 8,
   },
   {
     id: "delphi-point",

@@ -63,22 +63,25 @@ const REPAINTED: Record<string, string> = {
   // Access (r5) are the same paintings, lit with the thinner paint in plain areas they now print with.
   // 23 Dec 2026, evening (r6): Northwinds Beach and Lora Bay repainted so no stroke crosses the
   // horizon.
-  "the-grotto-painting": "r4",
+  // 24 Dec 2026: Manitoulin Island, Singhampton, Bruce Trail at Epping, Alpine Ski Club in the Fall
+  // (r6) and The Grotto (r5) repainted without the stray strokes in open sky and snow; The Grotto's
+  // horizon and Manitoulin's far ridge are clean lines.
+  "the-grotto-painting": "r5",
   "top-of-blue-mountain": "r4",
   "local-farm-painting": "r4",
   "blue-mountain-trail-painting": "r4",
-  "singhampton": "r5",
-  "bruce-trail-epping": "r5",
+  "singhampton": "r6",
+  "bruce-trail-epping": "r6",
   "inglis-falls": "r4",
   "bruce-trail": "r4",
   "bridal-veil-falls-painting": "r4",
   "beaver-river-access": "r5",
-  "manitoulin-island": "r5",
+  "manitoulin-island": "r6",
   "northwinds-beach": "r6",
   "lora-bay": "r6",
   "delphi-point-painting": "r3",
   "ravenna-canola-painting": "r4",
-  "alpine-ski-fall": "r5",
+  "alpine-ski-fall": "r6",
   "near-killarney": "r5",
   "peasemarsh": "r5",
   "blue-mountain-sunrise-painting": "r3",
