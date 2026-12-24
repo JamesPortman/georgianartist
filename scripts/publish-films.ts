@@ -147,8 +147,7 @@ const FILMS: Film[] = [
     // 24 Dec 2026: repainted: the far hills keep one clean ridge against the sky and a grey smudge on
     // the lake is gone. Filmed in impasto from the new painting, opening on the same chalk drawing.
     // 10: unused by any earlier cut, so the CDN can't serve an old file.
-    replace: true,
-    version: 10,
+    version: 10, // published 24 Dec 2026
   },
   {
     id: "northwinds-beach",
@@ -262,8 +261,7 @@ const FILMS: Film[] = [
     // twig lying on the snow is painted as a twig. Filmed in impasto from the new painting, opening on
     // the same chalk drawing.
     // 8: unused by any earlier cut, so the CDN can't serve an old file.
-    replace: true,
-    version: 8,
+    version: 8, // published 24 Dec 2026
   },
   {
     id: "local-farm-sunflowers",
@@ -357,8 +355,7 @@ const FILMS: Film[] = [
     // 24 Dec 2026: repainted without the stray strokes of tree colour in the open sky, and filmed in
     // impasto from the new painting, opening on the same chalk drawing.
     // 9: unused by any earlier cut, so the CDN can't serve an old file.
-    replace: true,
-    version: 9,
+    version: 9, // published 24 Dec 2026
   },
   {
     id: "council-beach",
@@ -479,8 +476,7 @@ const FILMS: Film[] = [
     // 24 Dec 2026: repainted so no stroke crosses the horizon and without the stray yellow strokes in
     // the sky, and filmed in impasto from the new painting, opening on the same chalk drawing.
     // 7: unused by any earlier cut, so the CDN can't serve an old file.
-    replace: true,
-    version: 7,
+    version: 7, // published 24 Dec 2026
   },
   {
     id: "blue-mountain-sunrise",
@@ -557,8 +553,7 @@ const FILMS: Film[] = [
     // 24 Dec 2026: repainted without the stray strokes of tree colour in the open sky and on the snow,
     // and filmed in impasto from the new painting, opening on the same chalk drawing.
     // 8: unused by any earlier cut, so the CDN can't serve an old file.
-    replace: true,
-    version: 8,
+    version: 8, // published 24 Dec 2026
   },
   {
     id: "delphi-point",
