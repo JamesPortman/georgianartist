@@ -61,6 +61,8 @@ const REPAINTED: Record<string, string> = {
   // and Blue Mountain Trail (r4) repainted so pale areas keep the photo's own brightness; Lora Bay,
   // Singhampton, Alpine Ski Club in the Fall, Peasemarsh, Bruce Trail at Epping and Beaver River
   // Access (r5) are the same paintings, lit with the thinner paint in plain areas they now print with.
+  // 23 Dec 2026, evening (r6): Northwinds Beach and Lora Bay repainted so no stroke crosses the
+  // horizon.
   "the-grotto-painting": "r4",
   "top-of-blue-mountain": "r4",
   "local-farm-painting": "r4",
@@ -72,8 +74,8 @@ const REPAINTED: Record<string, string> = {
   "bridal-veil-falls-painting": "r4",
   "beaver-river-access": "r5",
   "manitoulin-island": "r5",
-  "northwinds-beach": "r5",
-  "lora-bay": "r5",
+  "northwinds-beach": "r6",
+  "lora-bay": "r6",
   "delphi-point-painting": "r3",
   "ravenna-canola-painting": "r4",
   "alpine-ski-fall": "r5",
