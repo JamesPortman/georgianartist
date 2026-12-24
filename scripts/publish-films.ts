@@ -214,7 +214,12 @@ const FILMS: Film[] = [
     // 5 Dec 2026: repainted to the full standard (Inglis density, the Nov 28 fixes,
     // edge-trimmed) and filmed in impasto from the new painting.
     // 6: unused by any earlier cut (the last was -v5), so the CDN can't serve an old file.
-    version: 6, // published 19 Dec 2026
+    // 24 Dec 2026: repainted with the Dec 18 colour fixes and the photo's own strength of colour (the
+    // cloud had come out stronger than the photograph), and filmed in impasto from the new painting, now
+    // opening on a chalk drawing of the composition.
+    // 7: unused by any earlier cut, so the CDN can't serve an old file.
+    replace: true,
+    version: 7,
   },
   {
     id: "bruce-trail-grey-highlands",
@@ -283,7 +288,11 @@ const FILMS: Film[] = [
     // 23 Dec 2026: the same painting, filmed again with a quicker opening and a chalk drawing of
     // the composition before the painting starts.
     // 7: unused by any earlier cut, so the CDN can't serve an old file.
-    version: 7, // published 23 Dec 2026
+    // 24 Dec 2026: repainted without the stray brown stroke in the sky, and filmed in impasto from the
+    // new painting, opening on the same chalk drawing.
+    // 8: unused by any earlier cut, so the CDN can't serve an old file.
+    replace: true,
+    version: 8,
   },
   {
     id: "peasemarsh",
@@ -490,7 +499,12 @@ const FILMS: Film[] = [
     // fine-floor and region-trim fixes) and filmed in impasto from the new painting.
     // 6: the previous cut is at -v5, and a reused path would be served from the
     // CDN's cache.
-    version: 6, // published 2 Dec 2026
+    // 24 Dec 2026: repainted with the Dec 18 colour fixes and the photo's own strength of colour (the
+    // sky had come out stronger than the photograph), and filmed in impasto from the new painting, now
+    // opening on a chalk drawing of the composition.
+    // 7: unused by any earlier cut, so the CDN can't serve an old file.
+    replace: true,
+    version: 7,
   },
   {
     id: "near-killarney",

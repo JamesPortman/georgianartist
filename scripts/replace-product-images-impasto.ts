@@ -66,9 +66,11 @@ const REPAINTED: Record<string, string> = {
   // 24 Dec 2026: Manitoulin Island, Singhampton, Bruce Trail at Epping, Alpine Ski Club in the Fall
   // (r6) and The Grotto (r5) repainted without the stray strokes in open sky and snow; The Grotto's
   // horizon and Manitoulin's far ridge are clean lines.
+  // 24 Dec 2026, evening: Local Farm (r5) repainted without the stray stroke in the sky; Blue Mountain
+  // Sunrise and Sunset (r4) repainted with the Dec 18 colour fixes at the photo's own strength of colour.
   "the-grotto-painting": "r5",
   "top-of-blue-mountain": "r4",
-  "local-farm-painting": "r4",
+  "local-farm-painting": "r5",
   "blue-mountain-trail-painting": "r4",
   "singhampton": "r6",
   "bruce-trail-epping": "r6",
@@ -84,8 +86,8 @@ const REPAINTED: Record<string, string> = {
   "alpine-ski-fall": "r6",
   "near-killarney": "r5",
   "peasemarsh": "r5",
-  "blue-mountain-sunrise-painting": "r3",
-  "blue-mountain-sunset-painting": "r3",
+  "blue-mountain-sunrise-painting": "r4",
+  "blue-mountain-sunset-painting": "r4",
   "council-beach": "r3",
 };
 
