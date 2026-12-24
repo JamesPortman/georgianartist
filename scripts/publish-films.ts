@@ -172,8 +172,7 @@ const FILMS: Film[] = [
     // 23 Dec 2026 (evening): repainted so no stroke crosses the horizon, which now reads as one clean
     // line, and filmed in impasto from the new painting, opening on the same chalk drawing.
     // 9: unused by any earlier cut, so the CDN can't serve an old file.
-    replace: true,
-    version: 9,
+    version: 9, // published 23 Dec 2026
   },
   {
     id: "beaver-river-access",
@@ -575,8 +574,7 @@ const FILMS: Film[] = [
     // 23 Dec 2026 (evening): repainted so no stroke crosses the horizon, which now reads as one clean
     // line, and filmed in impasto from the new painting, opening on the same chalk drawing.
     // 9: unused by any earlier cut, so the CDN can't serve an old file.
-    replace: true,
-    version: 9,
+    version: 9, // published 23 Dec 2026
   },
 ];
 
