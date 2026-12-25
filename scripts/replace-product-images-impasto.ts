@@ -68,7 +68,9 @@ const REPAINTED: Record<string, string> = {
   // horizon and Manitoulin's far ridge are clean lines.
   // 24 Dec 2026, evening: Local Farm (r5) repainted without the stray stroke in the sky; Blue Mountain
   // Sunrise and Sunset (r4) repainted with the Dec 18 colour fixes at the photo's own strength of colour.
-  "the-grotto-painting": "r5",
+  // 25 Dec 2026: Manitoulin Island (r7) repainted so the far hills keep the photograph's own blue; The
+  // Grotto (r6) repainted with smaller dabs of water colour above its horizon.
+  "the-grotto-painting": "r6",
   "top-of-blue-mountain": "r4",
   "local-farm-painting": "r5",
   "blue-mountain-trail-painting": "r4",
@@ -78,7 +80,7 @@ const REPAINTED: Record<string, string> = {
   "bruce-trail": "r4",
   "bridal-veil-falls-painting": "r4",
   "beaver-river-access": "r5",
-  "manitoulin-island": "r6",
+  "manitoulin-island": "r7",
   "northwinds-beach": "r6",
   "lora-bay": "r6",
   "delphi-point-painting": "r3",
