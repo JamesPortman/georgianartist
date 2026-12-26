@@ -150,8 +150,7 @@ const FILMS: Film[] = [
     // 25 Dec 2026: repainted so the far hills keep the photograph's own blue (they had come out bluer),
     // and filmed in impasto from the new painting. The film no longer shows bare canvas at its edges.
     // 11: unused by any earlier cut, so the CDN can't serve an old file.
-    replace: true,
-    version: 11,
+    version: 11, // published 25 Dec 2026
   },
   {
     id: "northwinds-beach",
@@ -182,8 +181,7 @@ const FILMS: Film[] = [
     // 25 Dec 2026: the same film cut again so its first seconds show no bare canvas at the edges
     // (every frame is trimmed the way the painting is).
     // 10: unused by any earlier cut, so the CDN can't serve an old file.
-    replace: true,
-    version: 10,
+    version: 10, // published 25 Dec 2026
   },
   {
     id: "beaver-river-access",
@@ -207,8 +205,7 @@ const FILMS: Film[] = [
     // 25 Dec 2026: the same film cut again so its first seconds show no bare canvas at the edges
     // (every frame is trimmed the way the painting is).
     // 10: unused by any earlier cut, so the CDN can't serve an old file.
-    replace: true,
-    version: 10,
+    version: 10, // published 25 Dec 2026
   },
   {
     id: "blue-mountain-sunset",
@@ -233,8 +230,7 @@ const FILMS: Film[] = [
     // 25 Dec 2026: the same film cut again so its first seconds show no bare canvas at the edges
     // (every frame is trimmed the way the painting is).
     // 8: unused by any earlier cut, so the CDN can't serve an old file.
-    replace: true,
-    version: 8,
+    version: 8, // published 25 Dec 2026
   },
   {
     id: "bruce-trail-grey-highlands",
@@ -258,8 +254,7 @@ const FILMS: Film[] = [
     // 25 Dec 2026: the same film cut again so its first seconds show no bare canvas at the edges
     // (every frame is trimmed the way the painting is).
     // 9: unused by any earlier cut, so the CDN can't serve an old file.
-    replace: true,
-    version: 9,
+    version: 9, // published 25 Dec 2026
   },
   {
     id: "bruce-trail-epping",
@@ -288,8 +283,7 @@ const FILMS: Film[] = [
     // 25 Dec 2026: the same film cut again so its first seconds show no bare canvas at the edges
     // (every frame is trimmed the way the painting is).
     // 9: unused by any earlier cut, so the CDN can't serve an old file.
-    replace: true,
-    version: 9,
+    version: 9, // published 25 Dec 2026
   },
   {
     id: "local-farm-sunflowers",
@@ -342,8 +336,7 @@ const FILMS: Film[] = [
     // 25 Dec 2026: the same film cut again so its first seconds show no bare canvas at the edges
     // (every frame is trimmed the way the painting is).
     // 9: unused by any earlier cut, so the CDN can't serve an old file.
-    replace: true,
-    version: 9,
+    version: 9, // published 25 Dec 2026
   },
   {
     id: "blue-mountain-trail",
@@ -365,8 +358,7 @@ const FILMS: Film[] = [
     // 25 Dec 2026: the same film cut again so its first seconds show no bare canvas at the edges
     // (every frame is trimmed the way the painting is).
     // 7: unused by any earlier cut, so the CDN can't serve an old file.
-    replace: true,
-    version: 7,
+    version: 7, // published 25 Dec 2026
   },
   {
     id: "alpine-ski-fall",
@@ -397,8 +389,7 @@ const FILMS: Film[] = [
     // 25 Dec 2026: the same film cut again so its first seconds show no bare canvas at the edges
     // (every frame is trimmed the way the painting is).
     // 10: unused by any earlier cut, so the CDN can't serve an old file.
-    replace: true,
-    version: 10,
+    version: 10, // published 25 Dec 2026
   },
   {
     id: "council-beach",
@@ -436,8 +427,7 @@ const FILMS: Film[] = [
     // 25 Dec 2026: the same film cut again so its first seconds show no bare canvas at the edges
     // (every frame is trimmed the way the painting is).
     // 9: unused by any earlier cut, so the CDN can't serve an old file.
-    replace: true,
-    version: 9,
+    version: 9, // published 25 Dec 2026
   },
   {
     id: "inglis-falls",
@@ -461,8 +451,7 @@ const FILMS: Film[] = [
     // 25 Dec 2026: the same film cut again so its first seconds show no bare canvas at the edges
     // (every frame is trimmed the way the painting is).
     // 9: unused by any earlier cut, so the CDN can't serve an old file.
-    replace: true,
-    version: 9,
+    version: 9, // published 25 Dec 2026
   },
   {
     id: "top-of-blue-mountain",
@@ -487,8 +476,7 @@ const FILMS: Film[] = [
     // 25 Dec 2026: the same film cut again so its first seconds show no bare canvas at the edges
     // (every frame is trimmed the way the painting is).
     // 8: unused by any earlier cut, so the CDN can't serve an old file.
-    replace: true,
-    version: 8,
+    version: 8, // published 25 Dec 2026
   },
   {
     id: "ravenna-canola",
@@ -534,8 +522,7 @@ const FILMS: Film[] = [
     // 25 Dec 2026: repainted with smaller dabs of water colour above the horizon, and filmed in impasto
     // from the new painting. The film no longer shows bare canvas at its edges.
     // 8: unused by any earlier cut, so the CDN can't serve an old file.
-    replace: true,
-    version: 8,
+    version: 8, // published 25 Dec 2026
   },
   {
     id: "blue-mountain-sunrise",
@@ -581,8 +568,7 @@ const FILMS: Film[] = [
     // 25 Dec 2026: the same film cut again so its first seconds show no bare canvas at the edges
     // (every frame is trimmed the way the painting is).
     // 9: unused by any earlier cut, so the CDN can't serve an old file.
-    replace: true,
-    version: 9,
+    version: 9, // published 25 Dec 2026
   },
   {
     id: "scenic-caves",
@@ -623,8 +609,7 @@ const FILMS: Film[] = [
     // 25 Dec 2026: the same film cut again so its first seconds show no bare canvas at the edges
     // (every frame is trimmed the way the painting is).
     // 9: unused by any earlier cut, so the CDN can't serve an old file.
-    replace: true,
-    version: 9,
+    version: 9, // published 25 Dec 2026
   },
   {
     id: "delphi-point",
@@ -664,8 +649,7 @@ const FILMS: Film[] = [
     // 25 Dec 2026: the same film cut again so its first seconds show no bare canvas at the edges
     // (every frame is trimmed the way the painting is).
     // 10: unused by any earlier cut, so the CDN can't serve an old file.
-    replace: true,
-    version: 10,
+    version: 10, // published 25 Dec 2026
   },
 ];
 
