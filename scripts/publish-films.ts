@@ -308,7 +308,10 @@ const FILMS: Film[] = [
     // 24 Dec 2026: repainted without the stray brown stroke in the sky, and filmed in impasto from the
     // new painting, opening on the same chalk drawing.
     // 8: unused by any earlier cut, so the CDN can't serve an old file.
-    version: 8, // published, seen live 25 Dec 2026
+    // 26 Dec 2026: the same film cut again so its first seconds show no bare canvas at the edges.
+    // 9: unused by any earlier cut, so the CDN can't serve an old file.
+    replace: true,
+    version: 9,
   },
   {
     id: "peasemarsh",
@@ -497,7 +500,10 @@ const FILMS: Film[] = [
     // 23 Dec 2026: repainted (pale areas keep the photo's own brightness instead of washing out)
     // and filmed in impasto from the new painting, opening on a chalk drawing of the composition.
     // 7: unused by any earlier cut, so the CDN can't serve an old file.
-    version: 7, // published 23 Dec 2026
+    // 26 Dec 2026: the same film cut again so its first seconds show no bare canvas at the edges.
+    // 8: unused by any earlier cut, so the CDN can't serve an old file.
+    replace: true,
+    version: 8,
   },
   {
     id: "the-grotto",
@@ -540,7 +546,10 @@ const FILMS: Film[] = [
     // sky had come out stronger than the photograph), and filmed in impasto from the new painting, now
     // opening on a chalk drawing of the composition.
     // 7: unused by any earlier cut, so the CDN can't serve an old file.
-    version: 7, // published, seen live 25 Dec 2026
+    // 26 Dec 2026: the same film cut again so its first seconds show no bare canvas at the edges.
+    // 8: unused by any earlier cut, so the CDN can't serve an old file.
+    replace: true,
+    version: 8,
   },
   {
     id: "near-killarney",
