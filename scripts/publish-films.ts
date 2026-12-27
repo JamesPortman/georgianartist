@@ -150,7 +150,10 @@ const FILMS: Film[] = [
     // 25 Dec 2026: repainted so the far hills keep the photograph's own blue (they had come out bluer),
     // and filmed in impasto from the new painting. The film no longer shows bare canvas at its edges.
     // 11: unused by any earlier cut, so the CDN can't serve an old file.
-    version: 11, // published 25 Dec 2026
+    // 27 Dec 2026: the same film with its sound levelled to match the other films (picture untouched).
+    // 12: unused by any earlier cut, so the CDN can't serve an old file.
+    replace: true,
+    version: 12,
   },
   {
     id: "northwinds-beach",
@@ -181,7 +184,11 @@ const FILMS: Film[] = [
     // 25 Dec 2026: the same film cut again so its first seconds show no bare canvas at the edges
     // (every frame is trimmed the way the painting is).
     // 10: unused by any earlier cut, so the CDN can't serve an old file.
-    version: 10, // published 25 Dec 2026
+    // 27 Dec 2026: the same film with its sound levelled, and the music slowed about 4% so it no
+    // longer stops 2.3 s before the picture (picture untouched).
+    // 11: unused by any earlier cut, so the CDN can't serve an old file.
+    replace: true,
+    version: 11,
   },
   {
     id: "beaver-river-access",
@@ -230,7 +237,10 @@ const FILMS: Film[] = [
     // 25 Dec 2026: the same film cut again so its first seconds show no bare canvas at the edges
     // (every frame is trimmed the way the painting is).
     // 8: unused by any earlier cut, so the CDN can't serve an old file.
-    version: 8, // published 25 Dec 2026
+    // 27 Dec 2026: the same film with its sound levelled to match the other films (picture untouched).
+    // 9: unused by any earlier cut, so the CDN can't serve an old file.
+    replace: true,
+    version: 9,
   },
   {
     id: "bruce-trail-grey-highlands",
@@ -283,7 +293,10 @@ const FILMS: Film[] = [
     // 25 Dec 2026: the same film cut again so its first seconds show no bare canvas at the edges
     // (every frame is trimmed the way the painting is).
     // 9: unused by any earlier cut, so the CDN can't serve an old file.
-    version: 9, // published 25 Dec 2026
+    // 27 Dec 2026: the same film with its sound levelled to match the other films (picture untouched).
+    // 10: unused by any earlier cut, so the CDN can't serve an old file.
+    replace: true,
+    version: 10,
   },
   {
     id: "local-farm-sunflowers",
@@ -405,7 +418,10 @@ const FILMS: Film[] = [
     // fine-floor and region-trim fixes) and filmed in impasto from the new
     // painting, with the soundtrack of its earlier panorama cut restored.
     // 6: unused by any earlier cut, so the CDN can't serve an old file from cache.
-    version: 6, // published 2 Dec 2026
+    // 27 Dec 2026: the same film with its sound levelled to match the other films (picture untouched).
+    // 7: unused by any earlier cut, so the CDN can't serve an old file.
+    replace: true,
+    version: 7,
   },
   {
     id: "bridal-veil-falls",
@@ -429,7 +445,10 @@ const FILMS: Film[] = [
     // 25 Dec 2026: the same film cut again so its first seconds show no bare canvas at the edges
     // (every frame is trimmed the way the painting is).
     // 9: unused by any earlier cut, so the CDN can't serve an old file.
-    version: 9, // published 25 Dec 2026
+    // 27 Dec 2026: the same film with its sound levelled to match the other films (picture untouched).
+    // 10: unused by any earlier cut, so the CDN can't serve an old file.
+    replace: true,
+    version: 10,
   },
   {
     id: "inglis-falls",
@@ -526,7 +545,11 @@ const FILMS: Film[] = [
     // 25 Dec 2026: repainted with smaller dabs of water colour above the horizon, and filmed in impasto
     // from the new painting. The film no longer shows bare canvas at its edges.
     // 8: unused by any earlier cut, so the CDN can't serve an old file.
-    version: 8, // published 25 Dec 2026
+    // 27 Dec 2026: the same film with its sound raised, and the music slowed about 4% so it no
+    // longer stops 2.5 s before the picture (picture untouched).
+    // 9: unused by any earlier cut, so the CDN can't serve an old file.
+    replace: true,
+    version: 9,
   },
   {
     id: "blue-mountain-sunrise",
@@ -574,7 +597,10 @@ const FILMS: Film[] = [
     // 25 Dec 2026: the same film cut again so its first seconds show no bare canvas at the edges
     // (every frame is trimmed the way the painting is).
     // 9: unused by any earlier cut, so the CDN can't serve an old file.
-    version: 9, // published 25 Dec 2026
+    // 27 Dec 2026: the same film with its sound levelled to match the other films (picture untouched).
+    // 10: unused by any earlier cut, so the CDN can't serve an old file.
+    replace: true,
+    version: 10,
   },
   {
     id: "scenic-caves",
@@ -615,7 +641,10 @@ const FILMS: Film[] = [
     // 25 Dec 2026: the same film cut again so its first seconds show no bare canvas at the edges
     // (every frame is trimmed the way the painting is).
     // 9: unused by any earlier cut, so the CDN can't serve an old file.
-    version: 9, // published 25 Dec 2026
+    // 27 Dec 2026: the same film with its sound levelled to match the other films (picture untouched).
+    // 10: unused by any earlier cut, so the CDN can't serve an old file.
+    replace: true,
+    version: 10,
   },
   {
     id: "delphi-point",
@@ -628,7 +657,10 @@ const FILMS: Film[] = [
     // 5 Dec 2026: repainted to the full standard (Inglis density, the Nov 28 fixes,
     // edge-trimmed) and filmed in impasto from the new painting, with its own music.
     // 8: unused by any earlier cut, so the CDN can't serve an old file.
-    version: 8, // published 5 Dec 2026
+    // 27 Dec 2026: the same film with its sound levelled to match the other films (picture untouched).
+    // 9: unused by any earlier cut, so the CDN can't serve an old file.
+    replace: true,
+    version: 9,
   },
   {
     id: "lora-bay",
@@ -655,7 +687,10 @@ const FILMS: Film[] = [
     // 25 Dec 2026: the same film cut again so its first seconds show no bare canvas at the edges
     // (every frame is trimmed the way the painting is).
     // 10: unused by any earlier cut, so the CDN can't serve an old file.
-    version: 10, // published 25 Dec 2026
+    // 27 Dec 2026: the same film with its sound levelled to match the other films (picture untouched).
+    // 11: unused by any earlier cut, so the CDN can't serve an old file.
+    replace: true,
+    version: 11,
   },
 ];
 

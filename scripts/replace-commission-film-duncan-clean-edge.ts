@@ -5,6 +5,9 @@
  * (Duncan v3), same 56 seconds, drawing and music, so his picture and the
  * film's still stay as they are.
  *
+ * 27 Dec 2026, before it was ever run: the file is now the same clean-edge cut
+ * with its sound raised 3.6 dB to match the other films (picture untouched).
+ *
  * Uploads to the public store under commissions/ with a fresh random suffix
  * (a new URL, so the CDN can't serve the old cut) and repoints the row. The
  * old film is left for scripts/prune-orphan-blobs.ts. A copy of
@@ -32,7 +35,7 @@ import { blobToken } from "./blob-token";
 
 const DRY = process.argv.includes("--dry-run");
 const FILM =
-  "/Users/jportman/Documents/To make paintings/Detail repaints - D process/website/179 Duncan Puppy v3 with drawing - clean edge/Duncan Puppy v3 - making of.mp4";
+  "/Users/jportman/Documents/To make paintings/Detail repaints - D process/website/186 Sound evened Dec 27/Duncan Puppy v3 - making of.mp4";
 
 /** True when the MP4's moov atom comes before its mdat, so playback starts on a small read. */
 function isFaststart(file: string): boolean {
