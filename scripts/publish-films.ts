@@ -310,8 +310,7 @@ const FILMS: Film[] = [
     // 8: unused by any earlier cut, so the CDN can't serve an old file.
     // 26 Dec 2026: the same film cut again so its first seconds show no bare canvas at the edges.
     // 9: unused by any earlier cut, so the CDN can't serve an old file.
-    replace: true,
-    version: 9,
+    version: 9, // published 26 Dec 2026
   },
   {
     id: "peasemarsh",
@@ -502,8 +501,7 @@ const FILMS: Film[] = [
     // 7: unused by any earlier cut, so the CDN can't serve an old file.
     // 26 Dec 2026: the same film cut again so its first seconds show no bare canvas at the edges.
     // 8: unused by any earlier cut, so the CDN can't serve an old file.
-    replace: true,
-    version: 8,
+    version: 8, // published 26 Dec 2026
   },
   {
     id: "the-grotto",
@@ -548,8 +546,7 @@ const FILMS: Film[] = [
     // 7: unused by any earlier cut, so the CDN can't serve an old file.
     // 26 Dec 2026: the same film cut again so its first seconds show no bare canvas at the edges.
     // 8: unused by any earlier cut, so the CDN can't serve an old file.
-    replace: true,
-    version: 8,
+    version: 8, // published 26 Dec 2026
   },
   {
     id: "near-killarney",
