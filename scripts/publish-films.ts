@@ -152,8 +152,7 @@ const FILMS: Film[] = [
     // 11: unused by any earlier cut, so the CDN can't serve an old file.
     // 27 Dec 2026: the same film with its sound levelled to match the other films (picture untouched).
     // 12: unused by any earlier cut, so the CDN can't serve an old file.
-    replace: true,
-    version: 12,
+    version: 12, // published 27 Dec 2026
   },
   {
     id: "northwinds-beach",
@@ -187,8 +186,7 @@ const FILMS: Film[] = [
     // 27 Dec 2026: the same film with its sound levelled, and the music slowed about 4% so it no
     // longer stops 2.3 s before the picture (picture untouched).
     // 11: unused by any earlier cut, so the CDN can't serve an old file.
-    replace: true,
-    version: 11,
+    version: 11, // published 27 Dec 2026
   },
   {
     id: "beaver-river-access",
@@ -239,8 +237,7 @@ const FILMS: Film[] = [
     // 8: unused by any earlier cut, so the CDN can't serve an old file.
     // 27 Dec 2026: the same film with its sound levelled to match the other films (picture untouched).
     // 9: unused by any earlier cut, so the CDN can't serve an old file.
-    replace: true,
-    version: 9,
+    version: 9, // published 27 Dec 2026
   },
   {
     id: "bruce-trail-grey-highlands",
@@ -295,8 +292,7 @@ const FILMS: Film[] = [
     // 9: unused by any earlier cut, so the CDN can't serve an old file.
     // 27 Dec 2026: the same film with its sound levelled to match the other films (picture untouched).
     // 10: unused by any earlier cut, so the CDN can't serve an old file.
-    replace: true,
-    version: 10,
+    version: 10, // published 27 Dec 2026
   },
   {
     id: "local-farm-sunflowers",
@@ -420,8 +416,7 @@ const FILMS: Film[] = [
     // 6: unused by any earlier cut, so the CDN can't serve an old file from cache.
     // 27 Dec 2026: the same film with its sound levelled to match the other films (picture untouched).
     // 7: unused by any earlier cut, so the CDN can't serve an old file.
-    replace: true,
-    version: 7,
+    version: 7, // published 27 Dec 2026
   },
   {
     id: "bridal-veil-falls",
@@ -447,8 +442,7 @@ const FILMS: Film[] = [
     // 9: unused by any earlier cut, so the CDN can't serve an old file.
     // 27 Dec 2026: the same film with its sound levelled to match the other films (picture untouched).
     // 10: unused by any earlier cut, so the CDN can't serve an old file.
-    replace: true,
-    version: 10,
+    version: 10, // published 27 Dec 2026
   },
   {
     id: "inglis-falls",
@@ -548,8 +542,7 @@ const FILMS: Film[] = [
     // 27 Dec 2026: the same film with its sound raised, and the music slowed about 4% so it no
     // longer stops 2.5 s before the picture (picture untouched).
     // 9: unused by any earlier cut, so the CDN can't serve an old file.
-    replace: true,
-    version: 9,
+    version: 9, // published 27 Dec 2026
   },
   {
     id: "blue-mountain-sunrise",
@@ -599,8 +592,7 @@ const FILMS: Film[] = [
     // 9: unused by any earlier cut, so the CDN can't serve an old file.
     // 27 Dec 2026: the same film with its sound levelled to match the other films (picture untouched).
     // 10: unused by any earlier cut, so the CDN can't serve an old file.
-    replace: true,
-    version: 10,
+    version: 10, // published 27 Dec 2026
   },
   {
     id: "scenic-caves",
@@ -643,8 +635,7 @@ const FILMS: Film[] = [
     // 9: unused by any earlier cut, so the CDN can't serve an old file.
     // 27 Dec 2026: the same film with its sound levelled to match the other films (picture untouched).
     // 10: unused by any earlier cut, so the CDN can't serve an old file.
-    replace: true,
-    version: 10,
+    version: 10, // published 27 Dec 2026
   },
   {
     id: "delphi-point",
@@ -659,8 +650,7 @@ const FILMS: Film[] = [
     // 8: unused by any earlier cut, so the CDN can't serve an old file.
     // 27 Dec 2026: the same film with its sound levelled to match the other films (picture untouched).
     // 9: unused by any earlier cut, so the CDN can't serve an old file.
-    replace: true,
-    version: 9,
+    version: 9, // published 27 Dec 2026
   },
   {
     id: "lora-bay",
@@ -689,8 +679,7 @@ const FILMS: Film[] = [
     // 10: unused by any earlier cut, so the CDN can't serve an old file.
     // 27 Dec 2026: the same film with its sound levelled to match the other films (picture untouched).
     // 11: unused by any earlier cut, so the CDN can't serve an old file.
-    replace: true,
-    version: 11,
+    version: 11, // published 27 Dec 2026
   },
 ];
 
