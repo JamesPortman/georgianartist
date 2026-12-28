@@ -321,8 +321,7 @@ const FILMS: Film[] = [
     // 9: unused by any earlier cut, so the CDN can't serve an old file.
     // 27 Dec 2026: cut again; the last cut greyed a little of the white cloud at the right edge.
     // 10: unused by any earlier cut, so the CDN can't serve an old file.
-    replace: true,
-    version: 10,
+    version: 10, // published 27 Dec 2026
   },
   {
     id: "peasemarsh",
@@ -422,8 +421,7 @@ const FILMS: Film[] = [
     // 27 Dec 2026: repainted (clean horizon and ridge, the sky's own blue) and filmed in impasto from the new
     // painting, with a chalk drawing first.
     // 8: unused by any earlier cut, so the CDN can't serve an old file.
-    replace: true,
-    version: 8,
+    version: 8, // published 27 Dec 2026
   },
   {
     // 27 Dec 2026: new on the site. Filmed in impasto from the painting added on 22 Dec, chalk drawing first.
@@ -625,8 +623,7 @@ const FILMS: Film[] = [
     // 27 Dec 2026: cut again with a chalk drawing sketched on the ground coat first, like the other films,
     // and no bare canvas at the edges.
     // 8: unused by any earlier cut, so the CDN can't serve an old file.
-    replace: true,
-    version: 8,
+    version: 8, // published 27 Dec 2026
   },
   {
     id: "singhampton",
@@ -674,8 +671,7 @@ const FILMS: Film[] = [
     // 27 Dec 2026: cut again with a chalk drawing sketched on the ground coat first, like the other films,
     // and no bare canvas at the edges.
     // 10: unused by any earlier cut, so the CDN can't serve an old file.
-    replace: true,
-    version: 10,
+    version: 10, // published 27 Dec 2026
   },
   {
     id: "lora-bay",
