@@ -421,7 +421,10 @@ const FILMS: Film[] = [
     // 27 Dec 2026: repainted (clean horizon and ridge, the sky's own blue) and filmed in impasto from the new
     // painting, with a chalk drawing first.
     // 8: unused by any earlier cut, so the CDN can't serve an old file.
-    version: 8, // published 27 Dec 2026
+    // 28 Dec 2026: the finished painting touched up (a stray dark dash in the sky painted over) and filmed again.
+    // 9: unused by any earlier cut, so the CDN can't serve an old file.
+    replace: true,
+    version: 9,
   },
   {
     // 27 Dec 2026: new on the site. Filmed in impasto from the painting added on 22 Dec, chalk drawing first.
@@ -557,7 +560,11 @@ const FILMS: Film[] = [
     // 27 Dec 2026: the same film with its sound raised, and the music slowed about 4% so it no
     // longer stops 2.5 s before the picture (picture untouched).
     // 9: unused by any earlier cut, so the CDN can't serve an old file.
-    version: 9, // published 27 Dec 2026
+    // 28 Dec 2026: the finished painting touched up (the last dabs of water colour above the horizon and a
+    // tan dash by the cliff painted over) and filmed again.
+    // 10: unused by any earlier cut, so the CDN can't serve an old file.
+    replace: true,
+    version: 10,
   },
   {
     id: "blue-mountain-sunrise",

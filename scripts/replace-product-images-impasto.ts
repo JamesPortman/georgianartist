@@ -70,7 +70,7 @@ const REPAINTED: Record<string, string> = {
   // Sunrise and Sunset (r4) repainted with the Dec 18 colour fixes at the photo's own strength of colour.
   // 25 Dec 2026: Manitoulin Island (r7) repainted so the far hills keep the photograph's own blue; The
   // Grotto (r6) repainted with smaller dabs of water colour above its horizon.
-  "the-grotto-painting": "r6",
+  "the-grotto-painting": "r7",
   "top-of-blue-mountain": "r4",
   "local-farm-painting": "r5",
   "blue-mountain-trail-painting": "r4",
@@ -91,7 +91,8 @@ const REPAINTED: Record<string, string> = {
   "blue-mountain-sunrise-painting": "r4",
   "blue-mountain-sunset-painting": "r4",
   // 27 Dec 2026: r4, repainted with a clean horizon and ridge and the sky's own blue.
-  "council-beach": "r4",
+  // 28 Dec 2026: r5, and The Grotto r7 above: stray marks in the sky painted over.
+  "council-beach": "r5",
 };
 
 /** Product id -> <id>.jpg in DIR. */
