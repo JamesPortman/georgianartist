@@ -90,7 +90,8 @@ const REPAINTED: Record<string, string> = {
   "peasemarsh": "r5",
   "blue-mountain-sunrise-painting": "r4",
   "blue-mountain-sunset-painting": "r4",
-  "council-beach": "r3",
+  // 27 Dec 2026: r4, repainted with a clean horizon and ridge and the sky's own blue.
+  "council-beach": "r4",
 };
 
 /** Product id -> <id>.jpg in DIR. */

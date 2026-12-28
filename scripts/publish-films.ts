@@ -319,7 +319,10 @@ const FILMS: Film[] = [
     // 8: unused by any earlier cut, so the CDN can't serve an old file.
     // 26 Dec 2026: the same film cut again so its first seconds show no bare canvas at the edges.
     // 9: unused by any earlier cut, so the CDN can't serve an old file.
-    version: 9, // published 26 Dec 2026
+    // 27 Dec 2026: cut again; the last cut greyed a little of the white cloud at the right edge.
+    // 10: unused by any earlier cut, so the CDN can't serve an old file.
+    replace: true,
+    version: 10,
   },
   {
     id: "peasemarsh",
@@ -416,7 +419,21 @@ const FILMS: Film[] = [
     // 6: unused by any earlier cut, so the CDN can't serve an old file from cache.
     // 27 Dec 2026: the same film with its sound levelled to match the other films (picture untouched).
     // 7: unused by any earlier cut, so the CDN can't serve an old file.
-    version: 7, // published 27 Dec 2026
+    // 27 Dec 2026: repainted (clean horizon and ridge, the sky's own blue) and filmed in impasto from the new
+    // painting, with a chalk drawing first.
+    // 8: unused by any earlier cut, so the CDN can't serve an old file.
+    replace: true,
+    version: 8,
+  },
+  {
+    // 27 Dec 2026: new on the site. Filmed in impasto from the painting added on 22 Dec, chalk drawing first.
+    id: "council-beach-sunrise",
+    title: "Council Beach Sunrise",
+    file: "Council Beach Sunrise - making of.mp4",
+    productId: "council-beach-sunrise",
+    description:
+      "Sunrise over the snow at Council Beach: the pink and yellow sky laid in first, then the white shore, with the long blue shadows and the escarpment worked up last.",
+    seconds: 56,
   },
   {
     id: "bridal-veil-falls",
@@ -605,7 +622,11 @@ const FILMS: Film[] = [
     // 5 Dec 2026: replace flag off - the -v7 music cut is published, and the repaint (running
     // now) goes up at -v8 once it has been looked at.
     // 7: unused by any earlier cut, so the CDN can't serve an old file.
-    version: 7,
+    // 27 Dec 2026: cut again with a chalk drawing sketched on the ground coat first, like the other films,
+    // and no bare canvas at the edges.
+    // 8: unused by any earlier cut, so the CDN can't serve an old file.
+    replace: true,
+    version: 8,
   },
   {
     id: "singhampton",
@@ -650,7 +671,11 @@ const FILMS: Film[] = [
     // 8: unused by any earlier cut, so the CDN can't serve an old file.
     // 27 Dec 2026: the same film with its sound levelled to match the other films (picture untouched).
     // 9: unused by any earlier cut, so the CDN can't serve an old file.
-    version: 9, // published 27 Dec 2026
+    // 27 Dec 2026: cut again with a chalk drawing sketched on the ground coat first, like the other films,
+    // and no bare canvas at the edges.
+    // 10: unused by any earlier cut, so the CDN can't serve an old file.
+    replace: true,
+    version: 10,
   },
   {
     id: "lora-bay",
