@@ -437,7 +437,9 @@ with an empty list of sets returned `undefined`.
   test beside the fix. Write a property when a function takes outside input
   or has a rule that holds for all inputs ("always a valid slug", "never
   throws"); keep examples for specific cases. Arrow bodies must not return
-  `expect(...)`: fast-check counts a returned `false` as a failure. Under
+  `expect(...)`: fast-check counts a returned `false` as a failure. **Always
+  `await fc.assert(...)`** (async since fast-check 5): without it a failing
+  property still counts as a pass. Under
   Stryker (`__STRYKER_ACTIVE_MUTANT__` set) the file pins fast-check's seed, so
   mutation scores repeat; don't count on a property to kill a mutant at an edge
   it reaches only by chance — pin that edge with an example test.

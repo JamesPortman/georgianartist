@@ -7,10 +7,12 @@
  * browser error reports.
  *
  * A failing run prints a seed; `fc.assert(..., { seed, path })` replays it.
+ * `fc.assert` returns a promise (since fast-check 5): always `await` it, or a
+ * failing property is reported as a pass.
  * Mutation runs use a fixed seed (below), so their scores are repeatable.
  */
 import { describe, it, expect } from "vitest";
-import fc from "fast-check";
+import * as fc from "fast-check";
 import { deriveSizeType, standardPrice, slugify } from "../lib/product-utils";
 import { productPath, slugProblem, SLUG_MAX, SLUG_PATTERN } from "../lib/product-path";
 import { checkFields, readFormBody, FIELD_MAX, MAX_BODY_BYTES } from "../lib/form-input";
@@ -38,8 +40,8 @@ const title = fc.oneof(
 );
 
 describe("slugify", () => {
-  it("always produces a slug the admin will accept", () => {
-    fc.assert(
+  it("always produces a slug the admin will accept", async () => {
+    await fc.assert(
       fc.property(title, (t) => {
         const slug = slugify(t);
         expect(slugProblem(slug)).toBeNull();
@@ -48,16 +50,16 @@ describe("slugify", () => {
     );
   });
 
-  it("is idempotent: a slug slugifies to itself", () => {
-    fc.assert(
+  it("is idempotent: a slug slugifies to itself", async () => {
+    await fc.assert(
       fc.property(title, (t) => {
         expect(slugify(slugify(t))).toBe(slugify(t));
       })
     );
   });
 
-  it("keeps every letter and digit of a short ASCII title, in order", () => {
-    fc.assert(
+  it("keeps every letter and digit of a short ASCII title, in order", async () => {
+    await fc.assert(
       fc.property(fc.stringMatching(/^[A-Za-z0-9 -]{1,50}$/), (t) => {
         const alnum = t.toLowerCase().replace(/[^a-z0-9]/g, "");
         fc.pre(alnum.length > 0);
@@ -68,8 +70,8 @@ describe("slugify", () => {
 });
 
 describe("slugProblem", () => {
-  it("accepts exactly the well-formed slugs up to SLUG_MAX", () => {
-    fc.assert(
+  it("accepts exactly the well-formed slugs up to SLUG_MAX", async () => {
+    await fc.assert(
       fc.property(fc.oneof(fc.string({ maxLength: 100 }), fc.stringMatching(/^[a-z0-9-]{0,100}$/)), (s) => {
         const ok = s.length > 0 && s.length <= SLUG_MAX && SLUG_PATTERN.test(s);
         expect(slugProblem(s) === null).toBe(ok);
@@ -79,9 +81,9 @@ describe("slugProblem", () => {
 });
 
 describe("productPath", () => {
-  it("puts photographs and everything else under their own section, with the slug last", () => {
+  it("puts photographs and everything else under their own section, with the slug last", async () => {
     const slug = fc.stringMatching(/^[a-z0-9]+(?:-[a-z0-9]+)*$/);
-    fc.assert(
+    await fc.assert(
       fc.property(slug, fc.option(slug), fc.constantFrom("painting", "photograph", "film"), (id, s, type) => {
         const path = productPath({ id, slug: s, type });
         expect(path).toBe(`${type === "photograph" ? "/photographs" : "/products"}/${s ?? id}`);
@@ -93,25 +95,25 @@ describe("productPath", () => {
 describe("deriveSizeType", () => {
   const side = fc.integer({ min: 1, max: 20_000 });
 
-  it("never depends on resolution, only on the shape", () => {
-    fc.assert(
+  it("never depends on resolution, only on the shape", async () => {
+    await fc.assert(
       fc.property(side, side, fc.integer({ min: 2, max: 8 }), (w, h, k) => {
         expect(deriveSizeType(w * k, h * k)).toBe(deriveSizeType(w, h));
       })
     );
   });
 
-  it("always returns a size type the work is offered in", () => {
-    fc.assert(
+  it("always returns a size type the work is offered in", async () => {
+    await fc.assert(
       fc.property(side, side, fc.uniqueArray(fc.constantFrom(...SIZE_TYPES), { minLength: 1 }), (w, h, avail) => {
         expect(avail).toContain(deriveSizeType(w, h, avail));
       })
     );
   });
 
-  it("gets wider as the image gets wider", () => {
+  it("gets wider as the image gets wider", async () => {
     const order = ["portrait", "square", "landscape", "panoramic", "ultrawide"];
-    fc.assert(
+    await fc.assert(
       fc.property(side, side, side, (h, a, b) => {
         const [narrow, wide] = a <= b ? [a, b] : [b, a];
         expect(order.indexOf(deriveSizeType(narrow, h))).toBeLessThanOrEqual(order.indexOf(deriveSizeType(wide, h)));
@@ -121,8 +123,8 @@ describe("deriveSizeType", () => {
 });
 
 describe("standardPrice", () => {
-  it("is the lowest price on offer for the size type, and 0 for an unknown one", () => {
-    fc.assert(
+  it("is the lowest price on offer for the size type, and 0 for an unknown one", async () => {
+    await fc.assert(
       fc.property(fc.oneof(fc.constantFrom(...SIZE_TYPES), fc.string(), fc.constantFrom("valueOf", "__proto__", "constructor")), (type) => {
         const price = standardPrice(type);
         if (!Object.hasOwn(sizeOptions, type)) {
@@ -140,8 +142,8 @@ describe("standardPrice", () => {
 describe("checkFields", () => {
   const FIELDS = Object.keys(FIELD_MAX) as (keyof typeof FIELD_MAX)[];
 
-  it("never throws, whatever JSON arrives", () => {
-    fc.assert(
+  it("never throws, whatever JSON arrives", async () => {
+    await fc.assert(
       fc.property(fc.dictionary(fc.constantFrom(...FIELDS, "other"), fc.jsonValue()), (body) => {
         const result = checkFields(body, FIELDS);
         expect(result === null || typeof result === "string").toBe(true);
@@ -149,8 +151,8 @@ describe("checkFields", () => {
     );
   });
 
-  it("passes text within every limit, and refuses one field over its limit", () => {
-    fc.assert(
+  it("passes text within every limit, and refuses one field over its limit", async () => {
+    await fc.assert(
       fc.property(
         fc.constantFrom(...FIELDS),
         fc.integer({ min: 1, max: 200 }),
@@ -166,9 +168,9 @@ describe("checkFields", () => {
     );
   });
 
-  it("refuses anything that isn't text, except an absent or empty field", () => {
+  it("refuses anything that isn't text, except an absent or empty field", async () => {
     const notText = fc.oneof(fc.integer(), fc.boolean(), fc.array(fc.string()), fc.object());
-    fc.assert(
+    await fc.assert(
       fc.property(fc.constantFrom(...FIELDS), notText, (field, value) => {
         expect(checkFields({ [field]: value }, [field])).toBe("Malformed request.");
       })
@@ -293,8 +295,8 @@ describe("parseClientError", () => {
     )
     .map((o) => JSON.stringify(o));
 
-  it("never throws, and anything it accepts is bounded, on this site, and without a query", () => {
-    fc.assert(
+  it("never throws, and anything it accepts is bounded, on this site, and without a query", async () => {
+    await fc.assert(
       fc.property(fc.oneof(fc.string(), fc.json(), nearlyValid), (text) => {
         const report = parseClientError(text);
         if (report === null) return;
