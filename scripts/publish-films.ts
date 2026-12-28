@@ -423,8 +423,7 @@ const FILMS: Film[] = [
     // 8: unused by any earlier cut, so the CDN can't serve an old file.
     // 28 Dec 2026: the finished painting touched up (a stray dark dash in the sky painted over) and filmed again.
     // 9: unused by any earlier cut, so the CDN can't serve an old file.
-    replace: true,
-    version: 9,
+    version: 9, // published 28 Dec 2026
   },
   {
     // 27 Dec 2026: new on the site. Filmed in impasto from the painting added on 22 Dec, chalk drawing first.
@@ -563,8 +562,7 @@ const FILMS: Film[] = [
     // 28 Dec 2026: the finished painting touched up (the last dabs of water colour above the horizon and a
     // tan dash by the cliff painted over) and filmed again.
     // 10: unused by any earlier cut, so the CDN can't serve an old file.
-    replace: true,
-    version: 10,
+    version: 10, // published 28 Dec 2026
   },
   {
     id: "blue-mountain-sunrise",
