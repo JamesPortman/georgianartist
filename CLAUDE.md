@@ -524,6 +524,9 @@ work, the artist approves it, and a cron publishes on a schedule. Nothing publis
 - **Deleting a posted record** — Recently Posted has **Delete** (`deletePostedAction`, posted rows only, one
   conditional `deleteMany`). It removes the site's record, **not** the Instagram post (delete that in the
   app), and with the record gone the work counts as never posted, so it can be drafted again.
+- **Order of Pending Review** — the work longest off the feed first, never-posted ones before any
+  (owner's request, Jan 2027; `longestUnseenFirst()` in `lib/instagram-policy.ts`). Images and reels both
+  count, each card shows "Last on feed", and a deleted posted record no longer counts.
 - **Approving** — `/admin/instagram`, behind the same `ADMIN_PASSWORD` session as the rest of the
   admin. Approving assigns the next free Mon/Wed/Fri slot.
 - **Posting** — Vercel Cron `app/api/cron/instagram` (`0 15 * * 1,3,5`) publishes the next approved

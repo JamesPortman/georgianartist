@@ -1,5 +1,5 @@
 import { describe, it, expect } from "vitest";
-import { captionForPost, captionsByWork, DRAFTED_PRODUCT_TYPE, filmsToReel, isPostableType, NEVER_POSTED_TYPES, SOUND_NUDGE, withSoundNudge, worksWithImagePost } from "@/lib/instagram-policy";
+import { captionForPost, captionsByWork, DRAFTED_PRODUCT_TYPE, filmsToReel, isPostableType, lastPostedByWork, longestUnseenFirst, NEVER_POSTED_TYPES, SOUND_NUDGE, withSoundNudge, worksWithImagePost } from "@/lib/instagram-policy";
 
 describe("what is posted to Instagram", () => {
   it("never a photograph", () => {
@@ -104,5 +104,29 @@ describe("the sound nudge on reel captions", () => {
     for (const type of ["painting", "photograph", "voting", "press"]) {
       expect(captionForPost(type, "Lora Bay")).toBe("Lora Bay");
     }
+  });
+});
+
+describe("the order of posts awaiting approval", () => {
+  const day = (d: string) => new Date(`2026-12-${d}T15:00:00Z`);
+
+  it("takes a work's latest post, image or reel, whatever order they come in", () => {
+    const last = lastPostedByWork([
+      { productId: "lora-bay", postedAt: day("09") },
+      { productId: "lora-bay", postedAt: day("30") },
+      { productId: "lora-bay", postedAt: day("12") },
+      { productId: "no-date", postedAt: null },
+      { productId: null, postedAt: day("11") },
+    ]);
+    expect([...last]).toEqual([["lora-bay", day("30")]]);
+  });
+
+  it("puts never-posted works first, then the longest off the feed, keeping ties in order", () => {
+    const last = new Map([["lora-bay", day("30")], ["bridal-veil", day("05")], ["manitoulin", day("23")]]);
+    const queue = ["lora-bay", "never-a", "manitoulin", "bridal-veil", "never-b"].map((productId) => ({ productId }));
+    expect(longestUnseenFirst(queue, last).map((p) => p.productId)).toEqual([
+      "never-a", "never-b", "bridal-veil", "manitoulin", "lora-bay",
+    ]);
+    expect(queue[0]!.productId).toBe("lora-bay"); // the input is left alone
   });
 });

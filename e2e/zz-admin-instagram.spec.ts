@@ -77,3 +77,32 @@ test("skipping takes a post out of the queue for good", async ({ page }) => {
   const saved = await prisma.instagramPost.findUniqueOrThrow({ where: { id: post.id } });
   expect(saved.status).toBe("skipped");
 });
+
+test("lists unapproved posts with the work longest off the feed first", async ({ page }) => {
+  const post = (productId: string, caption: string, posted?: string) =>
+    prisma.instagramPost.create({
+      data: {
+        type: "painting",
+        productId,
+        imageUrl: "/paintings/lora-bay.jpg",
+        caption: `${MARK} ${caption}`,
+        ...(posted && { status: "posted", postedAt: new Date(posted) }),
+      },
+    });
+  await post("e2e-recent", "history", "2026-12-20T15:00:00Z");
+  await post("e2e-older", "history", "2026-12-04T15:00:00Z");
+  // Queued in the opposite order to the one expected.
+  const recent = await post("e2e-recent", "recent");
+  const older = await post("e2e-older", "older");
+  const never = await post("e2e-never", "never");
+
+  await login(page);
+  await page.goto("/admin/instagram");
+
+  await expect(card(page, never.id)).toContainText("Never on feed");
+  await expect(card(page, older.id)).toContainText(/Last on feed: .*Dec.* 4/);
+  const ids = await page
+    .locator('[data-status="pending"]')
+    .evaluateAll((els) => els.map((e) => e.getAttribute("data-post-id")));
+  expect(ids.filter((id) => [never.id, older.id, recent.id].includes(id!))).toEqual([never.id, older.id, recent.id]);
+});

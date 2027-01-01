@@ -3,7 +3,7 @@
 import { useState, useTransition } from "react";
 import Image from "next/image";
 import { useRouter } from "next/navigation";
-import type { QueuePost } from "@/app/actions/instagram";
+import type { QueuePost, QueuedPost } from "@/app/actions/instagram";
 import { isVideoUrl } from "@/lib/media";
 import { siteConfig } from "@/data/siteConfig";
 import {
@@ -31,6 +31,13 @@ function fmtDate(iso: string | null) {
   });
 }
 
+/** Toronto time, so the server and the browser print the same day. */
+function fmtLastPosted(iso: string) {
+  return new Date(iso).toLocaleDateString("en-CA", {
+    month: "short", day: "numeric", year: "numeric", timeZone: "America/Toronto",
+  });
+}
+
 function typeChip(type: QueuePost["type"]) {
   const map: Record<QueuePost["type"], string> = {
     painting: "bg-green-100 text-green-800",
@@ -52,7 +59,7 @@ function PostCard({
   post,
   onRefresh,
 }: {
-  post: QueuePost;
+  post: QueuePost & { lastPostedAt?: string | null };
   onRefresh: () => void;
 }) {
   const [editing, setEditing] = useState(false);
@@ -149,6 +156,15 @@ function PostCard({
           {isApproved && (
             <span className="text-xs text-gray-500">
               Scheduled: <strong>{fmtDate(post.scheduledAt)}</strong>
+            </span>
+          )}
+          {isPending && post.productId && (
+            <span className="text-xs text-gray-500">
+              {post.lastPostedAt ? (
+                <>Last on feed: <strong>{fmtLastPosted(post.lastPostedAt)}</strong></>
+              ) : (
+                "Never on feed"
+              )}
             </span>
           )}
         </div>
@@ -381,7 +397,7 @@ export default function InstagramQueueClient({
   posted,
   needsReview,
 }: {
-  queue: QueuePost[];
+  queue: QueuedPost[];
   posted: QueuePost[];
   needsReview: QueuePost[];
 }) {
@@ -532,6 +548,9 @@ export default function InstagramQueueClient({
           <h3 className="text-sm font-semibold text-gray-700 uppercase tracking-wide mb-3">
             Pending Review ({pending.length})
           </h3>
+          <p className="text-xs text-gray-500 -mt-2 mb-3">
+            Paintings longest off the feed first, counting both images and reels.
+          </p>
           <div className="space-y-3">
             {pending.map((post) => (
               <PostCard key={post.id} post={post} onRefresh={refresh} />

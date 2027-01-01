@@ -471,7 +471,7 @@ export default function ArchitecturePage() {
           reach the production database). A posted record can be
           deleted from the history; that frees the work to be drafted again and leaves Instagram
           untouched. Captions are drafted by the Claude API into{" "}
-          <Code>pending</Code>; approving one assigns the next free Mon/Wed/Fri slot. The cron
+          <Code>pending</Code>, listed with the painting longest off the feed first; approving one assigns the next free Mon/Wed/Fri slot. The cron
           checks the token, then puts the post back to{" "}
           <Code>pending</Code>{" "}if its work has since been hidden or deleted (so a work taken down
           never posts to a page that 404s), or if the file changed since the caption was written:

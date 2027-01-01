@@ -1,7 +1,7 @@
 "use server";
 
 import { currentReelUrl, expectedReelUrl, isCutOfFilm } from "@/lib/reel-intro";
-import { captionForPost, captionsByWork, DRAFTED_PRODUCT_TYPE, filmsToReel, withSoundNudge, worksWithImagePost } from "@/lib/instagram-policy";
+import { captionForPost, captionsByWork, DRAFTED_PRODUCT_TYPE, filmsToReel, lastPostedByWork, longestUnseenFirst, withSoundNudge, worksWithImagePost } from "@/lib/instagram-policy";
 import { revalidatePath } from "next/cache";
 import { prisma } from "@/lib/db";
 import { requireAuth } from "@/app/actions/admin";
@@ -61,24 +61,36 @@ function toQueuePost(p: {
 
 // ── Read ──────────────────────────────────────────────────────────────────────
 
-export async function getQueueAction(): Promise<QueuePost[]> {
+/** A queued post, with when its work was last on the feed (null: never). */
+export type QueuedPost = QueuePost & { lastPostedAt: string | null };
+
+export async function getQueueAction(): Promise<QueuedPost[]> {
   await requireAuth();
+  const history = await prisma.instagramPost.findMany({
+    where: { status: "posted", productId: { not: null } },
+    select: { productId: true, postedAt: true },
+  });
+  const lastPosted = lastPostedByWork(history);
   const posts = await prisma.instagramPost.findMany({
     where: { status: { in: ["pending", "approved"] } },
     // Approved rows are shown with their scheduled date, so they must sort by
     // it — ordering them by createdAt put a post scheduled for the 14th below
     // one scheduled for the 18th, purely because it was queued later.
-    // Pending rows have no scheduledAt yet, so nulls sort last and fall through
-    // to createdAt, which is the order they were generated in.
-    // ("approved" sorts before "pending" alphabetically, which is the grouping
-    // the page wants anyway.)
+    // Pending rows have no scheduledAt yet, so they fall through to createdAt,
+    // the order they were generated in, which longestUnseenFirst() keeps for ties.
     orderBy: [
       { status: "asc" },
       { scheduledAt: { sort: "asc", nulls: "last" } },
       { createdAt: "asc" },
     ],
   });
-  return posts.map(toQueuePost);
+  return [
+    ...posts.filter((p) => p.status === "approved"),
+    ...longestUnseenFirst(posts.filter((p) => p.status === "pending"), lastPosted),
+  ].map((p) => ({
+    ...toQueuePost(p),
+    lastPostedAt: (p.productId && lastPosted.get(p.productId)?.toISOString()) || null,
+  }));
 }
 
 export async function getPostedAction(): Promise<QueuePost[]> {

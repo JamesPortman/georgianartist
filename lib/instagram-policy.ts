@@ -89,3 +89,28 @@ export function withSoundNudge(caption: string): string {
 export function captionForPost(type: string, caption: string): string {
   return type === "reel" ? withSoundNudge(caption) : caption;
 }
+
+/** When each work was last on the feed, as an image or a reel. */
+export function lastPostedByWork(posts: { productId: string | null; postedAt: Date | null }[]): Map<string, Date> {
+  const out = new Map<string, Date>();
+  for (const { productId, postedAt } of posts) {
+    if (!productId || !postedAt) continue;
+    const seen = out.get(productId);
+    if (!seen || postedAt > seen) out.set(productId, postedAt);
+  }
+  return out;
+}
+
+/**
+ * The posts awaiting approval, the work longest off the feed first and one
+ * never posted before any of them (owner's request, January 2027), so that
+ * approving from the top spaces a painting's posts out. Ties keep the order
+ * given.
+ */
+export function longestUnseenFirst<P extends { productId: string | null }>(
+  posts: P[],
+  lastPosted: Map<string, Date>
+): P[] {
+  const seen = (p: P) => (p.productId ? lastPosted.get(p.productId)?.getTime() : undefined) ?? 0;
+  return [...posts].sort((a, b) => seen(a) - seen(b));
+}

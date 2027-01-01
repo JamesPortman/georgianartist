@@ -2101,6 +2101,12 @@
         },
         {
           "name": "the sound nudge on reel captions › is added to reels only"
+        },
+        {
+          "name": "the order of posts awaiting approval › takes a work's latest post, image or reel, whatever order they come in"
+        },
+        {
+          "name": "the order of posts awaiting approval › puts never-posted works first, then the longest off the feed, keeping ties in order"
         }
       ]
     },
@@ -4410,6 +4416,9 @@
         },
         {
           "name": "skipping takes a post out of the queue for good"
+        },
+        {
+          "name": "lists unapproved posts with the work longest off the feed first"
         }
       ]
     },
